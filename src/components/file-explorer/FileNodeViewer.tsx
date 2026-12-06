@@ -87,8 +87,8 @@ const FileNodeItem: React.FC<FileNodeItemProps> = ({
         onClick={handleContentDivClick}
         style={{
           backgroundColor: 
-            currentIsSelected && checkboxesEnabled ? `${accentColor.value}30` : 
-            (isHovered && (node.is_dir || !checkboxesEnabled)) ? `${accentColor.value}1A` : 
+            currentIsSelected && checkboxesEnabled ? `color-mix(in srgb, var(--oc-ink) 11%, transparent)` : 
+            (isHovered && (node.is_dir || !checkboxesEnabled)) ? `color-mix(in srgb, var(--oc-ink) 6%, transparent)` : 
             'transparent'
         }}
       >

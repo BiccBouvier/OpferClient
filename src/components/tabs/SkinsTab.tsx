@@ -103,8 +103,8 @@ const SkinPreview = memo(
         key={skin.id}
         style={{
           ...animationStyle,
-          backgroundColor: isHovered ? `${accentColor.value}20` : undefined,
-          borderColor: isHovered ? `${accentColor.value}60` : undefined,
+          backgroundColor: isHovered ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
+          borderColor: isHovered ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : undefined,
         }}
         className={cn(
           "relative flex flex-col gap-3 p-4 rounded-lg bg-black/20 border border-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer",

@@ -21,7 +21,7 @@ export function BetaNotice({ tag, hint, feedbackLabel, feedbackUrl, className }:
     <div className={cn("flex items-center gap-2.5", className)}>
       <span
         className="rounded px-1.5 py-0.5 font-minecraft text-[10px] uppercase tracking-wider"
-        style={{ color: accentColor.value, backgroundColor: `${accentColor.value}1f` }}
+        style={{ color: accentColor.value, backgroundColor: `color-mix(in srgb, var(--oc-ink) 7%, transparent)` }}
       >
         {tag}
       </span>

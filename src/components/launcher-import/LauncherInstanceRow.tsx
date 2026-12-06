@@ -54,7 +54,7 @@ export function LauncherInstanceRow({
       onClick={disabled ? undefined : onToggle}
       style={
         selected
-          ? { backgroundColor: `${accentColor.value}14`, borderColor: `${accentColor.value}55` }
+          ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`, borderColor: `color-mix(in srgb, var(--oc-hl) 23%, transparent)` }
           : undefined
       }
       className={`flex items-center gap-3 rounded-lg border px-3 py-2 transition-colors ${

@@ -235,8 +235,8 @@ export function ServerLaunchCard({
           disabled={isDisabled}
           className="w-20 h-8 flex items-center justify-center gap-1.5 rounded transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 hover:brightness-110 active:scale-95"
           style={{
-            backgroundColor: isLaunching ? '#ef444460' : `${accentColor.value}35`,
-            border: `2px solid ${isLaunching ? '#ef444490' : `${accentColor.value}60`}`,
+            backgroundColor: isLaunching ? '#ef444460' : `color-mix(in srgb, var(--oc-hl) 15%, transparent)`,
+            border: `2px solid ${isLaunching ? '#ef444490' : `color-mix(in srgb, var(--oc-hl) 26%, transparent)`}`,
           }}
         >
           <Icon
@@ -256,8 +256,8 @@ export function ServerLaunchCard({
           disabled={isDisabled || isLaunching}
           className="w-20 h-8 flex items-center justify-center gap-1.5 rounded transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 hover:brightness-110 active:scale-95"
           style={{
-            backgroundColor: `${accentColor.value}25`,
-            border: `2px solid ${accentColor.value}50`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)`,
+            border: `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)`,
           }}
         >
           <Icon icon="solar:box-bold" className="w-4 h-4 text-white" />

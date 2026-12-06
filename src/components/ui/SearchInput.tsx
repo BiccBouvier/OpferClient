@@ -150,20 +150,20 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       }
     };    const sizeStyles = {
       sm: {
-        container: "h-[42px]",
-        padding: "px-6",
+        container: "h-[38px]",
+        padding: "px-3",
         text: "text-sm",
         icon: "w-5 h-5",
       },
       md: {
-        container: "h-[50px]",
-        padding: "px-8",
+        container: "h-[44px]",
+        padding: "px-3.5",
         text: "text-base",
         icon: "w-6 h-6",
       },
       lg: {
-        container: "h-[58px]",
-        padding: "px-10",
+        container: "h-[50px]",
+        padding: "px-4",
         text: "text-lg",
         icon: "w-7 h-7",
       },
@@ -233,7 +233,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
                 className="text-white"
               />
             ) : (
-              <Icon icon="solar:magnifer-bold" className="text-white" />
+              <Icon icon="solar:magnifer-bold" className="text-[var(--oc-ink2)]" />
             )}
           </div>
 
@@ -305,7 +305,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
                       className="text-white"
                     />
                   ) : (
-                    <Icon icon="solar:magnifer-bold" className="text-white" />
+                    <Icon icon="solar:magnifer-bold" className="text-[var(--oc-ink2)]" />
                   )}
                 </div>
 
@@ -354,30 +354,19 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         ref={containerRef}
         className={cn(
           "font-smallcaps relative overflow-hidden backdrop-blur-md",
-          "text-white tracking-wider",
-          "flex items-center justify-center w-full",
-          "text-shadow-sm",
-          getBorderClasses(),
-          "focus-within:outline-none focus-within:ring-2 focus-within:ring-white/30 focus-within:ring-offset-1 focus-within:ring-offset-black/20",
+          "text-white",
+          "flex items-center justify-center w-full transition-colors",
           disabled && "opacity-50 cursor-not-allowed",
           sizeStyles[size].container,
           sizeStyles[size].padding,
           className,
         )}
         style={{
-          backgroundColor: getBackgroundColor(),
-          borderColor: getBorderColor(),
-          borderBottomColor:
-            variant === "minimal"
-              ? "transparent"
-              : isHovered || isFocused
-                ? colors.light
-                : colors.dark,
-          boxShadow: getBoxShadow(),
-          filter:
-            (isHovered || isFocused) && !disabled
-              ? "brightness(1.1)"
-              : "brightness(1)",
+          // Opferclient: Suchfeld wie in OpferChat
+          backgroundColor: variant === "minimal" ? "transparent" : "var(--oc-paper)",
+          border: variant === "minimal" ? "0" : "1.5px solid",
+          borderColor: isFocused ? "var(--oc-ink2)" : isHovered ? "#3b416b" : "var(--oc-line)",
+          borderRadius: 12,
         }}
         onClick={() => inputRef.current?.focus()}
         onMouseDown={handleMouseDown}

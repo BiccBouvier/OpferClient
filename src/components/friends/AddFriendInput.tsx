@@ -41,14 +41,14 @@ export function AddFriendInput() {
       <div
         className="relative flex items-center gap-2 rounded-xl transition-all duration-200"
         style={{
-          backgroundColor: `${accentColor.value}15`,
-          border: `1px solid ${error ? "rgba(239, 68, 68, 0.5)" : isFocused ? accentColor.value : `${accentColor.value}40`}`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+          border: `1px solid ${error ? "rgba(239, 68, 68, 0.5)" : isFocused ? accentColor.value : `color-mix(in srgb, var(--oc-hl) 18%, transparent)`}`,
         }}
       >
         <Icon
           icon="solar:user-plus-bold"
           className="w-5 h-5 ml-4 flex-shrink-0"
-          style={{ color: `${accentColor.value}80` }}
+          style={{ color: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }}
         />
         <input
           type="text"
@@ -77,7 +77,7 @@ export function AddFriendInput() {
             !username.trim() && "opacity-40 cursor-not-allowed"
           )}
           style={{
-            backgroundColor: username.trim() ? `${accentColor.value}30` : "transparent",
+            backgroundColor: username.trim() ? `color-mix(in srgb, var(--oc-ink) 11%, transparent)` : "transparent",
             color: username.trim() ? accentColor.value : "rgba(255,255,255,0.3)",
           }}
         >

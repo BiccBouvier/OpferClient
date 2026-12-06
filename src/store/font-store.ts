@@ -23,9 +23,6 @@ export const useFontStore = create<FontState>()(
         set({ fontId: nextId });
         get().applyFontToDOM();
 
-        void import("../services/analytics-service").then(({ trackEvent }) => {
-          trackEvent("font_changed", { font: nextId }).catch(console.error);
-        });
       },
 
       setCustomFamily: (name: string) => {
@@ -50,7 +47,7 @@ export const useFontStore = create<FontState>()(
       },
     }),
     {
-      name: "norisk-font-storage",
+      name: "opferclient-font-storage",
       onRehydrateStorage: () => (state) => {
         state?.applyFontToDOM();
       },

@@ -29,19 +29,19 @@ export function ProfileSourceChooser({ onChoose, isBusy = false }: ProfileSource
         disabled={isBusy}
         className="flex w-full items-center gap-5 rounded-lg border-2 px-6 py-5 text-left transition-colors disabled:opacity-50"
         style={{
-          borderColor: `${accentColor.value}80`,
-          backgroundColor: `${accentColor.value}12`,
+          borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
         }}
         onMouseEnter={(event) => {
-          event.currentTarget.style.backgroundColor = `${accentColor.value}1f`;
+          event.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 7%, transparent)`;
         }}
         onMouseLeave={(event) => {
-          event.currentTarget.style.backgroundColor = `${accentColor.value}12`;
+          event.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 4%, transparent)`;
         }}
       >
         <div
           className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accentColor.value}26` }}
+          style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)` }}
         >
           <Icon icon="solar:widget-add-bold" className="h-7 w-7" style={{ color: accentColor.value }} />
         </div>
@@ -76,8 +76,8 @@ export function ProfileSourceChooser({ onChoose, isBusy = false }: ProfileSource
               backgroundColor: "rgba(255,255,255,0.02)",
             }}
             onMouseEnter={(event) => {
-              event.currentTarget.style.borderColor = `${accentColor.value}66`;
-              event.currentTarget.style.backgroundColor = `${accentColor.value}12`;
+              event.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 28%, transparent)`;
+              event.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 4%, transparent)`;
             }}
             onMouseLeave={(event) => {
               event.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";

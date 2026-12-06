@@ -139,7 +139,7 @@ export function SettingsContextMenu<T = Profile>({
                 backgroundColor: item.destructive ? undefined : 'transparent',
               }}
               onMouseEnter={!item.destructive && !item.disabled ? (e) => {
-                e.currentTarget.style.backgroundColor = `${accentColor.value}15`;
+                e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 5%, transparent)`;
               } : undefined}
               onMouseLeave={!item.destructive && !item.disabled ? (e) => {
                 e.currentTarget.style.backgroundColor = 'transparent';

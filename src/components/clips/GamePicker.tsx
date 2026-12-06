@@ -165,7 +165,7 @@ export function GamePicker({
                   )}
                   style={
                     selected
-                      ? { backgroundColor: `${accentColor.value}20`, borderColor: accentColor.value }
+                      ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, borderColor: accentColor.value }
                       : undefined
                   }
                 >
@@ -239,7 +239,7 @@ function Row({
       )}
       style={
         selected
-          ? { backgroundColor: `${accentColor.value}20`, borderColor: `${accentColor.value}60` }
+          ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)` }
           : undefined
       }
     >

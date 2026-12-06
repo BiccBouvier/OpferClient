@@ -562,7 +562,7 @@ export function JavaSettingsTab({
                           customJavaPathInput === java.path
                             ? {
                                 borderColor: accentColor.value,
-                                backgroundColor: `${accentColor.value}20`,
+                                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                               }
                             : {}
                         }

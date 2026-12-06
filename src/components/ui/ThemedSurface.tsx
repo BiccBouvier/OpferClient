@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from 'react';
-import { cn } from '../../lib/utils';
-import { useThemeStore } from '../../store/useThemeStore';
-import { 
-  getVariantColors,
-  getBorderRadiusClass,
-  createRadiusStyle,
-  getAccessibilityProps
-} from './design-system';
+import React, { useState } from "react";
+import { cn } from "../../lib/utils";
+import { getAccessibilityProps } from "./design-system";
+
+/*
+ * Opferclient: Flächen wie eine OpferChat-Zeile/Karte. Beim Drüberfahren leicht heller,
+ * "alwaysActive" bekommt den gelben Textmarker-Hauch (wie ein ausgewählter Chat).
+ */
 
 interface ThemedSurfaceProps {
   children: React.ReactNode;
@@ -29,6 +28,9 @@ interface ThemedSurfaceProps {
   ariaLabel?: string;
 }
 
+const isValidHex = (hex: string | undefined): hex is string =>
+  !!hex && (/^#[0-9A-F]{6}$/i.test(hex) || /^#[0-9A-F]{8}$/i.test(hex));
+
 export function ThemedSurface({
   children,
   className,
@@ -42,86 +44,49 @@ export function ThemedSurface({
   role,
   ariaLabel,
 }: ThemedSurfaceProps) {
-  const accentColorValue = useThemeStore((state) => state.accentColor.value);
-  const accentColor = useThemeStore((state) => state.accentColor);
-  const borderRadius = useThemeStore((state) => state.borderRadius);
-  const [isSurfaceHovered, setIsSurfaceHovered] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const accessibilityProps = getAccessibilityProps({ label: ariaLabel });
 
-  const colors = getVariantColors("default", accentColor);
-  const radiusClass = getBorderRadiusClass(borderRadius);
-  const accessibilityProps = getAccessibilityProps({
-    label: ariaLabel
-  });
+  const { top = true, bottom = true, left = true, right = true } = borderVisibility || {};
+  const custom = isValidHex(baseColorHex) ? baseColorHex.substring(0, 7) : null;
 
-  const isValidHex = (hex: string | undefined): hex is string => {
-    if (!hex) return false;
-    return /^#[0-9A-F]{6}$/i.test(hex) || /^#[0-9A-F]{8}$/i.test(hex);
-  };
+  const lineColor = alwaysActive
+    ? custom
+      ? `${custom}99`
+      : "color-mix(in srgb, var(--oc-hl) 45%, transparent)"
+    : "var(--oc-line)";
 
-  const effectiveBaseColor = isValidHex(baseColorHex) ? baseColorHex : accentColorValue;
+  const background = alwaysActive
+    ? custom
+      ? `${custom}1f`
+      : "var(--oc-sel)"
+    : hovered && onClick
+      ? "var(--oc-sheet2)"
+      : "var(--oc-sheet)";
 
-  const parseHexToRgba = (hex: string, alpha: number) => {
-    const pureHex = hex.startsWith('#') ? hex.substring(1, 7) : hex.substring(0, 6);
-    const r = parseInt(pureHex.substring(0, 2), 16);
-    const g = parseInt(pureHex.substring(2, 4), 16);
-    const b = parseInt(pureHex.substring(4, 6), 16);
-    if (isNaN(r) || isNaN(g) || isNaN(b)) {
-      return `rgba(0, 0, 0, ${alpha})`;
-    }
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  };
-
-  const opacityDefault = 0.2;
-  const opacityHover = 0.48;
-  const opacityActive = 0.6;
-
-  let currentBorderOpacity = opacityDefault;
-  if (alwaysActive) {
-    currentBorderOpacity = opacityActive;
-  } else if (isSurfaceHovered) {
-    currentBorderOpacity = opacityHover;
-  }
-
-  const { 
-    top: showTopBorder = true, 
-    bottom: showBottomBorder = true, 
-    left: showLeftBorder = true, 
-    right: showRightBorder = true 
-  } = borderVisibility || {};
-
-  const internalStyles = {
-    '--surface-bg-default': parseHexToRgba(effectiveBaseColor, 0.03),
-    '--surface-bg-hover': parseHexToRgba(effectiveBaseColor, 0.1),
-    borderTopColor: ((isSurfaceHovered && !alwaysActive) || showTopBorder) ? parseHexToRgba(effectiveBaseColor, currentBorderOpacity) : 'transparent',
-    borderRightColor: ((isSurfaceHovered && !alwaysActive) || showRightBorder) ? parseHexToRgba(effectiveBaseColor, currentBorderOpacity) : 'transparent',
-    borderBottomColor: ((isSurfaceHovered && !alwaysActive) || showBottomBorder) ? parseHexToRgba(effectiveBaseColor, currentBorderOpacity) : 'transparent',
-    borderLeftColor: ((isSurfaceHovered && !alwaysActive) || showLeftBorder) ? parseHexToRgba(effectiveBaseColor, currentBorderOpacity) : 'transparent',
-  } as React.CSSProperties;
-
-  const combinedStyles = { ...internalStyles, ...incomingStyle };
   return (
     <div
       ref={surfaceRef}
       role={role || (onClick ? "button" : undefined)}
       tabIndex={onClick ? 0 : undefined}
       className={cn(
-        "relative p-3 transition-colors duration-200 w-full select-none",
-        radiusClass,
-        "border-2",
-        alwaysActive
-          ? "bg-[var(--surface-bg-hover)]"
-          : "bg-[var(--surface-bg-default)] hover:bg-[var(--surface-bg-hover)]",
-        onClick && "cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2",
-        className
+        "relative p-3 transition-colors duration-150 w-full select-none border",
+        onClick && "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--oc-blue)]",
+        className,
       )}
       style={{
-        ...combinedStyles,
-        ...createRadiusStyle(borderRadius),
+        borderRadius: 14,
+        background,
+        borderTopColor: top ? lineColor : "transparent",
+        borderBottomColor: bottom ? lineColor : "transparent",
+        borderLeftColor: left ? lineColor : "transparent",
+        borderRightColor: right ? lineColor : "transparent",
+        ...incomingStyle,
       }}
       onClick={onClick}
       onContextMenu={onContextMenu}
-      onMouseEnter={() => setIsSurfaceHovered(true)}
-      onMouseLeave={() => setIsSurfaceHovered(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       {...accessibilityProps}
     >
       {children}

@@ -312,8 +312,8 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
         <div
           className="relative w-20 h-20 flex-shrink-0 rounded-md overflow-hidden border"
           style={{
-            borderColor: `${accentColor.value}30`,
-            backgroundColor: `${accentColor.value}10`,
+            borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
           }}
         >
           {hit.icon_url ? (

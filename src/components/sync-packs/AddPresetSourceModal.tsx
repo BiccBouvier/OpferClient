@@ -247,8 +247,8 @@ export function AddPresetSourceModal({
                           <span
                             style={{
                               color: accentColor.value,
-                              borderColor: `${accentColor.value}59`,
-                              backgroundColor: `${accentColor.value}1a`,
+                              borderColor: `color-mix(in srgb, var(--oc-hl) 24%, transparent)`,
+                              backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)`,
                             }}
                             className="flex-shrink-0 rounded border px-1.5 py-0.5 font-minecraft text-[10px] uppercase tracking-wider"
                           >
@@ -295,7 +295,7 @@ export function AddPresetSourceModal({
               ? accentColor.value
               : "rgba(255,255,255,0.12)",
             backgroundColor: isDragOver
-              ? `${accentColor.value}12`
+              ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)`
               : "transparent",
           }}
         >

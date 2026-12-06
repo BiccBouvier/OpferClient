@@ -46,7 +46,7 @@ export function SyncPackDropZone({
       className="m-3 flex flex-col items-center justify-center gap-2 border border-dashed py-3 text-center transition-colors"
       style={{
         borderColor: isDragOver ? accentColor.value : "rgba(255,255,255,0.12)",
-        backgroundColor: isDragOver ? `${accentColor.value}12` : "transparent",
+        backgroundColor: isDragOver ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)` : "transparent",
       }}
     >
       <span className="font-minecraft text-[11px] text-white/35">

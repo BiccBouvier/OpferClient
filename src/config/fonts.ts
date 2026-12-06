@@ -7,6 +7,14 @@ export interface FontPreset {
 }
 
 export const FONT_PRESETS: Record<string, FontPreset> = {
+  // Opferclient: Standard ist die Schrift der OpferChat-App
+  opferchat: {
+    id: "opferchat",
+    name: "OpferChat",
+    smallcaps: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    minecraft: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    preview: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  },
   minecraft: {
     id: "minecraft",
     name: "Minecraft",
@@ -30,4 +38,4 @@ export const FONT_PRESETS: Record<string, FontPreset> = {
   },
 };
 
-export const DEFAULT_FONT_ID = "minecraft";
+export const DEFAULT_FONT_ID = "opferchat";

@@ -8,6 +8,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { ClipOverlay } from "./components/overlay/ClipOverlay";
 import i18n from "./i18n/i18n";
 import "./styles/globals.css";
+import "./styles/opferchat.css";
 
 disableBackdropBlurOnLinux();
 

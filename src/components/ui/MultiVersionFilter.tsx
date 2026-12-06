@@ -53,15 +53,15 @@ export function MultiVersionFilter({
           isSm ? "text-sm" : "text-xl"
         }`}
         style={{
-          boxShadow: isOpen ? `0 0 0 1px ${accentColor.value}40` : "none",
-          backgroundColor: isActive ? `${accentColor.value}15` : "transparent",
+          boxShadow: isOpen ? `0 0 0 1px color-mix(in srgb, var(--oc-hl) 18%, transparent)` : "none",
+          backgroundColor: isActive ? `color-mix(in srgb, var(--oc-ink) 5%, transparent)` : "transparent",
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = `${accentColor.value}25`;
+          e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 9%, transparent)`;
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.backgroundColor = isActive
-            ? `${accentColor.value}15`
+            ? `color-mix(in srgb, var(--oc-ink) 5%, transparent)`
             : "transparent";
         }}
         title={isActive ? selected.join(", ") : t("profiles.filter.title")}
@@ -74,7 +74,7 @@ export function MultiVersionFilter({
         {isActive && (
           <span
             className="min-w-[1rem] text-center text-xs font-minecraft rounded-full px-1"
-            style={{ backgroundColor: `${accentColor.value}30`, color: accentColor.value }}
+            style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`, color: accentColor.value }}
           >
             {selected.length}
           </span>
@@ -108,7 +108,7 @@ export function MultiVersionFilter({
                   className={`w-full flex items-center gap-2.5 text-left font-minecraft transition-colors duration-150 ${
                     isSm ? "px-3 py-1.5 text-xs" : "px-3 py-2 text-sm"
                   } ${checked ? "text-white" : "text-white/80 hover:bg-white/5 hover:text-white"}`}
-                  style={{ backgroundColor: checked ? `${accentColor.value}20` : undefined }}
+                  style={{ backgroundColor: checked ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined }}
                 >
                   {/* checkbox */}
                   <span

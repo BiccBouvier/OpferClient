@@ -114,7 +114,7 @@ export function Combobox({
                 )}
                 style={{
                   ...(optionStyle?.(opt) ?? {}),
-                  backgroundColor: active ? `${accentColor.value}20` : undefined,
+                  backgroundColor: active ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
                 }}
               >
                 <span className="truncate">{opt}</span>

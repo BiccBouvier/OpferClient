@@ -219,10 +219,10 @@ export function RunningInstancesIndicator({
                           className="w-12 h-12 rounded-md flex items-center justify-center flex-shrink-0 overflow-hidden"
                           style={
                             {
-                              // backgroundColor: `${accentColor.value}30`, // Removed background
+                              // backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`, // Removed background
                               // borderWidth: "2px", // Removed border
                               // borderStyle: "solid", // Removed border
-                              // borderColor: `${accentColor.value}60`, // Removed border
+                              // borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`, // Removed border
                             }
                           }
                         >

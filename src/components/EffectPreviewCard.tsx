@@ -115,13 +115,13 @@ export default function EffectPreviewCard({
       )}
       style={{
         borderColor: isActive
-          ? `${accentColor.value}80`
-          : `${accentColor.value}40`,
+          ? `color-mix(in srgb, var(--oc-hl) 35%, transparent)`
+          : `color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
         borderBottomColor: isActive
           ? accentColor.value
-          : `${accentColor.value}60`,
+          : `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
         backgroundColor: isActive
-          ? `${accentColor.value}20`
+          ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)`
           : "rgba(0, 0, 0, 0.2)",
         filter: isHovered ? "brightness(1.1)" : "brightness(1)",
       }}

@@ -88,26 +88,24 @@ export function CheckboxV2({
       return {
         className: `${baseClasses} text-white`,
         style: {
-          backgroundColor: `${accentColor.value}50`,
-          borderColor: `${accentColor.value}90`,
-          color: 'white',
+          backgroundColor: 'var(--oc-hl)',
+          borderColor: 'var(--oc-hl)',
+          color: 'var(--oc-on-hl)',
         },
         onMouseEnter: (e: React.MouseEvent<HTMLDivElement>) => {
           if (!disabled) {
-            e.currentTarget.style.backgroundColor = `${accentColor.value}60`;
-            e.currentTarget.style.borderColor = `${accentColor.value}`;
+            e.currentTarget.style.filter = 'brightness(1.07)';
           }
         },
         onMouseLeave: (e: React.MouseEvent<HTMLDivElement>) => {
           if (!disabled) {
-            e.currentTarget.style.backgroundColor = `${accentColor.value}50`;
-            e.currentTarget.style.borderColor = `${accentColor.value}90`;
+            e.currentTarget.style.filter = 'none';
           }
         },
       };
     } else {
       return {
-        className: `${baseClasses} bg-black/50 hover:bg-black/60 text-white/70 hover:text-white border-white/30 hover:border-white/50`,
+        className: `${baseClasses} bg-transparent text-white/70 hover:text-white border-[var(--oc-ink2)] hover:bg-[var(--oc-hover)]`,
         style: {},
       };
     }

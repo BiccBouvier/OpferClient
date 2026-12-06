@@ -194,9 +194,9 @@ export function NewsSection({ className }: NewsSectionProps) {
       className={cn("h-full flex flex-col !p-3 z-0 relative", className)}
       style={{
         width: `${newsSectionWidth}px`,
-        borderLeft: `2px solid ${accentColor.value}60`,
-        borderRight: `2px solid ${accentColor.value}60`,
-        boxShadow: `0 0 15px ${accentColor.value}30 inset`,
+        borderLeft: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+        borderRight: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+        boxShadow: `0 0 15px color-mix(in srgb, var(--oc-ink) 11%, transparent) inset`,
       }}
     >
       {/* Resize handle */}
@@ -206,7 +206,7 @@ export function NewsSection({ className }: NewsSectionProps) {
           isResizing && "bg-white/20"
         )}
         style={{
-          backgroundColor: isResizing ? `${accentColor.value}40` : 'transparent',
+          backgroundColor: isResizing ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : 'transparent',
         }}
         onMouseDown={handleResizeStart}
       />
@@ -219,7 +219,7 @@ export function NewsSection({ className }: NewsSectionProps) {
         </div>
         <hr
           className="mt-2 border-t-2"
-          style={{ borderColor: `${accentColor.value}40` }}
+          style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)` }}
         />
       </div>
       <div className="flex-1 overflow-y-auto no-scrollbar relative">

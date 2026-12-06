@@ -1,0 +1,531 @@
+/*
+ * Opferclient: Aussehen wie die OpferChat-App (dunkles Schulheft).
+ * Kariertes Papier, Kuli-Tinte, Textmarker-Gelb als Akzent, Schriftzug mit Edding.
+ * Die Werte sind aus dem OpferChat-Quellcode (Dunkelmodus) übernommen.
+ * Diese Datei wird NACH globals.css geladen und überschreibt den alten Look.
+ */
+
+:root {
+    --oc-hl: #ffe14d;
+    --oc-on-hl: #1d2340;
+    --oc-paper: #12152a;
+    --oc-sheet: #1b1f37;
+    --oc-sheet2: #222748;
+    --oc-ink: #e8ebf7;
+    --oc-ink2: #9da3c0;
+    --oc-line: #2c3152;
+    --oc-grid: rgba(232, 235, 247, 0.045);
+    --oc-blue: #8ea5ff;
+    --oc-red: #ff7062;
+    --oc-green: #4fd18c;
+    --oc-gold: #f0c04a;
+    --oc-teal: #43d1bd;
+    --oc-veil: rgba(0, 0, 0, 0.6);
+    --oc-sel: color-mix(in srgb, var(--oc-hl) 12%, transparent);
+    --oc-sel-strong: color-mix(in srgb, var(--oc-hl) 22%, transparent);
+    --oc-hover: color-mix(in srgb, var(--oc-ink) 7%, transparent);
+    --oc-press: color-mix(in srgb, var(--oc-ink) 12%, transparent);
+    --oc-f-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --oc-f-mark: "Permanent Marker", "Marker Felt", "Bradley Hand", "Segoe Print", cursive;
+
+    /* shadcn-Variablen (HSL) auf die OpferChat-Farben */
+    --background: 231 40% 12%;
+    --foreground: 228 47% 94%;
+    --card: 231 34% 16%;
+    --card-foreground: 228 47% 94%;
+    --popover: 231 34% 16%;
+    --popover-foreground: 228 47% 94%;
+    --primary: 50 100% 65%;
+    --primary-foreground: 230 38% 18%;
+    --secondary: 231 30% 25%;
+    --secondary-foreground: 228 47% 94%;
+    --muted: 231 30% 25%;
+    --muted-foreground: 229 21% 68%;
+    --destructive: 5 100% 69%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 231 30% 25%;
+    --input: 231 30% 25%;
+    --ring: 50 100% 65%;
+
+    --text-primary: var(--oc-ink);
+    --text-secondary: var(--oc-ink2);
+    --text-muted: #6f7597;
+
+    --font-smallcaps: var(--oc-f-ui);
+    --font-minecraft: var(--oc-f-ui);
+
+    --shadow-sm: 0 1px 0 var(--oc-line);
+    --shadow-md: 0 2px 6px -3px var(--oc-veil);
+    --shadow-lg: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+
+    color-scheme: dark;
+}
+
+/* ---------- Grundlage ---------- */
+
+html,
+body,
+#root {
+    background-color: var(--oc-paper) !important;
+}
+
+body {
+    color: var(--oc-ink) !important;
+    font: 14.5px/1.45 var(--oc-f-ui);
+    font-family: var(--font-smallcaps), var(--oc-f-ui) !important;
+    letter-spacing: normal !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: normal !important;
+    font-weight: 650 !important;
+}
+
+p {
+    letter-spacing: normal !important;
+    line-height: 1.5;
+}
+
+.font-smallcaps,
+.font-minecraft {
+    letter-spacing: normal !important;
+}
+
+/* NoRisk schreibt vieles klein, OpferChat nicht */
+.lowercase {
+    text-transform: none !important;
+}
+
+.tracking-wide,
+.tracking-wider,
+.tracking-widest {
+    letter-spacing: 0.01em !important;
+}
+
+.text-white {
+    color: var(--oc-ink) !important;
+}
+
+/* Keine Glüh- und Schatten-Schrift */
+.text-shadow,
+.text-shadow-sm,
+.text-shadow-lg {
+    text-shadow: none !important;
+}
+
+/* Kein Milchglas: OpferChat ist flach */
+[class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.glass-panel {
+    background-color: var(--oc-sheet) !important;
+}
+
+.glass-scrim {
+    background-color: var(--oc-veil) !important;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--oc-hl) 40%, transparent);
+    color: var(--oc-ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--oc-blue);
+    outline-offset: 2px;
+}
+
+/* Kariertes Papier */
+.oc-grid {
+    background-color: var(--oc-paper);
+    background-image:
+        linear-gradient(var(--oc-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--oc-grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ---------- Schriftzug mit Textmarker ---------- */
+
+.oc-mark {
+    font-family: var(--oc-f-mark);
+    font-weight: 400 !important;
+    line-height: 1.05;
+    color: var(--oc-ink);
+    isolation: isolate;
+    margin: 0;
+    letter-spacing: 0.01em !important;
+}
+
+.oc-mark > span {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.05em;
+}
+
+.oc-mark > span::after {
+    content: "";
+    position: absolute;
+    left: -0.1em;
+    right: -0.16em;
+    bottom: 0.05em;
+    height: 0.46em;
+    background: var(--oc-hl);
+    opacity: 0.9;
+    border-radius: 0.25em 0.55em 0.35em 0.6em;
+    transform: rotate(-1.6deg);
+    z-index: -1;
+}
+
+/* ---------- Bausteine ---------- */
+
+.oc-card {
+    background: var(--oc-sheet);
+    border: 1px solid var(--oc-line);
+    border-radius: 18px !important;
+}
+
+.oc-card-flat {
+    background: var(--oc-paper);
+    border: 1px solid var(--oc-line);
+    border-radius: 14px !important;
+}
+
+.oc-label {
+    font-size: 12px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.06em !important;
+    color: var(--oc-ink2);
+}
+
+.oc-muted {
+    color: var(--oc-ink2);
+}
+
+.oc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 12px !important;
+    padding: 11px 16px;
+    font-weight: 650;
+    font-size: 14.5px;
+    line-height: 1.2;
+    background: var(--oc-ink);
+    color: var(--oc-sheet);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.15s, background-color 0.15s, transform 0.08s;
+}
+
+.oc-btn:hover {
+    filter: brightness(1.06);
+}
+
+.oc-btn:active {
+    transform: translateY(1px);
+}
+
+.oc-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.oc-btn.hl {
+    background: var(--oc-hl);
+    color: var(--oc-on-hl);
+}
+
+.oc-btn.ghost {
+    background: transparent;
+    color: var(--oc-ink);
+    border: 1.5px solid var(--oc-line);
+}
+
+.oc-btn.ghost:hover {
+    background: var(--oc-hover);
+    filter: none;
+}
+
+.oc-btn.red {
+    background: var(--oc-red);
+    color: #fff;
+}
+
+.oc-btn.sm {
+    padding: 8px 12px;
+    font-size: 13.5px;
+    border-radius: 10px !important;
+}
+
+.oc-ib {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 12px !important;
+    background: transparent;
+    color: var(--oc-ink);
+    cursor: pointer;
+}
+
+.oc-ib:hover {
+    background: var(--oc-hover);
+}
+
+.oc-ib:active {
+    background: var(--oc-press);
+}
+
+.oc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--oc-line);
+    background: transparent;
+    color: var(--oc-ink);
+    padding: 6px 11px;
+    border-radius: 10px !important;
+    font-weight: 550;
+    font-size: 13px;
+}
+
+.oc-chip.on {
+    background: var(--oc-ink);
+    color: var(--oc-sheet);
+    border-color: var(--oc-ink);
+}
+
+.oc-chip.hl {
+    background: var(--oc-hl);
+    color: var(--oc-on-hl);
+    border-color: var(--oc-hl);
+}
+
+.oc-fld {
+    width: 100%;
+    border: 1.5px solid var(--oc-line);
+    background: var(--oc-paper);
+    color: var(--oc-ink);
+    border-radius: 12px !important;
+    padding: 10px 12px;
+    outline: 0;
+    font-size: 14.5px;
+}
+
+.oc-fld:focus {
+    border-color: var(--oc-ink2);
+}
+
+.oc-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--oc-line);
+}
+
+.oc-row:last-child {
+    border-bottom: 0;
+}
+
+.oc-seg {
+    display: flex;
+    padding: 4px;
+    background: var(--oc-paper);
+    border: 1px solid var(--oc-line);
+    border-radius: 12px !important;
+}
+
+.oc-seg > button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 9px !important;
+    font-weight: 650;
+    color: var(--oc-ink2);
+}
+
+.oc-seg > button.on {
+    background: var(--oc-sheet);
+    color: var(--oc-ink);
+    box-shadow: 0 1px 0 var(--oc-line), 0 2px 6px -3px var(--oc-veil);
+}
+
+/* Schalter wie in OpferChat (.sw2) */
+.oc-sw {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    border-radius: 999px !important;
+    background: rgba(127, 127, 127, 0.35);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.oc-sw > i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    border-radius: 50% !important;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.oc-sw.on {
+    background: var(--oc-hl);
+}
+
+.oc-sw.off-disabled,
+.oc-sw.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.oc-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px !important;
+    background: var(--oc-hl);
+    color: var(--oc-on-hl);
+    font-size: 11.5px;
+    font-weight: 750;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oc-round.oc-round {
+    border-radius: 999px !important;
+}
+
+/* ---------- Seitenleiste ---------- */
+
+.oc-side {
+    background: var(--oc-sheet);
+    border-right: 1px solid var(--oc-line);
+}
+
+.oc-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px !important;
+    background: transparent;
+    color: var(--oc-ink);
+    font-weight: 600;
+    font-size: 14.5px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.oc-nav:hover {
+    background: var(--oc-hover);
+}
+
+.oc-nav.on {
+    background: var(--oc-sel);
+}
+
+.oc-nav .oc-nav-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--oc-paper);
+    color: var(--oc-ink);
+    flex: none;
+}
+
+.oc-nav.on .oc-nav-ic {
+    background: var(--oc-hl);
+    color: var(--oc-on-hl);
+}
+
+/* ---------- Bildlaufleisten ---------- */
+
+:root {
+    --scrollbar-size: 10px;
+    --scrollbar-track-color: transparent;
+    --scrollbar-thumb-color: var(--oc-line);
+    --scrollbar-thumb-hover-color: var(--oc-ink2);
+}
+
+* {
+    scrollbar-color: var(--oc-line) transparent;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.scrollbar-hover:hover::-webkit-scrollbar-thumb,
+.search-results-area::-webkit-scrollbar-thumb,
+.filters-sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--oc-line) !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #3b416b !important;
+}
+
+/* ---------- Kleinigkeiten ---------- */
+
+@keyframes oc-pop {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.oc-pop {
+    animation: oc-pop 0.22s ease-out both;
+}
+
+/* Rundungen gegen die alten "button { border-radius: … !important }"-Regeln durchsetzen */
+.oc-btn.oc-btn,
+.oc-ib.oc-ib,
+.oc-nav.oc-nav {
+    border-radius: 12px !important;
+}
+.oc-btn.sm.sm,
+.oc-chip.oc-chip {
+    border-radius: 10px !important;
+}
+.oc-seg.oc-seg > button {
+    border-radius: 9px !important;
+}
+.oc-r10.oc-r10 {
+    border-radius: 10px !important;
+}

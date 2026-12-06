@@ -25,8 +25,8 @@ export function DropdownHeader({
         className,
       )}
       style={{
-        backgroundColor: `${accentColor.value}25`,
-        borderBottomColor: `${accentColor.value}50`,
+        backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)`,
+        borderBottomColor: `color-mix(in srgb, var(--oc-hl) 22%, transparent)`,
       }}
     >
       <span className="text-shadow-sm">{title}</span>

@@ -100,8 +100,8 @@ export function SettingsPanel() {
       <div
         className="flex items-center justify-between px-3 py-2.5 shrink-0"
         style={{
-          borderBottom: `1px solid ${accentColor.value}40`,
-          background: `linear-gradient(90deg, ${accentColor.value}20, ${accentColor.value}10)`,
+          borderBottom: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+          background: `linear-gradient(90deg, color-mix(in srgb, var(--oc-ink) 8%, transparent), color-mix(in srgb, var(--oc-ink) 4%, transparent))`,
         }}
       >
         <div className="flex items-center gap-3">
@@ -111,7 +111,7 @@ export function SettingsPanel() {
           onClick={closeSettings}
           className="p-1.5 rounded-lg transition-all duration-200"
           style={{
-            backgroundColor: `${accentColor.value}20`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
             color: accentColor.value,
           }}
         >
@@ -123,8 +123,8 @@ export function SettingsPanel() {
         <div
           className="flex flex-col items-center p-5 rounded-xl"
           style={{
-            backgroundColor: `${accentColor.value}15`,
-            border: `1px solid ${accentColor.value}40`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+            border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
           }}
         >
           <div className="relative mb-3">
@@ -134,16 +134,16 @@ export function SettingsPanel() {
                 alt={currentUser.uuid}
                 className="w-16 h-16 rounded-xl"
                 style={{
-                  border: `3px solid ${accentColor.value}60`,
-                  boxShadow: `0 0 20px ${accentColor.value}30`,
+                  border: `3px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+                  boxShadow: `0 0 20px color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                 }}
               />
             ) : (
               <div
                 className="w-16 h-16 rounded-xl flex items-center justify-center"
                 style={{
-                  backgroundColor: `${accentColor.value}30`,
-                  border: `3px solid ${accentColor.value}60`,
+                  backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+                  border: `3px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
                 }}
               >
                 <Icon
@@ -158,7 +158,7 @@ export function SettingsPanel() {
               style={{
                 backgroundColor: status.color,
                 boxShadow: status.glow,
-                borderColor: `${accentColor.value}40`,
+                borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
               }}
             />
           </div>

@@ -287,7 +287,7 @@ export function SyncPacksPage() {
           {isCreating && (
             <div
               className="flex items-center gap-3 rounded-lg border bg-black/20 px-4 py-3"
-              style={{ borderColor: `${accentColor.value}55` }}
+              style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 23%, transparent)` }}
             >
               <input
                 ref={inputRef}

@@ -75,10 +75,10 @@ export function DetachModeModal({
               className="flex w-full items-start gap-4 rounded-lg border px-5 py-4 text-left transition-colors"
               style={{
                 borderColor: active
-                  ? `${accentColor.value}66`
+                  ? `color-mix(in srgb, var(--oc-hl) 28%, transparent)`
                   : "rgba(255,255,255,0.1)",
                 backgroundColor: active
-                  ? `${accentColor.value}12`
+                  ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)`
                   : "rgba(255,255,255,0.02)",
               }}
             >

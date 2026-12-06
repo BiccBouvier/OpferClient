@@ -57,6 +57,13 @@ impl NoriskVersionManager {
         norisk_token: &str,
         is_experimental: bool,
     ) -> Result<()> {
+        // Opferclient: keine vorgefertigten Profile. Nichts laden, Liste bleibt leer.
+        if true {
+            let _ = (norisk_token, is_experimental);
+            *self.config.write().await = NoriskVersionsConfig::default();
+            return Ok(());
+        }
+
         info!("Fetching latest Norisk versions config from API...");
 
         // Assuming placeholder token/flag is okay, like for packs
@@ -97,6 +104,10 @@ impl NoriskVersionManager {
     /// Loads the Norisk versions configuration from a JSON file.
     /// Returns a default empty config if the file doesn't exist or cannot be parsed.
     async fn load_config_internal(&self, path: &PathBuf) -> Result<NoriskVersionsConfig> {
+        // Opferclient: keine vorgefertigten Profile
+        if !path.as_os_str().is_empty() {
+            return Ok(NoriskVersionsConfig { profiles: vec![] });
+        }
         if !path.exists() {
             info!(
                 "Norisk versions config file not found at {:?}, using default empty config.",

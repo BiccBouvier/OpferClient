@@ -61,8 +61,8 @@ function ViewToggle({ view, onChange }: { view: WindowView; onChange: (v: Window
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-minecraft text-[10px] tracking-wide transition-all duration-150 cursor-pointer"
             style={{
               color: active ? accentColor.light : "rgba(255,255,255,0.4)",
-              backgroundColor: active ? `${accentColor.value}30` : "transparent",
-              border: `1px solid ${active ? `${accentColor.value}70` : "transparent"}`,
+              backgroundColor: active ? `color-mix(in srgb, var(--oc-ink) 11%, transparent)` : "transparent",
+              border: `1px solid ${active ? `color-mix(in srgb, var(--oc-hl) 31%, transparent)` : "transparent"}`,
             }}
           >
             <Icon icon={tab.icon} className="w-3.5 h-3.5" />
@@ -111,8 +111,8 @@ function Titlebar({
           <div
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-b-2 backdrop-blur-md transition-all duration-200 hover:brightness-110"
             style={{
-              backgroundColor: `${accentColor.value}30`,
-              borderColor: `${accentColor.value}80`,
+              backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+              borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
               borderBottomColor: accentColor.dark,
             }}
           >
@@ -294,7 +294,7 @@ function StreakClaimBar({ claimState }: { claimState: DailyClaim }) {
       </div>
 
       <div className="flex-1 relative flex items-center justify-between mx-2">
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] rounded-full" style={{ backgroundColor: `${accentColor.value}18` }}>
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] rounded-full" style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)` }}>
           <div
             className="h-full rounded-full transition-all duration-500 ease-out"
             style={{ width: `${progressPct}%`, backgroundColor: accentColor.value }}
@@ -372,7 +372,7 @@ function DailyClaimPanel({ claimState }: { claimState: DailyClaim }) {
     return (
       <div
         className="flex flex-col gap-1.5 px-3 py-3 rounded-lg border"
-        style={{ borderColor: `${accentColor.value}45`, backgroundColor: `${accentColor.value}12` }}
+        style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 19%, transparent)`, backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)` }}
       >
         <div className="flex items-center gap-2">
           <Icon
@@ -399,7 +399,7 @@ function DailyClaimPanel({ claimState }: { claimState: DailyClaim }) {
       onClick={claim}
       disabled={phase === "claiming"}
       className="animate-claim-glow w-full flex items-center justify-center gap-2 px-3 py-3 rounded-lg font-minecraft text-xs tracking-wide cursor-pointer border"
-      style={{ color: accentColor.light, backgroundColor: `${accentColor.value}25` }}
+      style={{ color: accentColor.light, backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)` }}
     >
       {phase === "claiming" ? (
         <Icon icon="svg-spinners:ring-resize" className="w-5 h-5" />
@@ -425,7 +425,7 @@ function RewardPop({ points, balance }: { points: number; balance: number }) {
       <div
         className="animate-slide-up-fade-in flex items-center gap-2 px-4 py-2 rounded-lg backdrop-blur-md"
         style={{
-          background: `linear-gradient(135deg, ${accentColor.value}40, rgba(0,0,0,0.6))`,
+          background: `linear-gradient(135deg, color-mix(in srgb, var(--oc-hl) 18%, transparent), rgba(0,0,0,0.6))`,
           border: `1px solid ${accentColor.value}`,
           boxShadow: `0 0 18px ${accentColor.shadowValue}`,
         }}
@@ -478,8 +478,8 @@ function Sidebar({ state, claimState }: { state: AdState; claimState: DailyClaim
     <div
       className="w-72 shrink-0 bg-black/10 backdrop-blur-lg p-5 flex flex-col gap-5 overflow-y-auto"
       style={{
-        borderLeft: `2px solid ${accentColor.value}60`,
-        boxShadow: `0 0 15px ${accentColor.value}30 inset`,
+        borderLeft: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+        boxShadow: `0 0 15px color-mix(in srgb, var(--oc-ink) 11%, transparent) inset`,
       }}
     >
       <div className="flex flex-col gap-2">
@@ -489,8 +489,8 @@ function Sidebar({ state, claimState }: { state: AdState; claimState: DailyClaim
         <div
           className="flex items-center gap-3 px-3 py-2 rounded-lg"
           style={{
-            background: `${accentColor.value}15`,
-            border: `1px solid ${accentColor.value}30`,
+            background: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+            border: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
           }}
         >
           <Icon
@@ -676,8 +676,8 @@ export function ApplixirWindow() {
       style={{
         backgroundColor: bgColor,
         backgroundImage: `linear-gradient(to bottom right, ${bgColor}, rgba(0,0,0,0.9))`,
-        borderColor: `${accentColor.value}30`,
-        boxShadow: `0 0 15px ${accentColor.value}30, inset 0 0 10px ${accentColor.value}20`,
+        borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+        boxShadow: `0 0 15px color-mix(in srgb, var(--oc-ink) 11%, transparent), inset 0 0 10px color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
       }}
     >
       <BorderGlowEffects accent={accentColor.value} />

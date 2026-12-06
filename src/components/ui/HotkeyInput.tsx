@@ -139,7 +139,7 @@ export function HotkeyInput({
         )}
         style={
           recording
-            ? { borderColor: accentColor.value, backgroundColor: `${accentColor.value}20` }
+            ? { borderColor: accentColor.value, backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)` }
             : undefined
         }
       >

@@ -464,8 +464,8 @@ function ClipCard({
       )}
       style={{
         animationDelay: animated ? `${Math.min(index, 24) * 0.04}s` : undefined,
-        backgroundColor: hovered ? `${accentColor.value}20` : undefined,
-        borderColor: hovered ? `${accentColor.value}60` : undefined,
+        backgroundColor: hovered ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
+        borderColor: hovered ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : undefined,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

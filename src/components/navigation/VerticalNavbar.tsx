@@ -148,9 +148,9 @@ export function VerticalNavbar({
         )}
         style={{
           backgroundColor: `rgba(${parseInt(accentColor.value.slice(1, 3), 16)}, ${parseInt(accentColor.value.slice(3, 5), 16)}, ${parseInt(accentColor.value.slice(5, 7), 16)}, 0.4)`,
-          borderRight: `2px solid ${accentColor.value}60`,
-          borderLeft: `2px solid ${accentColor.value}60`,
-          boxShadow: `0 0 10px ${accentColor.value}30 inset`,
+          borderRight: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+          borderLeft: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+          boxShadow: `0 0 10px color-mix(in srgb, var(--oc-ink) 11%, transparent) inset`,
         }}
       >        <div className="mb-12">
           <Logo size="sm" onClick={() => setShowCreditsModal(true)} />

@@ -307,8 +307,8 @@ export function RangeSlider({
               sizeConfig[size].track,
             )}
             style={{
-              backgroundColor: `${accentColor.value}15`,
-              borderColor: `${accentColor.value}40`,
+              backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+              borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
             }}
             ref={trackRef}
           >

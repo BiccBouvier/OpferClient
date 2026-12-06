@@ -1,7 +1,7 @@
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use crate::error::Result;
 use crate::integrations::norisk_packs::NoriskModpacksConfig;
-use crate::minecraft::api::norisk_api::NoRiskApi;
+
 use crate::state::post_init::PostInitializationHandler;
 use async_trait::async_trait;
 use log::{debug, error, info, trace};

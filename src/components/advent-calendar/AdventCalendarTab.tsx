@@ -69,11 +69,11 @@ function AdventDoor({ day, status, reward, shopItemName, onOpen, debugFlag, canO
           : "border-white/10 hover:border-white/20"
       }`}
       style={{
-        backgroundColor: isHovered && !isLocked ? `${accentColor.value}20` : isHovered && isLocked ? `${accentColor.value}10` : undefined,
-        borderColor: isHovered && !isLocked ? `${accentColor.value}60` : isHovered && isLocked ? `${accentColor.value}30` : undefined,
+        backgroundColor: isHovered && !isLocked ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : isHovered && isLocked ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)` : undefined,
+        borderColor: isHovered && !isLocked ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : isHovered && isLocked ? `color-mix(in srgb, var(--oc-ink) 11%, transparent)` : undefined,
         transform: isHovered && !isLocked ? "scale(1.05)" : "scale(1)",
         boxShadow: isHovered && !isLocked 
-          ? `0 0 20px ${accentColor.value}40, 0 4px 12px rgba(0,0,0,0.3)` 
+          ? `0 0 20px color-mix(in srgb, var(--oc-hl) 18%, transparent), 0 4px 12px rgba(0,0,0,0.3)` 
           : "0 2px 8px rgba(0,0,0,0.2)",
         zIndex: isHovered ? 10 : 1,
       }}
@@ -101,7 +101,7 @@ function AdventDoor({ day, status, reward, shopItemName, onOpen, debugFlag, canO
               style={{ 
                 color: accentColor.value,
                 transform: isHovered ? "scale(1.1) rotate(5deg)" : "scale(1)",
-                filter: isHovered ? `drop-shadow(0 0 8px ${accentColor.value}80)` : undefined,
+                filter: isHovered ? `drop-shadow(0 0 8px color-mix(in srgb, var(--oc-hl) 35%, transparent))` : undefined,
               }}
             />
             <span
@@ -131,7 +131,7 @@ function AdventDoor({ day, status, reward, shopItemName, onOpen, debugFlag, canO
               style={{
                 transform: isHovered ? "scale(1.15) rotate(-5deg)" : "scale(1)",
                 color: isHovered ? accentColor.value : undefined,
-                filter: isHovered ? `drop-shadow(0 0 6px ${accentColor.value}60)` : undefined,
+                filter: isHovered ? `drop-shadow(0 0 6px color-mix(in srgb, var(--oc-hl) 26%, transparent))` : undefined,
               }}
             />
             <span

@@ -43,7 +43,7 @@ export function LegalAcceptanceModal() {
         key={`${doc.slug}:${doc.locale}`}
         onClick={() => url && openExternalUrl(url)}
         className="group w-full flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5"
-        style={{ borderColor: `${accentColor.value}26` }}
+        style={{ borderColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)` }}
       >
         <Icon icon="solar:document-text-linear" className="w-5 h-5 mt-0.5 text-white/50 flex-shrink-0" />
         <span className="flex-1 min-w-0">
@@ -52,7 +52,7 @@ export function LegalAcceptanceModal() {
             {consent && (
               <span
                 className="px-1.5 py-px rounded border text-[10px] whitespace-nowrap"
-                style={{ color: accentColor.value, borderColor: `${accentColor.value}80` }}
+                style={{ color: accentColor.value, borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }}
               >
                 {t("legal.consent_required")}
               </span>
@@ -62,7 +62,7 @@ export function LegalAcceptanceModal() {
           {!firstTime && doc.changeSummary && (
             <span
               className="block mt-2 pl-3 border-l-2 text-sm font-minecraft text-white/70 leading-relaxed whitespace-pre-line"
-              style={{ borderColor: `${accentColor.value}60` }}
+              style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)` }}
             >
               {doc.changeSummary}
             </span>
@@ -109,7 +109,7 @@ export function LegalAcceptanceModal() {
         </p>
         <div
           className="rounded-md border divide-y overflow-hidden"
-          style={{ borderColor: `${accentColor.value}40`, backgroundColor: `${accentColor.value}0d` }}
+          style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)`, backgroundColor: `color-mix(in srgb, var(--oc-ink) 3%, transparent)` }}
         >
           {documents.map(renderDocument)}
         </div>

@@ -360,7 +360,7 @@ export function ProfileSettings({ profile, onClose }: ProfileSettingsProps) {
                       ? "text-white"
                       : "bg-transparent text-white/60 hover:bg-white/5 hover:text-white/90",
                   )}
-                  style={isActive ? { backgroundColor: `${accentColor.value}26` } : undefined}
+                  style={isActive ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)` } : undefined}
                   onClick={() => handleTabClick(tab.id)}
                 >
                   <Icon

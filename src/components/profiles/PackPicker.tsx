@@ -66,9 +66,9 @@ export function PackPicker({
           ref={triggerRef}
           disabled={pending}
           onClick={() => setOpen(v => !v)}
-          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = `${accentColor.value}33`; }}
-          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = `${accentColor.value}1a`; }}
-          style={{ backgroundColor: `${accentColor.value}1a`, borderColor: `${accentColor.value}40` }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 12%, transparent)`; }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 6%, transparent)`; }}
+          style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)`, borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)` }}
           className={`rounded-md border font-minecraft text-white flex items-center gap-1.5 transition-colors ${
             isSm ? "h-8 px-2.5 text-xs max-w-[220px]" : "w-full h-11 px-3 text-base justify-between"
           } ${pending ? "opacity-60 cursor-default" : ""}`}

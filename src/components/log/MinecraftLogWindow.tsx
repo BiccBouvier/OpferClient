@@ -116,7 +116,7 @@ export function MinecraftLogWindow({ crashedProcess }: MinecraftLogWindowProps) 
     <div
       className="h-screen flex flex-col"
       style={{
-        background: `linear-gradient(135deg, ${accentColor.value}20 0%, ${accentColor.value}10 50%, ${accentColor.value}18 100%)`,
+        background: `linear-gradient(135deg, color-mix(in srgb, var(--oc-ink) 8%, transparent) 0%, color-mix(in srgb, var(--oc-ink) 4%, transparent) 50%, color-mix(in srgb, var(--oc-ink) 6%, transparent) 100%)`,
       }}
     >
       <LogWindowTitlebar />

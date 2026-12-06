@@ -25,13 +25,13 @@ export function SettingRow({
   children,
 }: SettingRowProps) {
   const labelNode = (
-    <span className="font-minecraft text-base text-white">{label}</span>
+    <span className="font-minecraft text-[14.5px] text-white" style={{ fontWeight: 600 }}>{label}</span>
   );
 
   return (
     <div
       className={cn(
-        "flex gap-4 py-3 border-b border-white/10 last:border-b-0",
+        "flex gap-4 py-3 border-b border-[var(--oc-line)] last:border-b-0",
         vertical ? "flex-col" : "items-center justify-between",
         disabled && "opacity-50",
         className,
@@ -40,7 +40,7 @@ export function SettingRow({
       <div className="min-w-0">
         {tooltip ? <SimpleTooltip content={tooltip}>{labelNode}</SimpleTooltip> : labelNode}
         {description && (
-          <div className="font-minecraft text-xs text-white/50 mt-0.5">
+          <div className="font-minecraft text-[12.5px] mt-0.5" style={{ color: "var(--oc-ink2)" }}>
             {description}
           </div>
         )}

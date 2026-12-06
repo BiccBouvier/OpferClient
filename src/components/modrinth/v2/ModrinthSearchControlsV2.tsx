@@ -184,11 +184,7 @@ export const ModrinthSearchControlsV2: React.FC<
               )}
               title={t('content.search_curseforge')}
             >
-              <img
-                src="https://cdn.norisk.gg/misc/curseforge.webp"
-                alt="CurseForge"
-                className="w-5 h-5 object-contain"
-              />
+              <Icon icon="simple-icons:curseforge" className="w-5 h-5" style={{ color: "#F16436" }} />
               <span className="hidden sm:inline">CurseForge</span>
             </button>
           </div>

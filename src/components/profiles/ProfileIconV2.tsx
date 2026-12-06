@@ -35,8 +35,8 @@ export function ProfileIconV2({
     <div
       className={`${sizeClasses[size]} rounded-lg border-2 flex items-center justify-center overflow-hidden ${className}`}
       style={{
-        backgroundColor: `${accentColor.value}20`,
-        borderColor: `${accentColor.value}60`,
+        backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+        borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
       }}
     >
       <ProfileIcon

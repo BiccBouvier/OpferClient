@@ -342,7 +342,7 @@ export function ExportSettingsTab({
                         isSelected
                           ? {
                               borderColor: accentColor.value,
-                              boxShadow: `0 0 0 2px ${accentColor.value}55`,
+                              boxShadow: `0 0 0 2px color-mix(in srgb, var(--oc-hl) 23%, transparent)`,
                             }
                           : undefined
                       }
@@ -450,7 +450,7 @@ export function ExportSettingsTab({
                 style={{
                   width: `${exportProgress}%`,
                   backgroundColor: accentColor.value,
-                  boxShadow: `0 0 10px ${accentColor.value}80`,
+                  boxShadow: `0 0 10px color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
                 }}
               />
             </div>

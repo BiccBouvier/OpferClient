@@ -61,8 +61,8 @@ export function StatusSelector({ currentStatus }: StatusSelectorProps) {
           isChanging && "opacity-50 cursor-not-allowed"
         )}
         style={{
-          backgroundColor: `${accentColor.value}15`,
-          border: `1px solid ${accentColor.value}40`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+          border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
         }}
         disabled={isChanging}
       >

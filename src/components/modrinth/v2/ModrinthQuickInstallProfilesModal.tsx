@@ -529,8 +529,8 @@ export function ModrinthQuickInstallProfilesModal({
                         }
                         onMouseEnter={(e) => {
                           if (isInstalled) {
-                            e.currentTarget.style.backgroundColor = `${accentColor.value}20`;
-                            e.currentTarget.style.textShadow = `0 0 8px ${accentColor.value}40`;
+                            e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
+                            e.currentTarget.style.textShadow = `0 0 8px color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
                           }
                         }}
                         onMouseLeave={(e) => {

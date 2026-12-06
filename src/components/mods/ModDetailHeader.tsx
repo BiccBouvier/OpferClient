@@ -418,8 +418,8 @@ export function ModDetailHeader({ project, accentColor, showVersions, onToggleVe
       <div
         className="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border self-center sm:self-start"
         style={{
-          borderColor: `${accentColor.value}30`,
-          backgroundColor: `${accentColor.value}10`,
+          borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
         }}
       >
         {project.icon_url ? (

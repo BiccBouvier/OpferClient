@@ -268,8 +268,8 @@ function CapeItemDisplay({
           style={{
             width: `${displayWidth}px`,
             height: `${displayHeight}px`,
-            backgroundColor: isHovered ? `${accentColor.value}20` : 'transparent',
-            borderColor: isEquipped ? accentColor.value : (isHovered ? `${accentColor.value}60` : 'transparent'),
+            backgroundColor: isHovered ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : 'transparent',
+            borderColor: isEquipped ? accentColor.value : (isHovered ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : 'transparent'),
           }}
         >
           {(() => {
@@ -820,7 +820,7 @@ export function CapeList({
         >
           <span
             className="absolute inset-x-0 top-0 h-[2px] rounded-t-sm"
-            style={{ backgroundColor: `${accentColor.value}80` }}
+            style={{ backgroundColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }}
           />
           <ul className="py-1">
             <li

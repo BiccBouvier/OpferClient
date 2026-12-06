@@ -65,7 +65,7 @@ export function VersionSelectDropdown({
           disabled={latestOption.selected}
           onMouseEnter={(event) => {
             if (!latestOption.selected)
-              event.currentTarget.style.backgroundColor = `${accentColor.value}40`;
+              event.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
           }}
           onMouseLeave={(event) => {
             if (!latestOption.selected)
@@ -135,7 +135,7 @@ export function VersionSelectDropdown({
               disabled={isCurrent}
               onMouseEnter={(event) => {
                 if (!isCurrent)
-                  event.currentTarget.style.backgroundColor = `${accentColor.value}40`;
+                  event.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
               }}
               onMouseLeave={(event) => {
                 if (!isCurrent)

@@ -59,7 +59,7 @@ export function LauncherGroupSection({
     <div
       className="overflow-hidden rounded-lg border bg-black/20 transition-colors"
       style={{
-        borderColor: selectedHere > 0 ? `${accentColor.value}45` : "rgba(255,255,255,0.1)",
+        borderColor: selectedHere > 0 ? `color-mix(in srgb, var(--oc-hl) 19%, transparent)` : "rgba(255,255,255,0.1)",
       }}
     >
       <div

@@ -187,8 +187,8 @@ const FilterOption = ({
         isSelected ? "text-white" : "text-gray-300 hover:text-white"
       )}
       style={{
-        backgroundColor: isSelected ? `${accentColor.value}20` : undefined,
-        borderColor: isSelected ? `${accentColor.value}60` : undefined,
+        backgroundColor: isSelected ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
+        borderColor: isSelected ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : undefined,
       }}
     >
       <span className="flex items-center flex-grow text-left">

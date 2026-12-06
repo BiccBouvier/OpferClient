@@ -188,7 +188,7 @@ export const ModrinthQuickInstallModalV2: React.FC<ModrinthQuickInstallModalV2Pr
           <div className="mb-1">
             <div 
               className="max-h-60 overflow-y-auto border custom-scrollbar" 
-              style={{ borderColor: `${accentColor.value}80` }}
+              style={{ borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }}
             >
               {profiles.length > 0 ? (
                 [...profiles]
@@ -211,8 +211,8 @@ export const ModrinthQuickInstallModalV2: React.FC<ModrinthQuickInstallModalV2Pr
                           "p-3 border-b last:border-b-0 flex justify-between items-center hover:bg-white/10 transition-colors duration-150"
                         )}
                         style={{
-                          backgroundColor: profile.id === selectedProfileId ? `${accentColor.value}50` : `${accentColor.value}30`,
-                          borderBottomColor: `${accentColor.value}80`,
+                          backgroundColor: profile.id === selectedProfileId ? `color-mix(in srgb, var(--oc-hl) 22%, transparent)` : `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+                          borderBottomColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
                         }}
                       >
                         <div className="text-white flex-grow mr-3 min-w-0">

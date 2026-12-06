@@ -415,8 +415,8 @@ export function ModDetailVersions({ project, targetProfile, installTarget }: Mod
       <div
         className="mb-4 p-3 rounded-lg border backdrop-blur-sm"
         style={{
-          backgroundColor: `${accentColor.value}10`,
-          borderColor: `${accentColor.value}30`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
+          borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
         }}
       >
         <div className="flex flex-wrap gap-2 items-center">
@@ -461,8 +461,8 @@ export function ModDetailVersions({ project, targetProfile, installTarget }: Mod
             <div
               className="flex-1 border rounded-md h-[40px] overflow-x-auto overflow-y-hidden whitespace-nowrap hide-scrollbar"
               style={{
-                backgroundColor: `${accentColor.value}08`,
-                borderColor: `${accentColor.value}30`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 2%, transparent)`,
+                borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
               }}
             >
               <div className="flex items-center gap-1.5 p-2">
@@ -543,8 +543,8 @@ export function ModDetailVersions({ project, targetProfile, installTarget }: Mod
               onClick={() => setDisplayedCount(prev => prev + 10)}
               className="w-full mt-2 py-2 rounded-lg text-xs font-minecraft transition-colors"
               style={{
-                backgroundColor: `${accentColor.value}15`,
-                borderColor: `${accentColor.value}30`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+                borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                 color: accentColor.value,
               }}
             >
@@ -556,9 +556,9 @@ export function ModDetailVersions({ project, targetProfile, installTarget }: Mod
         <div
           className="relative overflow-hidden transition-colors duration-150 rounded-md p-4 text-sm text-gray-400 text-center border-2 border-b-4 backdrop-blur-md"
           style={{
-            borderColor: `${accentColor.value}60`,
+            borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
             borderBottomColor: accentColor.value,
-            backgroundColor: `${accentColor.value}15`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
           }}
         >
           No versions match the selected filters.

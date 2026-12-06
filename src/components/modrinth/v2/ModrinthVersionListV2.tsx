@@ -294,8 +294,8 @@ export const ModrinthVersionListV2: React.FC<ModrinthVersionListV2Props> = ({
       <div
         className="mb-4 p-3 rounded-lg border backdrop-blur-sm"
         style={{
-          backgroundColor: `${accentColor.value}10`,
-          borderColor: `${accentColor.value}30`,
+          backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
+          borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
         }}
       >
         <div className="flex flex-wrap gap-2 items-center">
@@ -385,8 +385,8 @@ export const ModrinthVersionListV2: React.FC<ModrinthVersionListV2Props> = ({
             <div
               className="flex-1 border rounded-md h-[48px] overflow-x-auto overflow-y-hidden whitespace-nowrap hide-scrollbar"
               style={{
-                backgroundColor: `${accentColor.value}08`,
-                borderColor: `${accentColor.value}30`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 2%, transparent)`,
+                borderColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
               }}
             >
               <div className="flex items-center gap-1.5 p-2">
@@ -525,10 +525,10 @@ export const ModrinthVersionListV2: React.FC<ModrinthVersionListV2Props> = ({
         <div
           className="relative overflow-hidden transition-colors duration-150 rounded-md p-4 text-sm text-gray-400 text-center border-2 border-b-4 backdrop-blur-md"
           style={{
-            borderColor: `${accentColor.value}60`,
+            borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
             borderBottomColor: accentColor.value,
             boxShadow: `0 8px 0 rgba(0,0,0,0.3), 0 10px 15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1), inset 0 0 0 1px rgba(255,255,255,0.05)`,
-            backgroundColor: `${accentColor.value}15`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
           }}
         >
           {t('modrinth.no_versions_match_filters')}

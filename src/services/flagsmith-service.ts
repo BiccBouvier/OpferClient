@@ -23,6 +23,12 @@ let cachedBlockedModsConfig: BlockedModsConfig | null = null;
 let configFetchPromise: Promise<BlockedModsConfig> | null = null;
 
 const initializeFlagsmith = async () => {
+  // Opferclient: keine Verbindung zu NoRisk-Feature-Flags (die hätten eine Installations-ID gesendet).
+  // Alle Abfragen bekommen einfach keinen Wert und nehmen ihre Standardwerte.
+  if (true) {
+    flagsmithInitialized = true;
+    return;
+  }
   try {
     const installId = getOrCreateInstallId();
     log('info', `Initializing Flagsmith service with install id ${installId}...`);

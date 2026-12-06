@@ -114,13 +114,14 @@ export function GlobalToaster() {
   const baseStyles = getToastBaseStyles({ accentColor: accentColor.value, borderRadius });
 
   useEffect(() => {
-    if (!isBackgroundAnimationEnabled) return;
+    // Opferclient: Farben kommen aus dem OpferChat-Design, keine Animation nötig
+    if (true) return;
 
     const toasts = document.querySelectorAll('[id^="toast-"]');
     toasts.forEach((toast) => {
       gsap.to(toast, {
-        backgroundColor: `${accentColor.value}30`,
-        borderColor: `${accentColor.value}80`,
+        backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+        borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
         borderBottomColor: accentColor.value,
         duration: 0.2,
         ease: "power2.out",

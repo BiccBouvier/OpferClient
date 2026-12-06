@@ -68,7 +68,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             <div
               className="w-24 h-24 rounded-lg flex items-center justify-center border-2 overflow-hidden"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 borderColor: accentColor.value,
               }}
             >
@@ -122,7 +122,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             <div
               className="w-24 h-24 rounded-lg flex items-center justify-center border-2"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 borderColor: accentColor.value,
               }}
             >
@@ -151,7 +151,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             <div
               className="w-24 h-24 rounded-lg flex items-center justify-center border-2"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 borderColor: accentColor.value,
               }}
             >
@@ -181,7 +181,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             <div
               className="w-24 h-24 rounded-lg flex items-center justify-center border-2"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 borderColor: accentColor.value,
               }}
             >
@@ -212,7 +212,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             <div
               className="w-full h-64 rounded-lg flex items-center justify-center border-2 overflow-hidden relative"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 borderColor: accentColor.value,
                 minHeight: '256px',
               }}

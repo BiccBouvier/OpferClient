@@ -91,20 +91,20 @@ export function ActionButton({
         return {
           className: `${baseClasses} text-white`,
           style: {
-            backgroundColor: `${accentColor.value}20`,
-            borderColor: `${accentColor.value}60`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+            borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
             color: 'white',
           },
           onMouseEnter: (e: React.MouseEvent<HTMLButtonElement>) => {
             if (!disabled) {
-              e.currentTarget.style.backgroundColor = `${accentColor.value}30`;
-              e.currentTarget.style.borderColor = `${accentColor.value}80`;
+              e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 11%, transparent)`;
+              e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 35%, transparent)`;
             }
           },
           onMouseLeave: (e: React.MouseEvent<HTMLButtonElement>) => {
             if (!disabled) {
-              e.currentTarget.style.backgroundColor = `${accentColor.value}20`;
-              e.currentTarget.style.borderColor = `${accentColor.value}60`;
+              e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
+              e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 26%, transparent)`;
             }
           },
         };
@@ -136,7 +136,7 @@ export function ActionButton({
           },
           onMouseEnter: (e: React.MouseEvent<HTMLButtonElement>) => {
             if (!disabled) {
-              e.currentTarget.style.backgroundColor = `${accentColor.value}10`;
+              e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 4%, transparent)`;
               e.currentTarget.style.color = 'white';
             }
           },
@@ -158,9 +158,9 @@ export function ActionButton({
           },
           onMouseEnter: (e: React.MouseEvent<HTMLButtonElement>) => {
             if (!disabled) {
-              e.currentTarget.style.backgroundColor = `${accentColor.value}20`;
+              e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
               e.currentTarget.style.color = accentColor.value;
-              e.currentTarget.style.textShadow = `0 0 8px ${accentColor.value}40`;
+              e.currentTarget.style.textShadow = `0 0 8px color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
             }
           },
           onMouseLeave: (e: React.MouseEvent<HTMLButtonElement>) => {

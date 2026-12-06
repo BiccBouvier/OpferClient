@@ -446,6 +446,15 @@ export const useThemeStore = create<ThemeState>()(
         if (rgbValue) {
           document.documentElement.style.setProperty("--accent-rgb", rgbValue);
         }
+
+        // Opferclient: Textmarker-Farbe für das OpferChat-Design (+ lesbare Schrift darauf)
+        document.documentElement.style.setProperty("--oc-hl", accentColor.value);
+        if (rgbValue) {
+          const [r, g, b] = rgbValue.split(",").map((v) => Number.parseInt(v.trim(), 10) / 255);
+          const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+          const lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+          document.documentElement.style.setProperty("--oc-on-hl", lum > 0.4 ? "#1d2340" : "#ffffff");
+        }
       },      applyBorderRadiusToDOM: () => {
         const { borderRadius } = get();
         

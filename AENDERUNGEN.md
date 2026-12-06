@@ -13,5 +13,11 @@ Geändert ab 6. Dezember 2026 (Opferchat):
 - Eigene, eingebaute Mod-Liste (`src-tauri/opferclient_packs.json`): Opfercheats (standardmäßig aus), Sodium, Lithium,
   FerriteCore, Entity Culling, Iris, Mod Menu, Simple Voice Chat, Fabric API. Modrinth-Versionen werden für jede
   Minecraft-Version automatisch nachgeschlagen.
-- Startseite: ein unsichtbares Profil, Versions-Button (Standard 1.21.11), Mod-Schalter rechts. Navigation nur noch
-  Spielen, Mods, Skins, Einstellungen.
+- Profile: immer ein Profil "Standard" (Minecraft 1.21.11, Fabric, nicht löschbar). Weitere Profile legt man selbst
+  mit "Hinzufügen" an (Name, mit Mods oder Vanilla, Version). Keine vorgefertigten NoRisk-Profile mehr.
+  Die Mod-Schalter gelten pro Profil.
+- Neues Aussehen nach dem OpferChat-Quellcode (dunkles "Schulheft"): kariertes Papier, Seitenleiste wie die Chatliste,
+  Textmarker-Gelb als Akzent, flache Karten, Knöpfe, Schalter und Fenster wie in der App, eigene Strich-Symbole.
+  Hintergrund-Effekte, Schnee, Glüh-Ränder, Milchglas und die Minecraft-Pixelschrift als Standard sind entfernt.
+- Keine NoRisk-Feature-Flags mehr (Flagsmith hätte eine Installations-ID an NoRisk geschickt).
+- Navigation: Spielen, Profile, Mods, Skins, Einstellungen.

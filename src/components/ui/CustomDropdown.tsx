@@ -68,22 +68,22 @@ export function CustomDropdown({
         onClick={() => setIsOpen(!isOpen)}
         className={`flex items-center gap-2 transition-all duration-200 focus:outline-none focus:ring-0 focus:border-transparent ${
           variant === 'search'
-            ? `w-full justify-between bg-black/50 rounded-lg px-4 py-3 border border-white/10 hover:border-white/20 text-white font-minecraft ${isSm ? 'text-sm' : 'text-xl'}`
+            ? `w-full justify-between bg-[var(--oc-paper)] rounded-lg px-3.5 py-2.5 border-[1.5px] border-[var(--oc-line)] text-white font-minecraft ${isSm ? 'text-sm' : 'text-[15px]'}`
             : label
-            ? `w-full justify-between bg-transparent rounded-md px-2 py-1 border border-white/10 hover:border-white/20 bg-black/50 hover:bg-black/60 px-4 py-3 text-white font-minecraft ${isSm ? 'text-sm' : 'text-xl'}`
-            : `bg-transparent rounded-md px-2 py-1 text-white font-minecraft ${isSm ? 'text-sm' : 'text-xl'}`
+            ? `w-full justify-between rounded-md border-[1.5px] border-[var(--oc-line)] bg-[var(--oc-paper)] px-3.5 py-2.5 text-white font-minecraft ${isSm ? 'text-sm' : 'text-[15px]'}`
+            : `bg-transparent rounded-md px-2 py-1 text-white font-minecraft ${isSm ? 'text-sm' : 'text-[15px]'}`
         }`}
         style={{
-          boxShadow: isOpen ? `0 0 0 1px ${accentColor.value}40` : 'none',
+          boxShadow: 'none',
           outline: 'none',
           border: label ? undefined : 'none',
         }}
         onMouseEnter={(e) => {
           if (!label) {
-            e.currentTarget.style.backgroundColor = `${accentColor.value}15`;
+            e.currentTarget.style.backgroundColor = 'var(--oc-hover)';
           } else if (variant === 'search') {
             // Search variant hover effect - border color change
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            e.currentTarget.style.borderColor = '#3b416b';
           }
         }}
         onMouseLeave={(e) => {
@@ -91,7 +91,7 @@ export function CustomDropdown({
             e.currentTarget.style.backgroundColor = 'transparent';
           } else if (variant === 'search') {
             // Reset search variant border
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            e.currentTarget.style.borderColor = 'var(--oc-line)';
           }
         }}
         title={selectedOption?.label}
@@ -129,7 +129,7 @@ export function CustomDropdown({
                       : 'text-white/80 hover:bg-white/5 hover:text-white'
                   }`}
                   style={{
-                    backgroundColor: option.value === value ? `${accentColor.value}20` : undefined,
+                    backgroundColor: option.value === value ? 'var(--oc-sel)' : undefined,
                   }}
                 >
                   {option.icon && (
@@ -141,7 +141,7 @@ export function CustomDropdown({
                       <Icon
                         icon="solar:check-circle-bold"
                         className="w-4 h-4"
-                        style={{ color: accentColor.value }}
+                        style={{ color: 'var(--oc-hl)' }}
                       />
                     )}
                   </div>

@@ -107,7 +107,7 @@ export function IconPicker({ selected, onSelect, onClose }: IconPickerProps) {
 
   const activeStyle = (active: boolean): React.CSSProperties =>
     active
-      ? { borderColor: accentColor.value, boxShadow: `0 0 0 2px ${accentColor.value}55` }
+      ? { borderColor: accentColor.value, boxShadow: `0 0 0 2px color-mix(in srgb, var(--oc-hl) 23%, transparent)` }
       : {};
 
   return (

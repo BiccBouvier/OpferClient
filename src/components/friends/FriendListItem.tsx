@@ -124,8 +124,8 @@ export const FriendListItem = memo(function FriendListItem({ friend }: FriendLis
     <div
       className="flex items-center gap-3 p-3 rounded-xl transition-all duration-200 cursor-pointer"
       style={{
-        backgroundColor: isHovered ? `${accentColor.value}25` : `${accentColor.value}15`,
-        border: `1px solid ${isHovered ? `${accentColor.value}60` : `${accentColor.value}40`}`,
+        backgroundColor: isHovered ? `color-mix(in srgb, var(--oc-ink) 9%, transparent)` : `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+        border: `1px solid ${isHovered ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : `color-mix(in srgb, var(--oc-hl) 18%, transparent)`}`,
         transform: isHovered ? "translateX(-2px)" : "none",
       }}
       onMouseEnter={() => setIsHovered(true)}
@@ -138,14 +138,14 @@ export const FriendListItem = memo(function FriendListItem({ friend }: FriendLis
             src={avatarUrl}
             alt={friend.username}
             className="w-12 h-12 rounded-lg"
-            style={{ border: `2px solid ${accentColor.value}50` }}
+            style={{ border: `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)` }}
           />
         ) : (
           <div
             className="w-12 h-12 rounded-lg flex items-center justify-center"
-            style={{ backgroundColor: `${accentColor.value}20`, border: `2px solid ${accentColor.value}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, border: `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)` }}
           >
-            <Icon icon="solar:user-bold" className="w-6 h-6" style={{ color: `${accentColor.value}60` }} />
+            <Icon icon="solar:user-bold" className="w-6 h-6" style={{ color: `color-mix(in srgb, var(--oc-hl) 26%, transparent)` }} />
           </div>
         )}
         <div
@@ -184,17 +184,17 @@ export const FriendListItem = memo(function FriendListItem({ friend }: FriendLis
             }}
             className="p-2 rounded-lg transition-all duration-200 hover:scale-110"
             style={{
-              backgroundColor: activeChatFriend?.uuid === friend.uuid ? `${accentColor.value}40` : `${accentColor.value}20`,
-              border: `1px solid ${accentColor.value}40`,
+              backgroundColor: activeChatFriend?.uuid === friend.uuid ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+              border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
               color: accentColor.value,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = `${accentColor.value}40`;
-              e.currentTarget.style.borderColor = `${accentColor.value}70`;
+              e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
+              e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 31%, transparent)`;
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = activeChatFriend?.uuid === friend.uuid ? `${accentColor.value}40` : `${accentColor.value}20`;
-              e.currentTarget.style.borderColor = `${accentColor.value}40`;
+              e.currentTarget.style.backgroundColor = activeChatFriend?.uuid === friend.uuid ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : `color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
+              e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
             }}
             title={t('friends.chat')}
           >
@@ -210,17 +210,17 @@ export const FriendListItem = memo(function FriendListItem({ friend }: FriendLis
           disabled={isRemoving}
           className="p-2 rounded-lg transition-all duration-200 hover:scale-110"
           style={{
-            backgroundColor: `${accentColor.value}20`,
-            border: `1px solid ${accentColor.value}40`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+            border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
             color: accentColor.value,
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = `${accentColor.value}40`;
-            e.currentTarget.style.borderColor = `${accentColor.value}70`;
+            e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
+            e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 31%, transparent)`;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = `${accentColor.value}20`;
-            e.currentTarget.style.borderColor = `${accentColor.value}40`;
+            e.currentTarget.style.backgroundColor = `color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
+            e.currentTarget.style.borderColor = `color-mix(in srgb, var(--oc-hl) 18%, transparent)`;
           }}
           title={t('friends.remove_friend')}
         >

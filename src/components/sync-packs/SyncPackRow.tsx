@@ -158,8 +158,8 @@ export function SyncPackRow({
       style={
         selected
           ? {
-              backgroundColor: `${accentColor.value}1a`,
-              borderColor: `${accentColor.value}66`,
+              backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)`,
+              borderColor: `color-mix(in srgb, var(--oc-hl) 28%, transparent)`,
             }
           : undefined
       }

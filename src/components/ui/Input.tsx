@@ -187,38 +187,23 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">        <div
           ref={containerRef}          className={cn(
-            "relative overflow-hidden backdrop-blur-md",
-            getBorderClasses(),
-            radiusClass,
+            "relative overflow-hidden transition-colors",
             error ? "border-red-500" : "",
             props.disabled ? "opacity-50 cursor-not-allowed" : "",
             sizeClasses,
             className,
           )}
           style={{
-            backgroundColor: `${accentColor.value}${isHovered || isFocused ? "50" : "30"}`,
-            borderColor: error
-              ? "rgba(239, 68, 68, 0.6)"
-              : `${accentColor.value}${isHovered || isFocused ? "90" : "80"}`,
-            borderBottomColor: error
-              ? "rgb(185, 28, 28)"
-              : isHovered || isFocused
-                ? accentColor.hoverValue
-                : accentColor.value,
-            boxShadow:
-              variant === "3d"
-                ? `0 4px 0 rgba(0,0,0,0.3), 0 6px 10px rgba(0,0,0,0.35)`
-                : "none",
-            filter:
-              (isFocused || isHovered) && !props.disabled
-                ? "brightness(1.1)"
-                : "brightness(1)",
-            ...createRadiusStyle(borderRadius),
+            // Opferclient: Eingabefeld wie in OpferChat (.fld)
+            backgroundColor: "var(--oc-paper)",
+            border: "1.5px solid",
+            borderColor: error ? "var(--oc-red)" : isFocused ? "var(--oc-ink2)" : isHovered ? "#3b416b" : "var(--oc-line)",
+            borderRadius: 12,
           }}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          {variant === "3d" && (
+          {false && (
             <span
               className="absolute inset-x-0 top-0 h-[2px] transition-colors duration-200"
               style={{
@@ -226,13 +211,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                   ? "rgba(239, 68, 68, 0.8)"
                   : isHovered || isFocused
                     ? accentColor.hoverValue
-                    : `${accentColor.value}80`,
+                    : `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
                 opacity: isHovered || isFocused ? 1 : 0.8,                borderTopLeftRadius: borderRadius === 0 ? "0" : `${borderRadius}px`,
                 borderTopRightRadius: borderRadius === 0 ? "0" : `${borderRadius}px`,
               }}
             />
           )}          <div className="flex items-center h-full w-full transition-transform duration-200" style={{
-            transform: isHovered && !props.disabled ? "scale(1.05)" : "scale(1)",
+            transform: "none",
           }}>
             {icon && (
               <div className="flex items-center justify-center w-10 h-full text-white">

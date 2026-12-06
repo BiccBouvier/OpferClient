@@ -171,8 +171,8 @@ export function RolloutIndicator() {
               left: pos.x,
               top: pos.top,
               bottom: pos.bottom,
-              backgroundColor: `${accentColor.value}22`,
-              borderColor: `${accentColor.value}80`,
+              backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+              borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)`,
               borderBottomColor: accentColor.value,
               backdropFilter: "blur(14px)",
               boxShadow: "0 8px 24px rgba(0, 0, 0, 0.55)",
@@ -183,8 +183,8 @@ export function RolloutIndicator() {
             <div
               className="flex items-center gap-2.5 px-4 py-3 border-b-2"
               style={{
-                backgroundColor: `${accentColor.value}30`,
-                borderColor: `${accentColor.value}60`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+                borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
               }}
             >
               <Icon

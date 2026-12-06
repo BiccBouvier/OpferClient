@@ -147,8 +147,8 @@ function InstanceItem({
     <div
       className="relative p-3 rounded-lg bg-black/20 border border-white/10 hover:border-white/20 cursor-pointer transition-all duration-200"
       style={{
-        borderColor: isSelected ? `${accentColor.value}60` : undefined,
-        backgroundColor: isSelected ? `${accentColor.value}10` : undefined,
+        borderColor: isSelected ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : undefined,
+        backgroundColor: isSelected ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)` : undefined,
       }}
       onClick={onSelect}
       onMouseEnter={() => onHover(true)}
@@ -171,8 +171,8 @@ function InstanceItem({
         <div
           className="relative w-11 h-11 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0 border-2 transition-all duration-200"
           style={{
-            backgroundColor: isHovered || isSelected ? `${accentColor.value}20` : "transparent",
-            borderColor: isHovered || isSelected ? `${accentColor.value}60` : "transparent",
+            backgroundColor: isHovered || isSelected ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : "transparent",
+            borderColor: isHovered || isSelected ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : "transparent",
           }}
         >
           {instance.profileImageUrl ? (
@@ -528,7 +528,7 @@ export function InstanceSidebar({
                         ? "rgba(251, 191, 36, 0.7)"
                         : selectedInstance.memoryUsage / selectedInstance.memoryMax > 0.8
                           ? "rgba(248, 113, 113, 0.7)"
-                          : `${accentColor.value}90`,
+                          : `color-mix(in srgb, var(--oc-hl) 40%, transparent)`,
                     }}
                   />
                 </div>
@@ -550,7 +550,7 @@ export function InstanceSidebar({
                       width: `${Math.min(selectedInstance.cpuUsage, 100)}%`,
                       backgroundColor: selectedInstance.cpuUsage > 80
                         ? "rgba(248, 113, 113, 0.7)"
-                        : `${accentColor.value}90`,
+                        : `color-mix(in srgb, var(--oc-hl) 40%, transparent)`,
                     }}
                   />
                 </div>

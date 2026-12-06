@@ -7,6 +7,7 @@ import { Icon } from "@iconify/react";
 import { cn } from "../../lib/utils";
 import { useThemeStore } from "../../store/useThemeStore";
 import { IconButton } from "./buttons/IconButton";
+import { OcIcon } from "../opferclient/OcIcon";
 
 interface ModalProps {
   title: string;
@@ -114,54 +115,46 @@ export function Modal({
 
   const getBoxShadow = () => {
     if (variant === "3d") {
-      return `0 10px 0 rgba(0,0,0,0.3), 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 0 ${accentColor.value}40, inset 0 0 0 1px ${accentColor.value}20`;
+      return `0 10px 0 rgba(0,0,0,0.3), 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 0 color-mix(in srgb, var(--oc-hl) 18%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--oc-ink) 8%, transparent)`;
     }
     return "none";
   };
+  // Opferclient: Fenster wie in OpferChat (.ov.c .sc): Blatt-Farbe, große Rundung, dunkler Schleier
+  void getBorderClasses;
+  void getBoxShadow;
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md glass-scrim"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 glass-scrim"
+      style={{ background: "var(--oc-veil)" }}
       onClick={handleBackdropClick}
     >
       <div
         className={cn(
-          "glass-panel relative flex flex-col w-full rounded-lg overflow-hidden max-h-[90vh]",
-          getBorderClasses(),
-          variant === "3d" ? "shadow-2xl" : "",
+          "glass-panel oc-pop relative flex flex-col w-full overflow-hidden max-h-[90vh]",
           widthClasses[width],
           className,
         )}
         style={{
-          backgroundColor: `${accentColor.value}20`,
-          borderColor: `${accentColor.value}80`,
-          borderBottomColor: accentColor.value,
-          boxShadow: getBoxShadow(),
+          backgroundColor: "var(--oc-sheet)",
+          border: "1px solid var(--oc-line)",
+          borderRadius: 20,
+          boxShadow: "0 24px 60px -20px rgba(0,0,0,0.8)",
         }}
       >
-        {variant === "3d" && (
-          <span
-            className="absolute inset-x-0 top-0 h-[2px] rounded-t-sm"
-            style={{ backgroundColor: `${accentColor.value}80` }}
-          />
-        )}
-
         <div
           ref={headerRef}
-          className="flex items-center justify-between px-6 py-4 border-b-2 flex-shrink-0"
-          style={{
-            borderColor: `${accentColor.value}60`,
-            backgroundColor: `${accentColor.value}30`,
-          }}
+          className="flex items-center justify-between px-6 py-4 flex-shrink-0"
+          style={{ borderBottom: "1px solid var(--oc-line)" }}
         >
           <div className="flex items-center space-x-3">
             {titleIcon && (
-              <span className="text-white flex-shrink-0 flex items-center">
+              <span className="text-[var(--oc-ink)] flex-shrink-0 flex items-center">
                 {titleIcon}
               </span>
             )}
             <div className="flex flex-col">
-              <h2 className="text-lg font-smallcaps text-white">
+              <h2 className="text-[18px] text-[var(--oc-ink)]" style={{ fontWeight: 700 }}>
                 {title}
               </h2>
               {titleSubtitle && <div className="mt-0.5">{titleSubtitle}</div>}
@@ -172,7 +165,7 @@ export function Modal({
             {!hideCloseButton && (
               <IconButton
                 ref={closeButtonRef}
-                icon={<Icon icon="solar:close-circle-bold" />}
+                icon={<OcIcon name="x" size={20} />}
                 onClick={(e) => {
                   e.stopPropagation();
                   onClose();
@@ -194,7 +187,7 @@ export function Modal({
 
         {footer && (
           <div className="flex-shrink-0">
-            <div className="border-t border-white/10 mx-6 mt-4 mb-4"></div>
+            <div className="mx-6 mt-4 mb-4" style={{ borderTop: "1px solid var(--oc-line)" }}></div>
             <div className="px-6 pb-4">
               {footer}
             </div>

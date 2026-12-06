@@ -20,8 +20,8 @@ export function DropdownFooter({ className, children }: DropdownFooterProps) {
         className,
       )}
       style={{
-        backgroundColor: `${accentColor.value}15`,
-        borderTopColor: `${accentColor.value}30`,
+        backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+        borderTopColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
       }}
     >
       {children}

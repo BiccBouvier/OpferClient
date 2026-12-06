@@ -7,7 +7,7 @@ import { SkinsTab } from "../components/tabs/SkinsTab";
 import { StoreTab } from "../components/tabs/StoreTab";
 import { ClipsPage } from "../components/tabs/ClipsPage";
 import { BrowseTabWrapper } from "../components/profiles/BrowseTabWrapper";
-import { ProfilesTabV2 } from "../components/tabs/ProfilesTabV2";
+import { ProfilesPage } from "../components/opferclient/ProfilesPage";
 import { ProfileDetailViewV2Wrapper } from "../components/profiles/ProfileDetailViewV2Wrapper";
 // DISABLED: Advent Calendar (seasonal feature)
 // import { AdventCalendarTab } from "../components/advent-calendar/AdventCalendarTab";
@@ -30,7 +30,7 @@ export const router = createHashRouter([
       },
       {
         path: "profiles",
-        element: <ProfilesTabV2 />,
+        element: <ProfilesPage />,
       },
       {
         path: "profilesv2/:profileId",

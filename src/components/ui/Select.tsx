@@ -99,20 +99,20 @@ export function Select({
     setIsOpen(false);
   };  const sizeStyles = {
     sm: {
-      container: "h-[42px]",
-      padding: "py-2 px-6",
+      container: "h-[38px]",
+      padding: "py-1.5 px-3",
       text: "text-sm",
       icon: "w-5 h-5",
     },
     md: {
-      container: "h-[50px]",
-      padding: "py-2.5 px-8",
-      text: "text-base",
+      container: "h-[44px]",
+      padding: "py-2 px-3.5",
+      text: "text-[14.5px]",
       icon: "w-6 h-6",
     },
     lg: {
-      container: "h-[58px]",
-      padding: "py-3 px-10",
+      container: "h-[50px]",
+      padding: "py-2.5 px-4",
       text: "text-lg",
       icon: "w-7 h-7",
     },
@@ -235,13 +235,10 @@ export function Select({
         onMouseUp={handleMouseUp}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}        className={cn(
-          "font-smallcaps relative overflow-hidden backdrop-blur-md",
-          "text-white tracking-wider",
-          "flex items-center justify-between w-full",
-          "text-shadow-sm",
-          getBorderClasses(),
-          getRadiusClasses(borderRadius, "input"),
-          "focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-1 focus:ring-offset-black/20",
+          "font-smallcaps relative overflow-hidden",
+          "text-white",
+          "flex items-center justify-between w-full transition-colors",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--oc-blue)]",
           disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
           sizeStyles[size].container,
           sizeStyles[size].padding,
@@ -259,7 +256,7 @@ export function Select({
           ...createRadiusStyle(borderRadius),
         }}
         disabled={disabled}
-      >        {variant === "3d" && (
+      >        {false && (
           <span
             className="absolute inset-x-0 top-0 h-[2px] transition-colors duration-200"
             style={{

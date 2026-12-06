@@ -389,18 +389,17 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
                         ? "text-white"
                         : "bg-transparent text-white/60 hover:bg-white/5 hover:text-white/90",
                     )}
-                    style={isActive ? { backgroundColor: `${accentColor.value}26` } : undefined}
+                    style={isActive ? { backgroundColor: "var(--oc-sel)" } : undefined}
                     onClick={() => selectTab(tab.id)}
                   >
                     <Icon
                       icon={tab.icon}
-                      className="w-6 h-6 transition-colors duration-200"
-                      style={{ color: isActive ? accentColor.value : undefined }}
+                      className="w-5 h-5 transition-colors duration-200"
+                      style={{ color: isActive ? "var(--oc-ink)" : undefined }}
                     />
                     <span
                       className={cn(
-                        "font-smallcaps text-lg transition-colors duration-200",
-                        isActive && "font-medium",
+                        "font-smallcaps text-[14.5px] font-semibold transition-colors duration-200",
                       )}
                     >
                       {tab.label}
@@ -408,7 +407,7 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
                   </button>
 
                   {isActive && !sidebarQuery && tab.children && (
-                    <div className="flex flex-col mt-1 ml-5 border-l border-white/10">
+                    <div className="flex flex-col mt-1 ml-5 border-l border-[var(--oc-line)]">
                       {tab.children.map((child) => {
                         const childActive = activeSection === child.id;
                         return (
@@ -416,12 +415,12 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
                             key={child.id}
                             data-section-id={child.id}
                             className={cn(
-                              "w-full text-left pl-4 pr-2 py-1.5 -ml-px border-l-2 outline-none font-smallcaps text-base transition-[color,border-color] duration-150",
+                              "w-full text-left pl-4 pr-2 py-1.5 -ml-px border-l-2 outline-none font-smallcaps text-[13.5px] transition-[color,border-color] duration-150",
                               childActive
                                 ? "text-white"
                                 : "border-transparent text-white/40 hover:text-white/75",
                             )}
-                            style={childActive ? { borderColor: accentColor.value } : undefined}
+                            style={childActive ? { borderColor: "var(--oc-hl)", borderRadius: 0 } : { borderRadius: 0 }}
                             onClick={() => scrollToSection(child.id)}
                           >
                             {child.label}
@@ -437,7 +436,7 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
         </div>
 
         <div className="flex items-center">
-          <div className="border-l border-white/10 mx-4 my-3 h-[85%]"></div>
+          <div className="border-l border-[var(--oc-line)] mx-4 my-3 h-[85%]"></div>
         </div>
 
         <div className="flex-1 flex flex-col min-w-0 overflow-hidden">

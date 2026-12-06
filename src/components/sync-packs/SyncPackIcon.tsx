@@ -51,8 +51,8 @@ export function SyncPackIcon({
     <div
       className={`${box} flex flex-shrink-0 items-center justify-center overflow-hidden border ${className}`}
       style={{
-        backgroundColor: `${accentColor.value}1a`,
-        borderColor: `${accentColor.value}4d`,
+        backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)`,
+        borderColor: `color-mix(in srgb, var(--oc-hl) 21%, transparent)`,
       }}
     >
       {failed ? (

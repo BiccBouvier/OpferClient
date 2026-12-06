@@ -96,9 +96,9 @@ export function FriendsSidebar() {
             (activeChatFriend || isSettingsOpen) ? "w-[380px] opacity-100" : "w-0 opacity-0"
           )}
           style={{
-            background: `linear-gradient(135deg, ${accentColor.value}40 0%, ${accentColor.value}30 50%, ${accentColor.value}35 100%)`,
-            borderLeft: (activeChatFriend || isSettingsOpen) ? `2px solid ${accentColor.value}50` : "none",
-            boxShadow: (activeChatFriend || isSettingsOpen) ? `inset 0 0 100px ${accentColor.value}25` : "none",
+            background: `linear-gradient(135deg, color-mix(in srgb, var(--oc-hl) 18%, transparent) 0%, color-mix(in srgb, var(--oc-ink) 11%, transparent) 50%, color-mix(in srgb, var(--oc-hl) 15%, transparent) 100%)`,
+            borderLeft: (activeChatFriend || isSettingsOpen) ? `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)` : "none",
+            boxShadow: (activeChatFriend || isSettingsOpen) ? `inset 0 0 100px color-mix(in srgb, var(--oc-ink) 9%, transparent)` : "none",
           }}
         >
           {activeChatFriend && <ChatPanel friend={activeChatFriend} />}
@@ -108,20 +108,20 @@ export function FriendsSidebar() {
         <div
           className="glass-panel w-96 h-full flex flex-col backdrop-blur-md"
           style={{
-            background: `linear-gradient(180deg, ${accentColor.value}45 0%, ${accentColor.value}35 30%, ${accentColor.value}40 100%)`,
-            borderLeft: `2px solid ${accentColor.value}60`,
-            boxShadow: `inset 0 0 120px ${accentColor.value}30, -5px 0 20px rgba(0, 0, 0, 0.5)`,
+            background: `linear-gradient(180deg, color-mix(in srgb, var(--oc-hl) 19%, transparent) 0%, color-mix(in srgb, var(--oc-hl) 15%, transparent) 30%, color-mix(in srgb, var(--oc-hl) 18%, transparent) 100%)`,
+            borderLeft: `2px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
+            boxShadow: `inset 0 0 120px color-mix(in srgb, var(--oc-ink) 11%, transparent), -5px 0 20px rgba(0, 0, 0, 0.5)`,
           }}
         >
-          <div className="p-4" style={{ borderBottom: `1px solid ${accentColor.value}30` }}>
+          <div className="p-4" style={{ borderBottom: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)` }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <button
                   onClick={openSettings}
                   className="p-2 rounded-full transition-all duration-200 hover:scale-105"
                   style={{
-                    backgroundColor: isSettingsOpen ? `${accentColor.value}40` : `${accentColor.value}20`,
-                    border: `1px solid ${isSettingsOpen ? `${accentColor.value}70` : `${accentColor.value}50`}`,
+                    backgroundColor: isSettingsOpen ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
+                    border: `1px solid ${isSettingsOpen ? `color-mix(in srgb, var(--oc-hl) 31%, transparent)` : `color-mix(in srgb, var(--oc-hl) 22%, transparent)`}`,
                   }}
                   title={t('common.settings')}
                 >
@@ -135,7 +135,7 @@ export function FriendsSidebar() {
                 <button
                   onClick={() => { loadFriends(true); loadPendingRequests(); }}
                   className="p-2 rounded-full transition-all duration-200 hover:scale-105"
-                  style={{ backgroundColor: `${accentColor.value}20`, border: `1px solid ${accentColor.value}50`, color: accentColor.value }}
+                  style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, border: `1px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)`, color: accentColor.value }}
                   title={t('common.refresh')}
                 >
                   <Icon icon="solar:refresh-bold" className="w-5 h-5" />
@@ -147,8 +147,8 @@ export function FriendsSidebar() {
                   }}
                   className="p-2 rounded-full transition-all duration-200 hover:scale-105"
                   style={{
-                    backgroundColor: notificationsEnabled ? `${accentColor.value}20` : "rgba(239, 68, 68, 0.2)",
-                    border: `1px solid ${notificationsEnabled ? `${accentColor.value}50` : "rgba(239, 68, 68, 0.5)"}`,
+                    backgroundColor: notificationsEnabled ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : "rgba(239, 68, 68, 0.2)",
+                    border: `1px solid ${notificationsEnabled ? `color-mix(in srgb, var(--oc-hl) 22%, transparent)` : "rgba(239, 68, 68, 0.5)"}`,
                     color: notificationsEnabled ? accentColor.value : "#ef4444",
                   }}
                   title={notificationsEnabled ? t('friends.disable_notifications') : t('friends.enable_notifications')}
@@ -158,7 +158,7 @@ export function FriendsSidebar() {
                 <button
                   onClick={handleClose}
                   className="p-2 rounded-full transition-all duration-200 hover:scale-105"
-                  style={{ backgroundColor: `${accentColor.value}20`, border: `1px solid ${accentColor.value}50`, color: accentColor.value }}
+                  style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, border: `1px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)`, color: accentColor.value }}
                   title={t('common.close')}
                 >
                   <Icon icon="solar:close-circle-bold" className="w-5 h-5" />
@@ -168,10 +168,10 @@ export function FriendsSidebar() {
 
           </div>
 
-          <div className="p-3" style={{ borderBottom: `1px solid ${accentColor.value}30` }}>
+          <div className="p-3" style={{ borderBottom: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)` }}>
             <div
               className="flex rounded-xl p-1"
-              style={{ backgroundColor: `${accentColor.value}15`, border: `1px solid ${accentColor.value}40` }}
+              style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`, border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)` }}
             >
               <button
                 onClick={() => setActiveTab("friends")}
@@ -179,9 +179,9 @@ export function FriendsSidebar() {
                   "flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-minecraft transition-all duration-200"
                 )}
                 style={{
-                  backgroundColor: activeTab === "friends" ? `${accentColor.value}40` : "transparent",
+                  backgroundColor: activeTab === "friends" ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : "transparent",
                   color: activeTab === "friends" ? "white" : "rgba(255,255,255,0.5)",
-                  border: activeTab === "friends" ? `1px solid ${accentColor.value}60` : "1px solid transparent",
+                  border: activeTab === "friends" ? `1px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)` : "1px solid transparent",
                 }}
               >
                 <Icon icon="solar:users-group-rounded-bold" className="w-4 h-4" />
@@ -193,9 +193,9 @@ export function FriendsSidebar() {
                   "flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-minecraft transition-all duration-200"
                 )}
                 style={{
-                  backgroundColor: activeTab === "requests" ? `${accentColor.value}40` : "transparent",
+                  backgroundColor: activeTab === "requests" ? `color-mix(in srgb, var(--oc-hl) 18%, transparent)` : "transparent",
                   color: activeTab === "requests" ? "white" : "rgba(255,255,255,0.5)",
-                  border: activeTab === "requests" ? `1px solid ${accentColor.value}60` : "1px solid transparent",
+                  border: activeTab === "requests" ? `1px solid color-mix(in srgb, var(--oc-hl) 26%, transparent)` : "1px solid transparent",
                 }}
               >
                 <Icon icon="solar:letter-bold" className="w-4 h-4" />
@@ -215,11 +215,11 @@ export function FriendsSidebar() {
               <div
                 className="flex items-center gap-3 px-4 py-3 rounded-xl mt-3"
                 style={{
-                  backgroundColor: `${accentColor.value}15`,
-                  border: `1px solid ${accentColor.value}40`,
+                  backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+                  border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
                 }}
               >
-                <Icon icon="solar:magnifer-bold" className="w-5 h-5" style={{ color: `${accentColor.value}80` }} />
+                <Icon icon="solar:magnifer-bold" className="w-5 h-5" style={{ color: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }} />
                 <input
                   type="text"
                   value={searchQuery}

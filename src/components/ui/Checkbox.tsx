@@ -128,8 +128,8 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(  ({
             onBlur={() => setIsFocused(false)}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}className={cn(
-              "relative flex-shrink-0 flex items-center justify-center backdrop-blur-md",
-              "transition-all duration-200 border-2 bg-white/10",
+              "relative flex-shrink-0 flex items-center justify-center",
+              "transition-colors duration-150 border-2",
               "focus:outline-none focus:ring-2 focus:ring-white/30",
               radiusClass,
               checkboxSizes[effectiveSize],
@@ -137,10 +137,10 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(  ({
               !disabled && "cursor-pointer hover:bg-white/20",
               checked || indeterminate ? "bg-opacity-80" : "bg-opacity-30",
             )}            style={{
-              borderColor: checked || indeterminate ? colors.main : "rgba(255,255,255,0.3)",
-              backgroundColor: checked || indeterminate ? `${colors.main}80` : "rgba(255,255,255,0.1)",
-              filter: isHovered && !disabled ? "brightness(1.1)" : "brightness(1)",
-              transform: isHovered && !disabled ? "scale(1.05)" : "scale(1)",              ...createRadiusStyle(borderRadius),
+              borderColor: checked || indeterminate ? "var(--oc-hl)" : "var(--oc-ink2)",
+              backgroundColor: checked || indeterminate ? "var(--oc-hl)" : "transparent",
+              color: checked || indeterminate ? "var(--oc-on-hl)" : undefined,
+              borderRadius: 7,              ...createRadiusStyle(borderRadius),
             }}
           >
             {(checked || indeterminate) && (

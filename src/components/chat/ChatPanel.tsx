@@ -313,22 +313,22 @@ export function ChatPanel({ friend }: ChatPanelProps) {
         <div
           className="flex items-center justify-between px-3 py-2.5 shrink-0"
           style={{
-            borderBottom: `1px solid ${accentColor.value}40`,
-            background: `linear-gradient(90deg, ${accentColor.value}20, ${accentColor.value}10)`,
+            borderBottom: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+            background: `linear-gradient(90deg, color-mix(in srgb, var(--oc-ink) 8%, transparent), color-mix(in srgb, var(--oc-ink) 4%, transparent))`,
           }}
         >
           <div className="flex items-center gap-3">
             <div
               className="w-7 h-7 rounded-lg"
-              style={{ backgroundColor: `${accentColor.value}30` }}
+              style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)` }}
             />
             <div
               className="w-7 h-7 rounded-lg"
-              style={{ backgroundColor: `${accentColor.value}20` }}
+              style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)` }}
             />
             <div
               className="h-4 w-24 rounded"
-              style={{ backgroundColor: `${accentColor.value}20` }}
+              style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)` }}
             />
           </div>
         </div>
@@ -339,14 +339,14 @@ export function ChatPanel({ friend }: ChatPanelProps) {
             <div key={i} className="flex gap-3 px-3 py-1 mb-2">
               <div
                 className="w-8 h-8 rounded-md shrink-0"
-                style={{ backgroundColor: `${accentColor.value}15` }}
+                style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
               />
               <div className="flex-1 space-y-2">
                 <div className="flex items-center gap-2">
                   <div
                     className="h-3 rounded"
                     style={{
-                      backgroundColor: `${accentColor.value}20`,
+                      backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                       width: `${width}px`,
                     }}
                   />
@@ -371,7 +371,7 @@ export function ChatPanel({ friend }: ChatPanelProps) {
         <div className="px-3 py-2 shrink-0">
           <div
             className="h-10 rounded-lg"
-            style={{ backgroundColor: `${accentColor.value}10` }}
+            style={{ backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)` }}
           />
         </div>
       </div>
@@ -383,8 +383,8 @@ export function ChatPanel({ friend }: ChatPanelProps) {
       <div
         className="flex items-center justify-between px-3 py-2.5 shrink-0"
         style={{
-          borderBottom: `1px solid ${accentColor.value}40`,
-          background: `linear-gradient(90deg, ${accentColor.value}20, ${accentColor.value}10)`,
+          borderBottom: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+          background: `linear-gradient(90deg, color-mix(in srgb, var(--oc-ink) 8%, transparent), color-mix(in srgb, var(--oc-ink) 4%, transparent))`,
         }}
       >
         <div className="flex items-center gap-3">
@@ -393,14 +393,14 @@ export function ChatPanel({ friend }: ChatPanelProps) {
               src={avatarUrl}
               alt={friend.username}
               className="w-7 h-7 rounded-lg"
-              style={{ border: `2px solid ${accentColor.value}50` }}
+              style={{ border: `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)` }}
             />
           ) : (
             <div
               className="w-7 h-7 rounded-lg flex items-center justify-center"
               style={{
-                backgroundColor: `${accentColor.value}30`,
-                border: `2px solid ${accentColor.value}50`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
+                border: `2px solid color-mix(in srgb, var(--oc-hl) 22%, transparent)`,
               }}
             >
               <Icon
@@ -418,7 +418,7 @@ export function ChatPanel({ friend }: ChatPanelProps) {
           onClick={closeChat}
           className="p-1.5 rounded-lg transition-all duration-200"
           style={{
-            backgroundColor: `${accentColor.value}20`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
             color: accentColor.value,
           }}
         >
@@ -436,8 +436,8 @@ export function ChatPanel({ friend }: ChatPanelProps) {
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
               style={{
-                backgroundColor: `${accentColor.value}15`,
-                border: `1px solid ${accentColor.value}40`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+                border: `1px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
               }}
             >
               <Icon
@@ -492,9 +492,9 @@ export function ChatPanel({ friend }: ChatPanelProps) {
                       <div
                         className="px-3 py-1 rounded-full text-[10px] font-minecraft uppercase tracking-wider"
                         style={{
-                          backgroundColor: `${accentColor.value}15`,
-                          color: `${accentColor.value}90`,
-                          border: `1px solid ${accentColor.value}30`,
+                          backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+                          color: `color-mix(in srgb, var(--oc-hl) 40%, transparent)`,
+                          border: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                         }}
                       >
                         {getDateLabel(timestamp, t)}

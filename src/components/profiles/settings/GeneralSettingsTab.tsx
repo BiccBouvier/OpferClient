@@ -228,7 +228,7 @@ export function GeneralSettingsTab({
                       isSelected
                         ? {
                             borderColor: accentColor.value,
-                            backgroundColor: `${accentColor.value}15`,
+                            backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
                           }
                         : {}
                     }

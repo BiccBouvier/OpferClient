@@ -100,7 +100,7 @@ export function ContentTile({
 
   return (
     <div
-      style={isSelected ? { backgroundColor: `${accentColor.value}1a`, borderColor: `${accentColor.value}66` } : undefined}
+      style={isSelected ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 6%, transparent)`, borderColor: `color-mix(in srgb, var(--oc-hl) 28%, transparent)` } : undefined}
       className={`group relative flex items-center gap-4 p-3 rounded-lg border transition-colors ${
         isSelected
           ? ""

@@ -108,7 +108,7 @@ export function SyncPackCard({
     <div
       className="group overflow-hidden rounded-lg border bg-black/20 transition-all duration-200"
       style={{
-        borderColor: inUse ? `${accentColor.value}45` : "rgba(255,255,255,0.1)",
+        borderColor: inUse ? `color-mix(in srgb, var(--oc-hl) 19%, transparent)` : "rgba(255,255,255,0.1)",
       }}
     >
       <div

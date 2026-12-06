@@ -1111,7 +1111,7 @@ function ChoiceCard({
       )}
       style={
         selected
-          ? { backgroundColor: `${accentColor.value}20`, borderColor: `${accentColor.value}80` }
+          ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`, borderColor: `color-mix(in srgb, var(--oc-hl) 35%, transparent)` }
           : undefined
       }
     >

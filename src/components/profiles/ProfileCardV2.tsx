@@ -523,8 +523,8 @@ export function ProfileCardV2({
         <div className={`flex items-center ${isCompact ? 'gap-3' : 'gap-4'} relative z-10 w-full`}>
           <div className={`relative ${isCompact ? 'w-16 h-16' : 'w-20 h-20'} flex-shrink-0 rounded-lg flex items-center justify-center overflow-hidden border-2 transition-all duration-200`}
             style={{
-              backgroundColor: isHovered ? `${accentColor.value}20` : 'transparent',
-              borderColor: isHovered ? `${accentColor.value}60` : 'transparent',
+              backgroundColor: isHovered ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : 'transparent',
+              borderColor: isHovered ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : 'transparent',
             }}
           >
             <ProfileIconV2 profile={profile} size={isCompact ? "md" : "lg"} className="w-full h-full" />

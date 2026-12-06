@@ -68,8 +68,8 @@ export function CopyContentsPicker({
               style={
                 active
                   ? {
-                      borderColor: `${accentColor.value}66`,
-                      backgroundColor: `${accentColor.value}12`,
+                      borderColor: `color-mix(in srgb, var(--oc-hl) 28%, transparent)`,
+                      backgroundColor: `color-mix(in srgb, var(--oc-ink) 4%, transparent)`,
                     }
                   : undefined
               }

@@ -268,7 +268,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
           "glass-panel fixed font-smallcaps backdrop-blur-md z-[1001] overflow-hidden",
           radiusClass,
           "text-white transition-all duration-200",
-          "border-2 border-b-4 shadow-[0_8px_0_rgba(0,0,0,0.3),0_10px_15px_rgba(0,0,0,0.35)]",
+          "border",
           animationState === "entering" && animationClasses.entering,
           animationState === "entered" && animationClasses.entered,
           animationState === "exiting" && animationClasses.exiting,
@@ -278,15 +278,14 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
           top: `${dropdownTop}px`,
           left: `${dropdownLeft}px`,
           width: `${width}px`,
-          backgroundColor: `${colors.main}15`,
-          borderColor: `${colors.main}40`,
-          borderBottomColor: colors.dark,
-          boxShadow: `0 8px 0 rgba(0,0,0,0.3), 0 10px 15px rgba(0,0,0,0.35), inset 0 1px 0 ${colors.light}20, inset 0 0 0 1px ${colors.main}10`,
-          ...createRadiusStyle(borderRadius),
+          // Opferclient: Menü wie in OpferChat
+          backgroundColor: "var(--oc-sheet)",
+          borderColor: "var(--oc-line)",
+          boxShadow: "0 16px 40px -16px rgba(0,0,0,0.8)",
+          borderRadius: 14,
         }}
         {...accessibilityProps}
       >
-        <div className="absolute inset-0 opacity-20 bg-gradient-radial from-white/20 via-transparent to-transparent pointer-events-none" />
         <div className="relative z-10">{children}</div>
       </div>,
       document.body,

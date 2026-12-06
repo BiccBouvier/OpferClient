@@ -9,7 +9,8 @@ interface SnowEffectState {
 
 // Snow effect is a seasonal feature (December only)
 // Set to false to allow users to enable it manually via settings
-const SNOW_EFFECT_FORCE_DISABLED = false;
+// Opferclient: Schnee ist komplett aus
+const SNOW_EFFECT_FORCE_DISABLED = true;
 
 // Check if current month is December (month index 11, since months are 0-indexed)
 const isDecember = () => {

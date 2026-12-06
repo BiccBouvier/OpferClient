@@ -519,7 +519,7 @@ export function LogViewerCore({
         className={`flex flex-nowrap items-start py-0.5 px-2 -mx-2 rounded ${isLast ? "pb-2" : ""} ${
           isSelected ? "" : "hover:bg-white/5"
         }`}
-        style={isSelected ? { backgroundColor: `${accentColor.value}33` } : undefined}
+        style={isSelected ? { backgroundColor: `color-mix(in srgb, var(--oc-ink) 12%, transparent)` } : undefined}
       >
         {log.timestamp ? (
           <>
@@ -561,14 +561,14 @@ export function LogViewerCore({
       {/* Log Header with Search & Filters */}
       <div
         className="px-4 py-3 flex items-center gap-4 rounded-lg bg-black/60 backdrop-blur-sm"
-        style={{ boxShadow: `0 4px 20px ${accentColor.value}15` }}
+        style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         {/* Search Input */}
         <div
           className="flex items-center gap-2 px-3 py-1.5 rounded flex-1 min-w-[200px] max-w-[300px]"
           style={{
-            backgroundColor: `${accentColor.value}15`,
-            border: `1px solid ${accentColor.value}30`,
+            backgroundColor: `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+            border: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
           }}
         >
           <Icon icon="solar:magnifer-bold" className="w-4 h-4 text-white/50" />
@@ -618,8 +618,8 @@ export function LogViewerCore({
             onClick={() => setIsFileDropdownOpen(!isFileDropdownOpen)}
             className="flex items-center gap-2 px-3 py-1.5 rounded text-sm font-minecraft transition-all max-w-[250px]"
             style={{
-              backgroundColor: isFileDropdownOpen ? `${accentColor.value}25` : `${accentColor.value}15`,
-              border: `1px solid ${accentColor.value}30`,
+              backgroundColor: isFileDropdownOpen ? `color-mix(in srgb, var(--oc-ink) 9%, transparent)` : `color-mix(in srgb, var(--oc-ink) 5%, transparent)`,
+              border: `1px solid color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
               color: "rgba(255,255,255,0.8)",
             }}
           >
@@ -638,7 +638,7 @@ export function LogViewerCore({
             onClick={() => setIsSettingsOpen(!isSettingsOpen)}
             className="p-1.5 rounded transition-all hover:bg-white/10"
             style={{
-              backgroundColor: isSettingsOpen ? `${accentColor.value}20` : undefined,
+              backgroundColor: isSettingsOpen ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
               color: isSettingsOpen ? accentColor.value : "rgba(255,255,255,0.5)",
             }}
           >
@@ -658,7 +658,7 @@ export function LogViewerCore({
         onTouchMove={markUserScroll}
         onPointerDown={markUserScroll}
         className="flex-1 min-h-0 flex flex-col p-4 font-mono text-sm rounded-lg bg-black/60 backdrop-blur-sm outline-none focus-visible:ring-1 focus-visible:ring-white/20"
-        style={{ boxShadow: `0 4px 20px ${accentColor.value}15` }}
+        style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         {filteredLogs.length === 0 ? (
           showNoLogs && showNoLogsMessage && (
@@ -688,7 +688,7 @@ export function LogViewerCore({
       {/* Status Bar */}
       <div
         className="px-4 py-2 flex items-center justify-between rounded-lg bg-black/60 backdrop-blur-sm"
-        style={{ boxShadow: `0 4px 20px ${accentColor.value}15` }}
+        style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         <div className="flex items-center gap-4 text-white/50 font-minecraft text-xs">
           <span className="flex items-center gap-1.5">
@@ -713,7 +713,7 @@ export function LogViewerCore({
               onClick={scrollToBottom}
               className="flex items-center gap-1.5 hover:text-white/70 transition-colors px-2 py-0.5 rounded"
               style={{
-                backgroundColor: `${accentColor.value}20`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
                 color: accentColor.value
               }}
             >
@@ -770,8 +770,8 @@ export function LogViewerCore({
             top: settingsButtonRef.current.getBoundingClientRect().bottom + 8,
             right: window.innerWidth - settingsButtonRef.current.getBoundingClientRect().right,
             backgroundColor: "rgba(0, 0, 0, 0.95)",
-            borderColor: `${accentColor.value}40`,
-            boxShadow: `0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px ${accentColor.value}20`,
+            borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+            boxShadow: `0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
             zIndex: 9999,
           }}
         >
@@ -784,7 +784,7 @@ export function LogViewerCore({
               className="relative w-9 h-5 rounded-full transition-all cursor-pointer"
               style={{
                 backgroundColor: showThreadPrefix
-                  ? `${accentColor.value}80`
+                  ? `color-mix(in srgb, var(--oc-hl) 35%, transparent)`
                   : "rgba(255,255,255,0.15)",
               }}
               onClick={toggleShowThreadPrefix}
@@ -817,8 +817,8 @@ export function LogViewerCore({
             top: fileDropdownButtonRef.current.getBoundingClientRect().bottom + 8,
             right: window.innerWidth - fileDropdownButtonRef.current.getBoundingClientRect().right,
             backgroundColor: "rgba(0, 0, 0, 0.95)",
-            borderColor: `${accentColor.value}40`,
-            boxShadow: `0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px ${accentColor.value}20`,
+            borderColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+            boxShadow: `0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--oc-ink) 8%, transparent)`,
             zIndex: 9999,
           }}
         >
@@ -831,7 +831,7 @@ export function LogViewerCore({
                 onClick={() => { onLogSelect?.(path); setIsFileDropdownOpen(false); }}
                 className="w-full text-left px-3 py-2 text-xs font-minecraft rounded transition-all hover:bg-white/5"
                 style={{
-                  backgroundColor: isSelected ? `${accentColor.value}20` : undefined,
+                  backgroundColor: isSelected ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : undefined,
                   color: isSelected ? accentColor.value : "rgba(255,255,255,0.7)",
                 }}
               >

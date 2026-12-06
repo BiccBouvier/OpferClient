@@ -93,8 +93,8 @@ export const getVariantColors = (variant: ComponentVariant, accentColor: AccentC
       return {
         main: accentColor.value,
         light: accentColor.hoverValue || accentColor.value,
-        dark: accentColor.value,
-        text: "#ffffff"
+        dark: accentColor.dark || accentColor.value,
+        text: "#e8ebf7"
       };
   }
 };
@@ -110,24 +110,25 @@ export const getSizeClasses = (size: ComponentSize, element: "button" | "input" 
     }
   }
   
+  // Opferclient: kompakter, wie in OpferChat
   if (element === "input") {
     switch (size) {
-      case "xs": return "h-[36px] px-5 text-xs";
-      case "sm": return "h-[42px] px-6 text-sm";
-      case "md": return "h-[50px] px-8 text-sm";
-      case "lg": return "h-[58px] px-10 text-base";
-      case "xl": return "h-[66px] px-12 text-base";
-      default: return "h-[50px] px-8 text-sm";
+      case "xs": return "h-[32px] px-2 text-xs";
+      case "sm": return "h-[38px] px-2 text-sm";
+      case "md": return "h-[44px] px-2 text-[14.5px]";
+      case "lg": return "h-[50px] px-3 text-base";
+      case "xl": return "h-[58px] px-3 text-base";
+      default: return "h-[44px] px-2 text-[14.5px]";
     }
   }
   
   switch (size) {
-    case "xs": return "h-[36px] px-5 py-2 text-xs";
-    case "sm": return "h-[42px] px-6 py-2 text-sm";
-    case "md": return "h-[50px] px-8 py-2.5 text-sm";
-    case "lg": return "h-[58px] px-10 py-3 text-base";
-    case "xl": return "h-[66px] px-12 py-4 text-base";
-    default: return "h-[50px] px-8 py-2.5 text-sm";
+    case "xs": return "h-[32px] px-3 py-1.5 text-xs";
+    case "sm": return "h-[38px] px-4 py-2 text-sm";
+    case "md": return "h-[44px] px-5 py-2 text-[14.5px]";
+    case "lg": return "h-[52px] px-6 py-2.5 text-base";
+    case "xl": return "h-[60px] px-8 py-3 text-lg";
+    default: return "h-[44px] px-5 py-2 text-[14.5px]";
   }
 };
 
@@ -253,63 +254,44 @@ export interface ToastStyleConfig {
   borderRadius?: number;
 }
 
+// Opferclient: Meldungen wie in OpferChat (dunkles Blatt, farbiger Streifen links)
 export const getToastVariantStyles = (variant: ToastVariant, accentColor: string): React.CSSProperties => {
-  switch (variant) {
-    case "success":
-      return {
-        backgroundColor: "rgba(16, 185, 129, 0.3)",
-        "--glass-tint": "rgb(16, 185, 129)",
-        borderColor: "rgba(16, 185, 129, 0.8)",
-        borderBottomColor: "#059669",
-        color: "#d1fae5",
-      } as React.CSSProperties;
-    case "error":
-      return {
-        backgroundColor: "rgba(239, 68, 68, 0.3)",
-        "--glass-tint": "rgb(239, 68, 68)",
-        borderColor: "rgba(239, 68, 68, 0.8)",
-        borderBottomColor: "#dc2626",
-        color: "#fee2e2",
-      } as React.CSSProperties;
-    default:
-      return {
-        backgroundColor: `${accentColor}30`,
-        borderColor: `${accentColor}80`,
-        borderBottomColor: accentColor,
-        color: "#ffffff",
-      };
-  }
+  void accentColor;
+  const stripe =
+    variant === "success" ? "var(--oc-green)" : variant === "error" ? "var(--oc-red)" : "var(--oc-hl)";
+  return {
+    backgroundColor: "var(--oc-sheet)",
+    borderColor: "var(--oc-line)",
+    borderLeft: `4px solid ${stripe}`,
+    color: "var(--oc-ink)",
+  } as React.CSSProperties;
 };
 
 export const getToastBaseStyles = (config: ToastStyleConfig): React.CSSProperties => {
-  const radiusStyle = createRadiusStyle(config.borderRadius);
   const variantStyles = getToastVariantStyles("default", config.accentColor);
 
   return {
     borderWidth: "1px",
-    borderBottomWidth: "2px",
     borderStyle: "solid",
-    boxShadow: "none",
-    padding: "12px 20px",
-    backdropFilter: "blur(8px)",
-    WebkitBackdropFilter: "blur(8px)",
+    boxShadow: "0 16px 40px -18px rgba(0,0,0,0.85)",
+    padding: "12px 16px",
     minWidth: "300px",
     transition: "all 0.2s ease",
-    fontWeight: "500",
+    fontWeight: "550",
+    borderRadius: "14px",
     ...variantStyles,
-    ...radiusStyle,
   };
 };
 
-export const TOAST_BASE_CLASSES = "glass-panel font-smallcaps tracking-wider text-shadow-sm";
+export const TOAST_BASE_CLASSES = "glass-panel font-smallcaps";
 
 export const MENU_PANEL_CLASSES =
-  "bg-black/90 backdrop-blur-sm border border-white/20 rounded-lg shadow-xl z-50 overflow-hidden";
+  "bg-[var(--oc-sheet)] border border-[var(--oc-line)] rounded-lg shadow-xl z-50 overflow-hidden";
 
 export const menuItemClasses = (compact: boolean): string =>
   `w-full flex items-center gap-2.5 text-left font-minecraft transition-colors duration-150 ${
-    compact ? "px-2.5 py-1.5 text-xs" : "px-4 py-3 text-base"
+    compact ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-2.5 text-[14px]"
   }`;
 
 export const menuSeparatorClasses = (compact: boolean): string =>
-  `border-t border-white/10 ${compact ? "my-1 mx-2" : "my-1.5 mx-3"}`;
+  `border-t border-[var(--oc-line)] ${compact ? "my-1 mx-2" : "my-1.5 mx-3"}`;

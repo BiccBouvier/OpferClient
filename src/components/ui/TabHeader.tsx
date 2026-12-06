@@ -44,13 +44,13 @@ export function TabHeader({
   return (
     <div
       ref={headerRef}      className={cn(
-        "flex-shrink-0 flex flex-col gap-4 p-6 backdrop-blur-md border-b-4 shadow-md",
+        "flex-shrink-0 flex flex-col gap-4 px-6 py-5 border-b",
         "rounded-none",
         className,
       )}
       style={{
-        backgroundColor: `${colors.main}30`,
-        borderColor: `${colors.main}60`,
+        backgroundColor: "var(--oc-sheet)",
+        borderColor: "var(--oc-line)",
         borderRadius: "0px",
       }}
       role={role}
@@ -59,12 +59,12 @@ export function TabHeader({
           <Icon
             icon={icon}
             className="text-sm"
-            style={{ color: colors.light }}
+            style={{ color: "var(--oc-ink2)" }}
             aria-hidden="true"
           />
         )}
         <h1
-          className="text-sm font-smallcaps font-bold"
+          className="text-[17px] font-smallcaps font-bold"
           style={{ color: "#ffffff" }}
         >
           {title}

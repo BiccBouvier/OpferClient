@@ -208,8 +208,8 @@ export function EditorHelpModal({ onClose, t }: { onClose: () => void; t: Transl
                 getBorderRadiusClass(),
               )}
               style={{
-                borderColor: `${accentColor.value}66`,
-                backgroundColor: `${accentColor.value}26`,
+                borderColor: `color-mix(in srgb, var(--oc-hl) 28%, transparent)`,
+                backgroundColor: `color-mix(in srgb, var(--oc-ink) 9%, transparent)`,
               }}
             >
               <Icon icon={step.icon} className="h-5 w-5" style={{ color: accentColor.value }} />

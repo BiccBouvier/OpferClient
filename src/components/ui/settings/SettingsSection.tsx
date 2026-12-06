@@ -56,18 +56,18 @@ export function SettingsSection({
 
   return (
     <section id={id} className={cn("scroll-mt-4", className)}>
-      <div className="flex items-center justify-between gap-3 pb-2 border-b border-white/10">
+      <div className="flex items-center justify-between gap-3 pb-2">
         <div className="flex items-center gap-2 min-w-0">
           {icon && (
             <Icon
               icon={icon}
-              className="w-6 h-6 flex-shrink-0"
-              style={{ color: accentColor.value }}
+              className="w-5 h-5 flex-shrink-0"
+              style={{ color: "var(--oc-ink2)" }}
             />
           )}
           <h3
-            className="font-smallcaps text-lg leading-none tracking-wide"
-            style={{ color: accentColor.value }}
+            className="font-smallcaps text-[12px] uppercase leading-none"
+            style={{ color: "var(--oc-ink2)", letterSpacing: "0.06em", fontWeight: 700 }}
           >
             {title}
           </h3>
@@ -76,10 +76,10 @@ export function SettingsSection({
       </div>
 
       {description && (
-        <p className="font-minecraft text-xs text-white/45 mt-2">{description}</p>
+        <p className="font-minecraft text-[12.5px] mt-1" style={{ color: "var(--oc-ink2)" }}>{description}</p>
       )}
 
-      <div className={cn("mt-1", bodyClassName)}>{body}</div>
+      <div className={cn("mt-2 px-4 py-1", bodyClassName)} style={{ background: "var(--oc-sheet)", border: "1px solid var(--oc-line)", borderRadius: 18 }}>{body}</div>
     </section>
   );
 }

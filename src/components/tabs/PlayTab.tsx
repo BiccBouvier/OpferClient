@@ -1,63 +1,153 @@
 "use client";
 
-import { useEffect } from "react";
-import { ErrorMessage } from "../ui/ErrorMessage";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useMinecraftAuthStore } from "../../store/minecraft-auth-store";
-import { useProfileStore } from "../../store/profile-store";
-import { PlayerActionsDisplay } from "../launcher/PlayerActionsDisplay";
-import { VersionPicker } from "../opferclient/VersionPicker";
+import { useProfileLaunch } from "../../hooks/useProfileLaunch";
+import { PlayerRig, PLAYER_RIG_HEIGHT, PLAYER_RIG_WIDTH } from "../launcher/PlayerRig";
 import { ModsPanel } from "../opferclient/ModsPanel";
-import { useOpferProfile } from "../opferclient/useOpferProfile";
-import { OPFER_DEFAULT_VERSION } from "../opferclient/opferclient-config";
+import { useOpferProfiles } from "../opferclient/useOpferProfiles";
+import { ProfileSwitcher, profileSubtitle } from "../opferclient/ProfileBits";
+import { AddProfileModal } from "../opferclient/AddProfileModal";
+import { OcIcon } from "../opferclient/OcIcon";
 
 /**
- * Opferclient-Startseite: Spieler-Vorschau mit Start-Knopf, darüber der Versions-Button,
- * rechts die Mod-Schalter. Es gibt nur ein (unsichtbares) Profil.
+ * Opferclient-Startseite im OpferChat-Stil:
+ * links eine Karte mit deiner Figur, Profil-Auswahl und dem großen gelben Spielen-Knopf,
+ * rechts die Mod-Schalter für das gewählte Profil.
  */
 export function PlayTab() {
-  const { loading, error: profilesError } = useProfileStore();
+  const navigate = useNavigate();
   const { activeAccount } = useMinecraftAuthStore();
-  const { profile, prefs, busy, error, setVersion, setModEnabled } = useOpferProfile();
+  const opfer = useOpferProfiles();
+  const [adding, setAdding] = useState(false);
 
   useEffect(() => {
     document.title = "Opferclient";
   }, []);
 
-  const gameVersion = profile?.game_version || OPFER_DEFAULT_VERSION;
-  const versions = profile
-    ? [{ id: profile.id, label: `Minecraft ${gameVersion}`, icon: "fabric", isCustom: true, profileId: profile.id }]
-    : [];
+  const name = activeAccount?.minecraft_username || activeAccount?.username;
 
   return (
-    <div className="flex h-full relative">
-      <div className="flex-grow flex flex-col items-center justify-center p-8 relative z-15">
-        <div className="absolute top-6 left-6 z-20">
-          <VersionPicker version={gameVersion} busy={busy} onChange={setVersion} />
-        </div>
-
-        <div className="relative z-10">
-          {(profilesError || error) && !loading && (
-            <ErrorMessage message={error || profilesError || "Unbekannter Fehler"} />
-          )}
-
-          <PlayerActionsDisplay
-            displayMode="playerName"
-            playerName={activeAccount?.minecraft_username || activeAccount?.username}
-            launchButtonDefaultVersion={profile?.id || ""}
-            onLaunchVersionChange={() => {}}
-            launchButtonVersions={versions}
-            className=""
-            outline={{ strength: 4, thickness: 3, sensitivity: 0.1 }}
+    <div className="h-full flex gap-4 px-4 pb-4 overflow-hidden">
+      <section className="oc-card flex-1 min-w-0 flex flex-col overflow-hidden oc-pop">
+        <div className="flex items-start justify-between gap-4 px-6 pt-5">
+          <div className="min-w-0">
+            <div className="oc-label">Startseite</div>
+            <h1 className="text-[26px] leading-tight mt-1 truncate" style={{ fontWeight: 750 }}>
+              {name ? `Hey ${name}` : "Willkommen"}
+            </h1>
+          </div>
+          <ProfileSwitcher
+            profiles={opfer.all}
+            active={opfer.active}
+            standardId={opfer.standardId}
+            onSelect={opfer.setActive}
+            onAdd={() => setAdding(true)}
+            onManage={() => navigate("/profiles")}
           />
         </div>
-      </div>
 
+        <RigArea playerName={name} />
+
+        <div className="px-6 pb-6">
+          {opfer.active ? (
+            <LaunchBar key={opfer.active.id} profileId={opfer.active.id} subtitle={`${opfer.active.name} · ${profileSubtitle(opfer.active)}`} />
+          ) : (
+            <div className="h-[64px] flex items-center justify-center text-[14px]" style={{ color: "var(--oc-ink2)" }}>
+              {opfer.error ? `Fehler: ${opfer.error}` : "Profil wird vorbereitet …"}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <aside className="oc-card w-[340px] flex-shrink-0 overflow-hidden oc-pop">
+        <ModsPanel
+          profile={opfer.active}
+          onToggle={(modId, enabled) => opfer.active && opfer.setModEnabled(opfer.active, modId, enabled)}
+        />
+      </aside>
+
+      {adding && <AddProfileModal onClose={() => setAdding(false)} onCreate={opfer.createProfile} />}
+    </div>
+  );
+}
+
+/** Die Figur, passend verkleinert wenn das Fenster klein ist. Dahinter ein Textmarker-Kreis. */
+function RigArea({ playerName }: { playerName?: string | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const h = el.clientHeight;
+      const w = el.clientWidth;
+      setScale(Math.max(0.5, Math.min(1, (h - 8) / PLAYER_RIG_HEIGHT, (w - 8) / PLAYER_RIG_WIDTH)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="flex-1 min-h-0 relative flex items-center justify-center overflow-hidden">
       <div
-        className="w-[340px] p-5 overflow-hidden flex flex-col relative z-10 backdrop-blur-lg"
-        style={{ background: "rgba(20,22,30,0.55)", borderLeft: "1px solid rgba(255,255,255,0.08)" }}
-      >
-        <ModsPanel gameVersion={gameVersion} prefs={prefs} onToggle={setModEnabled} />
+        className="absolute rounded-full pointer-events-none"
+        style={{
+          width: 300 * scale,
+          height: 300 * scale,
+          background: "radial-gradient(circle, color-mix(in srgb, var(--oc-hl) 16%, transparent) 0%, transparent 70%)",
+        }}
+      />
+      <div style={{ transform: `scale(${scale})`, transformOrigin: "center" }}>
+        <PlayerRig playerName={playerName} />
       </div>
+    </div>
+  );
+}
+
+/** Großer Spielen-Knopf. Während des Starts zeigt er den Fortschritt und wird zu "Abbrechen". */
+function LaunchBar({ profileId, subtitle }: { profileId: string; subtitle: string }) {
+  const { handleLaunch, isLaunching, statusMessage } = useProfileLaunch({ profileId });
+
+  return (
+    <div className="flex items-center gap-3">
+      <button
+        onClick={handleLaunch}
+        className="oc-btn flex-1"
+        style={{
+          height: 64,
+          fontSize: 19,
+          fontWeight: 800,
+          background: isLaunching ? "var(--oc-paper)" : "var(--oc-hl)",
+          color: isLaunching ? "var(--oc-ink)" : "var(--oc-on-hl)",
+          border: isLaunching ? "1.5px solid var(--oc-line)" : "0",
+          borderRadius: 16,
+          justifyContent: "flex-start",
+          paddingLeft: 20,
+          gap: 14,
+        }}
+      >
+        <span
+          className="flex items-center justify-center flex-shrink-0"
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 12,
+            background: isLaunching ? "var(--oc-sheet)" : "var(--oc-on-hl)",
+            color: isLaunching ? "var(--oc-ink)" : "var(--oc-hl)",
+          }}
+        >
+          <OcIcon name={isLaunching ? "stop" : "play"} size={22} />
+        </span>
+        <span className="flex flex-col items-start min-w-0 leading-tight">
+          <span>{isLaunching ? "Abbrechen" : "Spielen"}</span>
+          <span className="text-[12.5px] truncate max-w-full" style={{ fontWeight: 600, opacity: 0.75 }}>
+            {isLaunching ? statusMessage || "Wird gestartet …" : subtitle}
+          </span>
+        </span>
+      </button>
     </div>
   );
 }

@@ -40,7 +40,7 @@ export function CreditsModal({ isOpen, onClose }: CreditsModalProps) {
             <div className="flex items-center gap-4">
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: `${accentColor.value}40` }}
+                style={{ backgroundColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)` }}
               >
                 <Icon
                   icon="solar:code-2-bold"
@@ -85,7 +85,7 @@ export function CreditsModal({ isOpen, onClose }: CreditsModalProps) {
             <div className="flex items-center gap-4">
               <div 
                 className="w-10 h-10 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: `${accentColor.value}40` }}
+                style={{ backgroundColor: `color-mix(in srgb, var(--oc-hl) 18%, transparent)` }}
               >
                 <Icon
                   icon="solar:server-bold"

@@ -242,7 +242,7 @@ function SectionHeader({ title }: { title: string }) {
       </span>
       <div
         className="flex-1 h-px"
-        style={{ background: `linear-gradient(to right, ${accentColor.value}60, transparent)` }}
+        style={{ background: `linear-gradient(to right, color-mix(in srgb, var(--oc-hl) 26%, transparent), transparent)` }}
       />
     </div>
   );
@@ -480,8 +480,8 @@ function CategorySidebar({
     <div
       className="w-44 shrink-0 bg-black/20 backdrop-blur-lg py-3 px-2 flex flex-col gap-1"
       style={{
-        borderRight: `2px solid ${accentColor.value}40`,
-        boxShadow: `0 0 15px ${accentColor.value}20 inset`,
+        borderRight: `2px solid color-mix(in srgb, var(--oc-hl) 18%, transparent)`,
+        boxShadow: `0 0 15px color-mix(in srgb, var(--oc-ink) 8%, transparent) inset`,
       }}
     >
       {categories.map((cat) => {
@@ -492,8 +492,8 @@ function CategorySidebar({
             onClick={() => onSelect(cat.id)}
             className="relative flex items-center gap-2.5 px-3 py-2.5 transition-all duration-150 cursor-pointer text-left"
             style={{
-              backgroundColor: isActive ? `${accentColor.value}22` : "transparent",
-              border: `1px solid ${isActive ? `${accentColor.value}50` : "transparent"}`,
+              backgroundColor: isActive ? `color-mix(in srgb, var(--oc-ink) 8%, transparent)` : "transparent",
+              border: `1px solid ${isActive ? `color-mix(in srgb, var(--oc-hl) 22%, transparent)` : "transparent"}`,
             }}
           >
             {isActive && (

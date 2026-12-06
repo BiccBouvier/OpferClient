@@ -108,10 +108,10 @@ export function ProfileImport({
                   <div
                     className="w-10 h-10 rounded-md flex items-center justify-center mr-4"
                     style={{
-                      backgroundColor: `${accentColor.value}30`,
+                      backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                       borderWidth: "2px",
                       borderStyle: "solid",
-                      borderColor: `${accentColor.value}60`,
+                      borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
                     }}
                   >
                     <Icon
@@ -125,10 +125,10 @@ export function ProfileImport({
                   <div
                     className="w-10 h-10 rounded-md flex items-center justify-center mr-4"
                     style={{
-                      backgroundColor: `${accentColor.value}30`,
+                      backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                       borderWidth: "2px",
                       borderStyle: "solid",
-                      borderColor: `${accentColor.value}60`,
+                      borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
                     }}
                   >
                     <Icon
@@ -142,10 +142,10 @@ export function ProfileImport({
                   <div
                     className="w-10 h-10 rounded-md flex items-center justify-center mr-4"
                     style={{
-                      backgroundColor: `${accentColor.value}30`,
+                      backgroundColor: `color-mix(in srgb, var(--oc-ink) 11%, transparent)`,
                       borderWidth: "2px",
                       borderStyle: "solid",
-                      borderColor: `${accentColor.value}60`,
+                      borderColor: `color-mix(in srgb, var(--oc-hl) 26%, transparent)`,
                     }}
                   >
                     <Icon

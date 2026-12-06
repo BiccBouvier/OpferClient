@@ -33,15 +33,16 @@ export function DropdownItem({
       role={role}
       disabled={disabled}
       className={cn(
-        "w-full px-4 py-2 text-left font-smallcaps text-xs transition-all duration-200",
+        "w-full px-3.5 py-2.5 text-left font-smallcaps text-[13.5px] font-medium transition-colors duration-150",
         "flex items-center gap-3",
-        disabled ? "cursor-not-allowed opacity-40" : "hover:bg-white/10 active:bg-white/5",
-        isActive && "bg-white/15",
+        disabled ? "cursor-not-allowed opacity-40" : "hover:bg-[var(--oc-hover)] active:bg-[var(--oc-press)]",
+        isActive && "bg-[var(--oc-sel)]",
         className,
       )}
       onClick={onClick}
       style={{
-        color: isActive ? accentColor.value : "white",
+        color: "var(--oc-ink)",
+        borderRadius: 0,
       }}
     >
       {icon && <span className="flex-shrink-0">{icon}</span>}
