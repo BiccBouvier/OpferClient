@@ -1,0 +1,106 @@
+{
+  "packs": {
+    "opferclient": {
+      "displayName": "Opferclient",
+      "description": "Mods des Opferclient. Opfercheats ist standardmäßig aus.",
+      "mods": [
+        {
+          "id": "fabric-api",
+          "displayName": "Fabric API",
+          "source": {
+            "type": "modrinth",
+            "projectId": "P7dR8mSH",
+            "projectSlug": "fabric-api"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "sodium",
+          "displayName": "Sodium (mehr FPS)",
+          "source": {
+            "type": "modrinth",
+            "projectId": "AANobbMI",
+            "projectSlug": "sodium"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "lithium",
+          "displayName": "Lithium (schnellere Spiellogik)",
+          "source": {
+            "type": "modrinth",
+            "projectId": "gvQqBUqZ",
+            "projectSlug": "lithium"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "ferrite-core",
+          "displayName": "FerriteCore (weniger Arbeitsspeicher)",
+          "source": {
+            "type": "modrinth",
+            "projectId": "uXXizFIs",
+            "projectSlug": "ferrite-core"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "entityculling",
+          "displayName": "Entity Culling (versteckte Objekte nicht zeichnen)",
+          "source": {
+            "type": "modrinth",
+            "projectId": "NNAgCjsB",
+            "projectSlug": "entityculling"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "iris",
+          "displayName": "Iris (Shader)",
+          "source": {
+            "type": "modrinth",
+            "projectId": "YL57xq9U",
+            "projectSlug": "iris"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "modmenu",
+          "displayName": "Mod Menu",
+          "source": {
+            "type": "modrinth",
+            "projectId": "mOgUt4GM",
+            "projectSlug": "modmenu"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "simple-voice-chat",
+          "displayName": "Simple Voice Chat",
+          "source": {
+            "type": "modrinth",
+            "projectId": "9eGKb6K1",
+            "projectSlug": "simple-voice-chat"
+          },
+          "compatibility": {}
+        },
+        {
+          "id": "opfercheats",
+          "displayName": "Opfercheats",
+          "source": {
+            "type": "url"
+          },
+          "compatibility": {
+            "1.21.11": {
+              "fabric": {
+                "identifier": "https://github.com/BiccBouvier/OpferClient/releases/download/opfercheats/opfercheats.jar",
+                "filename": "opfercheats.jar"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "repositories": {}
+}
