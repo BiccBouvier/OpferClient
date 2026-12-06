@@ -23,6 +23,8 @@ jobs:
           SRC=/tmp/unz
           if [ "$(ls -A /tmp/unz | wc -l)" -eq 1 ] && [ -d "/tmp/unz/$(ls -A /tmp/unz)" ]; then SRC="/tmp/unz/$(ls -A /tmp/unz)"; fi
           rm -rf "$SRC/.github"
+          # Alte Quelltexte vorher wegräumen, damit gelöschte Dateien nicht liegen bleiben
+          for d in src src-tauri/src public; do if [ -d "$SRC/$d" ]; then rm -rf "./$d"; fi; done
           cp -a "$SRC"/. .
           git rm -q "$Z" || rm -f "$Z"
           git config user.name "github-actions[bot]"
@@ -69,3 +71,4 @@ jobs:
           name: opferclient-launcher-windows
           path: src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
+          
