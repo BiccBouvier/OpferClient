@@ -1458,10 +1458,12 @@ const AUTH_REPLY_URL: &str = "https://login.live.com/oauth20_desktop.srf";
 const REQUESTED_SCOPE: &str = "service::user.auth.xboxlive.com::MBI_SSL";
 
 // Alternative Client-ID for direct OAuth2 flow (supports localhost redirect)
-// Opferclient: eigene Azure-App (beim Bauen als OPFERCLIENT_MS_CLIENT_ID gesetzt, GitHub-Variable).
+// Opferclient: eigene Azure-App "Opferclient". Die Client-ID ist nicht geheim.
+// Optional beim Bauen mit OPFERCLIENT_MS_CLIENT_ID (GitHub-Variable) überschreibbar.
+const OPFERCLIENT_DEFAULT_CLIENT_ID: &str = "7b1af48e-506f-4f4f-bb7b-edff0641f654";
 const DIRECT_OAUTH_CLIENT_ID: &str = match option_env!("OPFERCLIENT_MS_CLIENT_ID") {
-    Some(id) => id,
-    None => "",
+    Some(id) if !id.is_empty() => id,
+    _ => OPFERCLIENT_DEFAULT_CLIENT_ID,
 };
 const DIRECT_OAUTH_AUTHORIZE_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
 const DIRECT_OAUTH_TOKEN_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";

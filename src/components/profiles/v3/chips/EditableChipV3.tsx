@@ -77,12 +77,13 @@ export function EditableChipV3({
         disabled={disabled}
         onClick={() => !disabled && setOpen((v) => !v)}
         title={disabled ? disabledReason : undefined}
-        className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-minecraft transition-colors
+        className={`group oc-chip transition-colors
           ${disabled
-            ? "bg-black/20 border-white/5 text-white/30 cursor-not-allowed"
+            ? "cursor-not-allowed"
             : open
-              ? "bg-black/40 border-white/25 text-white cursor-pointer"
-              : "bg-black/30 border-white/10 text-white/75 hover:bg-black/40 hover:border-white/20 hover:text-white cursor-pointer"}`}
+              ? "bg-[var(--oc-press)] cursor-pointer"
+              : "hover:bg-[var(--oc-hover)] cursor-pointer"}`}
+        style={{ color: disabled ? "var(--oc-ink2)" : "var(--oc-ink)" }}
       >
         {icon && <Icon icon={icon} className="w-4 h-4 flex-shrink-0" />}
         <span>{children}</span>

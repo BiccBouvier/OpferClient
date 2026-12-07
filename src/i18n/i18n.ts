@@ -54,12 +54,12 @@ function getSystemLanguage(): SupportedLanguage {
   } catch {
     // ignore
   }
-  return "en";
+  return "de";
 }
 
 function getStoredLanguage(): SupportedLanguage {
   try {
-    const raw = localStorage.getItem("opferclient-theme-storage");
+    const raw = localStorage.getItem("opferclient-theme-v2");
     if (raw) {
       const parsed = JSON.parse(raw);
       const lang = parsed?.state?.language;
@@ -103,7 +103,7 @@ i18n.use(initReactI18next).init({
 // Cross-window language sync via localStorage events
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (event) => {
-    if (event.key === "opferclient-theme-storage" && event.newValue) {
+    if (event.key === "opferclient-theme-v2" && event.newValue) {
       try {
         const parsed = JSON.parse(event.newValue);
         const lang = parsed?.state?.language;

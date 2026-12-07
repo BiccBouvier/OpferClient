@@ -368,7 +368,7 @@ p {
     flex: none;
     display: inline-block;
     border-radius: 999px !important;
-    background: rgba(127, 127, 127, 0.35);
+    background: #3a4068;
     cursor: pointer;
     transition: background-color 0.2s;
 }
@@ -528,4 +528,15 @@ p {
 }
 .oc-r10.oc-r10 {
     border-radius: 10px !important;
+}
+
+/* Alte NoRisk-Linien und dunkle Flächen auf die OpferChat-Farben ziehen */
+.border-white\/5,
+.border-white\/10,
+.border-white\/\[0\.08\] {
+    border-color: var(--oc-line) !important;
+}
+.font-minecraft.uppercase,
+.font-smallcaps.uppercase {
+    letter-spacing: 0.04em !important;
 }

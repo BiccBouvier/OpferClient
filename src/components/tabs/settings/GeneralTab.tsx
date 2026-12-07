@@ -151,89 +151,6 @@ export function GeneralTab() {
 
       <SettingsSection id="settings-section-behaviour" title={t("settings.sections.behaviour")} icon="solar:tuning-2-bold" keywords={kw("settings.sections.behaviour", "behaviour", "behavior", "verhalten")}>
         <SettingRow
-          label={t("settings.auto_updates")}
-          description={t("settings.auto_updates.tooltip")}
-          searchKeywords={kw("settings.auto_updates", "update", "updates", "aktualisierung")}
-          disabled={saving}
-        >
-          <ToggleSwitch
-            checked={tempConfig?.auto_check_updates || false}
-            onChange={handleAutoUpdatesChange}
-            disabled={saving}
-            size="md"
-          />
-        </SettingRow>
-        {supportsClips() && (
-          <SettingRow
-            label={t("settings.clips.enabled")}
-            description={t(clipPermissionsReady ? "settings.clips.enabled.short" : "settings.clips.permissions.blocked")}
-            searchKeywords={kw(
-              "settings.clips.enabled",
-              "clips",
-              "clip",
-              "replay",
-              "aufnahme",
-              "record",
-              "highlight",
-            )}
-            disabled={saving}
-          >
-            <ToggleSwitch
-              checked={Boolean(tempConfig?.clips?.enabled) && clipPermissionsReady}
-              onChange={(checked) =>
-                tempConfig &&
-                setTempConfig({
-                  ...tempConfig,
-                  clips: { ...tempConfig.clips, enabled: checked },
-                })
-              }
-              disabled={saving || !clipPermissionsReady}
-              size="md"
-            />
-          </SettingRow>
-        )}
-        <SettingRow
-          label={t("settings.discord_presence")}
-          description={t("settings.discord_presence.tooltip")}
-          searchKeywords={kw("settings.discord_presence", "discord", "presence", "status", "rich")}
-          disabled={saving}
-        >
-          <ToggleSwitch
-            checked={tempConfig?.enable_discord_presence || false}
-            onChange={(checked) => tempConfig && setTempConfig({ ...tempConfig, enable_discord_presence: checked })}
-            disabled={saving}
-            size="md"
-          />
-        </SettingRow>
-        <SettingRow
-          label={t("settings.beta_updates")}
-          description={t("settings.beta_updates.tooltip")}
-          searchKeywords={kw("settings.beta_updates", "beta", "update", "channel", "kanal")}
-          disabled={saving}
-        >
-          <ToggleSwitch
-            checked={tempConfig?.check_beta_channel || false}
-            onChange={(checked) => tempConfig && setTempConfig({ ...tempConfig, check_beta_channel: checked })}
-            disabled={saving}
-            size="md"
-          />
-        </SettingRow>
-        {canShowExperimental && (
-          <SettingRow
-            label={t("settings.experimental_mode")}
-            description={t("settings.experimental_mode.tooltip")}
-            searchKeywords={kw("settings.experimental_mode", "experimental", "experimentell", "beta")}
-            disabled={saving}
-          >
-            <ToggleSwitch
-              checked={tempConfig?.is_experimental || false}
-              onChange={(checked) => tempConfig && setTempConfig({ ...tempConfig, is_experimental: checked })}
-              disabled={saving}
-              size="md"
-            />
-          </SettingRow>
-        )}
-        <SettingRow
           label={t("settings.open_logs")}
           description={t("settings.open_logs.tooltip")}
           searchKeywords={kw("settings.open_logs", "logs", "log", "protokoll")}
@@ -268,28 +185,6 @@ export function GeneralTab() {
           <ToggleSwitch
             checked={tempConfig?.close_to_tray || false}
             onChange={(checked) => tempConfig && setTempConfig({ ...tempConfig, close_to_tray: checked })}
-            disabled={saving}
-            size="md"
-          />
-        </SettingRow>
-        <SettingRow
-          label={t("analytics.settings.label")}
-          description={t("analytics.settings.tooltip")}
-          searchKeywords={kw("analytics.settings.label", "analytics", "analyse", "telemetry", "telemetrie", "tracking")}
-          disabled={saving}
-        >
-          <ToggleSwitch
-            checked={tempConfig?.enable_analytics || false}
-            onChange={(checked) => {
-              if (tempConfig) {
-                setTempConfig({ ...tempConfig, enable_analytics: checked });
-                setAnalyticsConsent({
-                  hasMadeDecision: true,
-                  decision: checked ? 'accepted' : 'declined',
-                });
-                invalidateAnalyticsCache();
-              }
-            }}
             disabled={saving}
             size="md"
           />

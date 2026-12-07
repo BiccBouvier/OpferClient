@@ -21,3 +21,5 @@ Geändert ab 6. Dezember 2026 (Opferchat):
   Hintergrund-Effekte, Schnee, Glüh-Ränder, Milchglas und die Minecraft-Pixelschrift als Standard sind entfernt.
 - Keine NoRisk-Feature-Flags mehr (Flagsmith hätte eine Installations-ID an NoRisk geschickt).
 - Navigation: Spielen, Profile, Mods, Skins, Einstellungen.
+- Profil-Detailseite im OpferChat-Stil, Standard-Profil dort gegen Versionswechsel gesperrt. Sprache standardmäßig Deutsch.
+- Einstellungen ohne Clips, Discord-Status, Auto-/Beta-Updates, Experimentell-Modus und Analysen. Weniger Akzentfarben.

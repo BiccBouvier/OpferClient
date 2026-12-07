@@ -47,14 +47,6 @@ export const ACCENT_COLORS: Record<string, AccentColor> = {
     light: "#a78bfa",
     dark: "#7c3aed",
   },
-  violet: {
-    name: "Violet",
-    value: "#8b5cf6",
-    hoverValue: "#7c3aed",
-    shadowValue: "rgba(139, 92, 246, 0.5)",
-    light: "#a78bfa",
-    dark: "#6d28d9",
-  },
   pink: {
     name: "Pink",
     value: "#ec4899",
@@ -70,14 +62,6 @@ export const ACCENT_COLORS: Record<string, AccentColor> = {
     shadowValue: "rgba(16, 185, 129, 0.5)",
     light: "#34d399",
     dark: "#047857",
-  },
-  emerald: {
-    name: "Emerald",
-    value: "#059669",
-    hoverValue: "#047857",
-    shadowValue: "rgba(5, 150, 105, 0.5)",
-    light: "#10b981",
-    dark: "#065f46",
   },
   teal: {
     name: "Teal",
@@ -95,14 +79,6 @@ export const ACCENT_COLORS: Record<string, AccentColor> = {
     light: "#fb923c",
     dark: "#c2410c",
   },
-  amber: {
-    name: "Amber",
-    value: "#f59e0b",
-    hoverValue: "#d97706",
-    shadowValue: "rgba(245, 158, 11, 0.5)",
-    light: "#fbbf24",
-    dark: "#b45309",
-  },
   red: {
     name: "Red",
     value: "#ef4444",
@@ -110,38 +86,6 @@ export const ACCENT_COLORS: Record<string, AccentColor> = {
     shadowValue: "rgba(239, 68, 68, 0.5)",
     light: "#f87171",
     dark: "#b91c1c",
-  },
-  rose: {
-    name: "Rose",
-    value: "#f43f5e",
-    hoverValue: "#e11d48",
-    shadowValue: "rgba(244, 63, 94, 0.5)",
-    light: "#fb7185",
-    dark: "#be123c",
-  },
-  indigo: {
-    name: "Indigo",
-    value: "#6366f1",
-    hoverValue: "#4f46e5",
-    shadowValue: "rgba(99, 102, 241, 0.5)",
-    light: "#818cf8",
-    dark: "#3730a3",
-  },
-  slate: {
-    name: "Slate",
-    value: "#64748b",
-    hoverValue: "#475569",
-    shadowValue: "rgba(100, 116, 139, 0.5)",
-    light: "#94a3b8",
-    dark: "#334155",
-  },
-  steel: {
-    name: "Steel",
-    value: "#8b9dc3",
-    hoverValue: "#6b7fa3",
-    shadowValue: "rgba(139, 157, 195, 0.5)",
-    light: "#a8b8d8",
-    dark: "#5a6b8a",
   },
   charcoal: {
     name: "Charcoal",
@@ -308,7 +252,7 @@ export const useThemeStore = create<ThemeState>()(
       // Featured HugoSMP card - defaults
       featureMode: false,
       // Language - defaults
-      language: "en" as SupportedLanguage,
+      language: "de" as SupportedLanguage,
       // Analytics consent state - defaults
       analyticsConsent: {
         hasSeenBanner: false,
@@ -571,7 +515,7 @@ export const useThemeStore = create<ThemeState>()(
         return true;
       },
     }),    {
-      name: "opferclient-theme-storage",
+      name: "opferclient-theme-v2",
       onRehydrateStorage: () => (state) => {
         if (state) {
           // Migration: Replace old "none" grouping criterion with "group"

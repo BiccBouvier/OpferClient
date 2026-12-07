@@ -58,6 +58,9 @@ import { SettingsContextMenu, type ContextMenuItem } from "../../ui/SettingsCont
 import { Tooltip } from "../../ui/Tooltip";
 
 import { ProfileLeftRailV3, type NavKey, contentTabOf } from "./ProfileLeftRailV3";
+import { OcIcon } from "../../opferclient/OcIcon";
+import { ProfileTile } from "../../opferclient/ProfileBits";
+import { loadStandardId } from "../../opferclient/opferclient-config";
 import { EditableChipV3 } from "./chips/EditableChipV3";
 import { GameVersionPickerV3 } from "./chips/GameVersionPickerV3";
 import { LoaderBadgeV3 } from "./chips/LoaderBadgeV3";
@@ -90,11 +93,14 @@ const Chip: React.FC<{ icon?: string; children: React.ReactNode }> = ({ icon, ch
 );
 
 const Stat: React.FC<{ icon: string; label: string; value: string; muted?: boolean }> = ({ icon, label, value, muted }) => (
-  <div className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-black/30 border border-white/10 hover:border-white/20 transition-colors min-w-[160px] max-w-[240px]">
-    <Icon icon={icon} className={`w-5 h-5 flex-shrink-0 ${muted ? "text-white/25" : "text-white/60"}`} />
+  <div
+    className="flex items-center gap-3 px-3.5 py-2 min-w-[150px] max-w-[240px]"
+    style={{ background: "var(--oc-paper)", border: "1px solid var(--oc-line)", borderRadius: 12 }}
+  >
+    <Icon icon={icon} className="w-[18px] h-[18px] flex-shrink-0" style={{ color: "var(--oc-ink2)" }} />
     <div className="flex flex-col leading-tight min-w-0">
-      <span className="text-xs uppercase tracking-wider text-white/50 font-minecraft">{label}</span>
-      <span className={`text-sm font-minecraft truncate ${muted ? "text-white/40" : "text-white/95"}`} title={value}>{value}</span>
+      <span className="text-[11.5px]" style={{ color: "var(--oc-ink2)", fontWeight: 600 }}>{label}</span>
+      <span className="text-[13.5px] truncate" style={{ color: muted ? "var(--oc-ink2)" : "var(--oc-ink)", fontWeight: 650 }} title={value}>{value}</span>
     </div>
   </div>
 );
@@ -379,107 +385,62 @@ export function ProfileDetailViewV3({
     : hasModpack ? t("profiles.v3.stats.modpack") : t("profiles.v3.time.placeholder");
   const modpackVersionNumber = modpackVersions?.installed_version?.version_number ?? null;
 
+  const isStandardProfile = loadStandardId() === currentProfile.id;
+
   return (
     <div className="h-full flex flex-col overflow-hidden relative">
-      {/* ── Top Bar ─────────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-5 h-11 border-b border-white/5 flex-shrink-0">
-        <button
-          onClick={onClose}
-          className="flex items-center gap-2 text-white/60 hover:text-white transition-colors"
-        >
-          <Icon icon="solar:arrow-left-linear" className="w-4 h-4" />
-          <span className="text-xs font-minecraft uppercase tracking-wider">{t('profiles.back')}</span>
-          <span className="text-white/30">/</span>
-          <span
-            className="text-xs font-minecraft text-white/80 normal-case max-w-[240px] truncate"
-            dangerouslySetInnerHTML={{ __html: parseMotdToHtml(currentProfile.name || currentProfile.id) }}
-          />
-        </button>
-
-        <div className="flex items-center gap-1 relative">
-          <button
-            onClick={() => navigate("/sync-packs", { state: { fromProfileId: currentProfile.id } })}
-            className="flex items-center gap-1.5 px-2 py-1 rounded hover:bg-white/5 text-white/50 hover:text-white transition-colors"
-          >
-            <span className="text-xs font-minecraft uppercase tracking-wider">{t('syncPacks.title')}</span>
+      {/* Opferclient: Kopf im OpferChat-Stil (Zurück, Aktionen, Karte mit Kachel, Name, Version und Spielen) */}
+      <div className="px-4 pt-1 pb-3 flex-shrink-0">
+        <div className="flex items-center justify-between mb-3">
+          <button onClick={onClose} className="oc-chip hover:bg-[var(--oc-hover)]" style={{ padding: "7px 12px" }}>
+            <OcIcon name="back" size={16} /> Profile
           </button>
-          <div className="w-px h-5 bg-white/10 mx-1" />
-          <Tooltip content={t('profiles.openFolder')} position="top" delay={0}>
-            <button
-              onClick={handleOpenFolder}
-              className="p-2 rounded hover:bg-white/5 text-white/50 hover:text-white transition-colors"
-            >
-              <Icon icon="solar:folder-linear" className="w-4 h-4" />
+          <div className="flex items-center gap-0.5 relative">
+            <button className="oc-ib" title={t('profiles.openFolder')} onClick={handleOpenFolder}>
+              <OcIcon name="folder" size={19} />
             </button>
-          </Tooltip>
-          <Tooltip content={t('profiles.duplicate')} position="top" delay={0}>
-            <button
-              onClick={handleDuplicateProfile}
-              className="p-2 rounded hover:bg-white/5 text-white/50 hover:text-white transition-colors"
-            >
-              <Icon icon="solar:copy-linear" className="w-4 h-4" />
+            <button className="oc-ib" title={t('profiles.duplicate')} onClick={handleDuplicateProfile}>
+              <Icon icon="solar:copy-linear" className="w-[19px] h-[19px]" />
             </button>
-          </Tooltip>
-          <Tooltip content={t('profiles.export')} position="top" delay={0}>
-            <button
-              onClick={handleOpenExportModal}
-              className="p-2 rounded hover:bg-white/5 text-white/50 hover:text-white transition-colors"
-            >
-              <Icon icon="solar:upload-linear" className="w-4 h-4" />
+            <button className="oc-ib" title={t('profiles.export')} onClick={handleOpenExportModal}>
+              <Icon icon="solar:upload-linear" className="w-[19px] h-[19px]" />
             </button>
-          </Tooltip>
-          <div className="w-px h-5 bg-white/10 mx-1" />
-          <Tooltip content={t('profiles.moreOptions')} position="top" delay={0}>
-            <button
-              ref={moreButtonRef}
-              onClick={toggleContextMenu}
-              className="p-2 rounded hover:bg-white/5 text-white/50 hover:text-white transition-colors"
-            >
-              <Icon icon="solar:menu-dots-bold" className="w-4 h-4" />
+            <button ref={moreButtonRef} className="oc-ib" title={t('profiles.moreOptions')} onClick={toggleContextMenu}>
+              <OcIcon name="more" size={19} />
             </button>
-          </Tooltip>
-
-          <SettingsContextMenu
-            target={currentProfile}
-            isOpen={isContextMenuOpen}
-            position={contextMenuPosition}
-            items={contextMenuItems}
-            onClose={() => {
-              setIsContextMenuOpen(false);
-              setOpenContextMenuId(null);
-            }}
-            triggerButtonRef={moreButtonRef}
-          />
-        </div>
-      </div>
-
-      {/* ── Hero ────────────────────────────────────────────────────────── */}
-      <div className="px-5 pt-5 pb-4 flex-shrink-0">
-        <div className="flex items-start gap-5">
-          {/* Icon + loader overlay */}
-          <div className="relative flex-shrink-0">
-            <ProfileIconV2 profile={currentProfile} size="lg" className="w-24 h-24 rounded-lg ring-1 ring-white/10" />
-            <LoaderBadgeV3
-              loader={currentProfile.loader}
-              disabled={chipEditors.isLocked}
-              disabledReason={chipEditors.lockReason}
-              onChange={(loader) => { void chipEditors.saveLoader(loader); }}
+            <SettingsContextMenu
+              target={currentProfile}
+              isOpen={isContextMenuOpen}
+              position={contextMenuPosition}
+              items={contextMenuItems}
+              onClose={() => {
+                setIsContextMenuOpen(false);
+                setOpenContextMenuId(null);
+              }}
+              triggerButtonRef={moreButtonRef}
             />
           </div>
+        </div>
 
-          {/* Identity + chips */}
-          <div className="flex-1 min-w-0 pt-1">
-            <h1
-              className="font-minecraft text-3xl text-white normal-case truncate"
-              dangerouslySetInnerHTML={{ __html: parseMotdToHtml(currentProfile.name || currentProfile.id) }}
-            />
-            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+        <div className="oc-card p-5">
+          <div className="flex items-center gap-4">
+            <ProfileTile profile={currentProfile} isStandard={isStandardProfile} size={64} />
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <h1
+                  className="text-[24px] leading-tight truncate"
+                  style={{ fontWeight: 750 }}
+                  dangerouslySetInnerHTML={{ __html: parseMotdToHtml(currentProfile.name || currentProfile.id) }}
+                />
+                {isStandardProfile && <span className="oc-chip hl" style={{ padding: "1px 8px", fontSize: 11.5 }}>Standard</span>}
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 mt-2">
               <EditableChipV3
                 icon="solar:gamepad-bold"
                 withSaveCancel={false}
                 width="w-64"
-                disabled={chipEditors.isLocked}
-                disabledReason={chipEditors.lockReason}
+                disabled={chipEditors.isLocked || isStandardProfile}
+                disabledReason={isStandardProfile ? "Das Standard-Profil bleibt immer auf 1.21.11" : chipEditors.lockReason}
                 onOpen={() => { void chipEditors.loadMinecraftVersions(); }}
                 renderEditor={({ close }) => (
                   <GameVersionPickerV3
@@ -523,8 +484,8 @@ export function ProfileDetailViewV3({
                     icon="solar:box-bold"
                     withSaveCancel={false}
                     width="w-48"
-                    disabled={chipEditors.isLocked}
-                    disabledReason={chipEditors.lockReason}
+                    disabled={chipEditors.isLocked || isStandardProfile}
+                    disabledReason={isStandardProfile ? "Das Standard-Profil bleibt immer auf 1.21.11" : chipEditors.lockReason}
                     onOpen={() => { void chipEditors.loadLoaderVersions(currentProfile.loader!, currentProfile.game_version); }}
                     renderEditor={({ close }) => (
                       <LoaderVersionPickerV3
@@ -546,28 +507,6 @@ export function ProfileDetailViewV3({
                   </EditableChipV3>
                 );
               })()}
-              <EditableChipV3
-                icon="solar:folder-bold"
-                disabled={chipEditors.isLocked}
-                disabledReason={chipEditors.lockReason}
-                onSave={() => { void chipEditors.saveGroup(groupDraft); }}
-                onCancel={() => setGroupDraft(currentProfile.group ?? "")}
-                renderEditor={({ commit }) => (
-                  <div className="px-2 pt-2 pb-1">
-                    <input
-                      autoFocus
-                      type="text"
-                      value={groupDraft}
-                      onChange={(e) => setGroupDraft(e.target.value)}
-                      onKeyDown={(e) => { if (e.key === "Enter") commit(); }}
-                      placeholder={t("profiles.v3.chips.group.placeholder")}
-                      className="w-full h-7 px-2 rounded bg-white/5 border border-white/10 focus:border-white/25 outline-none text-xs text-white placeholder:text-white/30 font-minecraft"
-                    />
-                  </div>
-                )}
-              >
-                {currentProfile.group || <span className="italic text-white/40">{t("profiles.v3.chips.group.empty")}</span>}
-              </EditableChipV3>
               {hasModpack && (() => {
                 const versionsReady = !!modpackVersions;
                 const tooltip = !versionsReady
@@ -615,40 +554,30 @@ export function ProfileDetailViewV3({
                   </span>
                 </Tooltip>
               )}
+              </div>
             </div>
-          </div>
-
-          {/* Primary CTA cluster */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <Button
+            <button
               onClick={handleLaunch}
-              variant={isLaunching ? "destructive" : "3d"}
-              size="lg"
-              heightClassName="h-14"
-              widthClassName="w-[200px]"
-              icon={<Icon icon={isLaunching ? "solar:stop-bold" : "solar:play-bold"} width="24" height="24" />}
+              className="oc-btn"
+              style={{
+                height: 56,
+                minWidth: 180,
+                fontSize: 17,
+                fontWeight: 800,
+                background: isLaunching ? "var(--oc-red)" : "var(--oc-hl)",
+                color: isLaunching ? "#fff" : "var(--oc-on-hl)",
+              }}
             >
-              {isLaunching ? t('profiles.stop') : t('profiles.play')}
-            </Button>
-            <Tooltip content={t('profiles.editProfile')}>
-              <button
-                onClick={onEdit}
-                className="h-14 w-12 rounded-lg bg-white/[0.03] hover:bg-white/10 border border-white/10 text-white/60 hover:text-white flex items-center justify-center transition-colors"
-              >
-                <Icon icon="solar:settings-bold" className="w-5 h-5" />
-              </button>
-            </Tooltip>
+              <OcIcon name={isLaunching ? "stop" : "play"} size={20} />
+              {isLaunching ? "Abbrechen" : "Spielen"}
+            </button>
+            <button className="oc-ib" style={{ height: 56, width: 48 }} title={t('profiles.editProfile')} onClick={onEdit}>
+              <OcIcon name="sliders" size={20} />
+            </button>
           </div>
-        </div>
-
-        {/* Stats-Strip — waehrend Launch durch Status-Card ersetzt. IDENTISCHER
-            Wrapper (flex + gap-2 + flex-wrap) damit die Row-Hoehe stabil bleibt
-            auch wenn die Stats auf schmalen Viewports wrappen. Launch-Card
-            nutzt EXAKT das Stat-Padding/-Struktur (px-3 py-2 + gap-2.5 +
-            leading-tight) damit 1:1 gleiche Pixel. */}
-        <div className="flex items-center gap-2 flex-wrap mt-5">
+        <div className="flex items-center gap-2 flex-wrap mt-4">
           {isLaunching && statusMessage ? (
-            <div className="flex-1 flex items-center gap-3 px-4 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-400/25 min-w-[160px] animate-in fade-in duration-200">
+            <div className="flex-1 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 min-w-[160px] animate-in fade-in duration-200">
               <Icon icon="svg-spinners:ring-resize" className="w-5 h-5 text-emerald-300 flex-shrink-0" />
               <div className="flex flex-col leading-tight min-w-0">
                 <span className="text-xs uppercase tracking-wider text-emerald-300/70 font-minecraft">
@@ -681,10 +610,11 @@ export function ProfileDetailViewV3({
             </>
           )}
         </div>
+        </div>
       </div>
 
       {/* ── Body: Main + Right-Rail ─────────────────────────────────────── */}
-      <div className={`flex-1 min-h-0 flex border-t border-white/5 ${activeNavItem === "logs" ? "" : "overflow-hidden"}`}>
+      <div className={`flex-1 min-h-0 flex mx-4 mb-4 oc-card ${activeNavItem === "logs" ? "" : "overflow-hidden"}`}>
         <main className="flex-1 min-w-0 flex flex-col min-h-0">
           {contentTab && (
             <LocalContentTabV3<LocalContentItem>

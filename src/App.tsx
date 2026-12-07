@@ -123,7 +123,7 @@ export function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const storedTheme = localStorage.getItem("opferclient-theme-storage");
+    const storedTheme = localStorage.getItem("opferclient-theme-v2");
     if (storedTheme) {
       try {
         const themeData = JSON.parse(storedTheme);

@@ -85,9 +85,8 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
       { id: "interface", label: t("settings.sections.interface") },
     ],
     appearance: [
-      { id: "theme", label: t("settings.theme.title") },
       { id: "font", label: t("settings.font.title") },
-      { id: "background", label: t("settings.background.title") },
+      { id: "background", label: "Startseite" },
       { id: "custom-background", label: t("settings.custom_background.title") },
     ],
     clips: supportsClips()
@@ -118,9 +117,7 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
   }[] = [
     { id: "general", label: t("settings.tabs.general"), icon: "solar:settings-bold", children: sectionDefs.general },
     { id: "appearance", label: t("settings.tabs.appearance"), icon: "solar:palette-bold", children: sectionDefs.appearance },
-    ...(supportsClips()
-      ? [{ id: "clips" as const, label: t("settings.tabs.clips"), icon: "solar:videocamera-record-bold", children: sectionDefs.clips }]
-      : []),
+    // Opferclient: Clips (Aufnahme-Funktion von NoRisk) sind entfernt
     { id: "advanced", label: t("settings.tabs.advanced"), icon: "solar:tuning-bold", children: sectionDefs.advanced },
     { id: "debug", label: t("settings.tabs.debug"), icon: "solar:bug-bold", children: sectionDefs.debug },
   ];
