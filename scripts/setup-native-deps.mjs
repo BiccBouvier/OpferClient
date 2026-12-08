@@ -16,7 +16,7 @@ const ARCHIVE = {
   stampFile: ".opfer-native-deps-version",
   url:
     "https://github.com/NoRiskClient/noriskclient-launcher/releases/download/native-deps-v1/" +
-    "opfer-native-deps-win64-v1.zip",
+    "norisk-native-deps-win64-v1.zip", // Dateiname auf dem fremden Server, nicht umbenennen
   sha256: "3c5ff4ed9e243a0b7374ac5b9c7342d9b2983098ed765c0ce6b95a7754ef8463",
   abi: [
     "src-tauri/crates/opfer-capture/src/encoder/d3d11_ffi.rs",

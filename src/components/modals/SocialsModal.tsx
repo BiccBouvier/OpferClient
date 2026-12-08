@@ -106,7 +106,7 @@ export function SocialsModal() {
               `https://api-staging.norisk.gg/api/v1/launcher/referral/download?code=${activeAccount.username}&beta=${betaFlag}`
             );
           } else {
-            setReferralLink(`https://opc.gg/invite/${activeAccount.username}`);
+            setReferralLink("https://opferchat.com");
           }
         } catch (error) {
           console.error("Failed to generate referral link:", error);
@@ -251,7 +251,7 @@ export function SocialsModal() {
             {t('socials.referral_text')}{" "}
             <span
               className="text-accent underline cursor-pointer hover:text-accent/80"
-              onClick={() => openExternalUrl(navigator.language.startsWith("de") ? "https://opc.gg/freunde-werben" : "https://opc.gg/invite-friends")}
+              onClick={() => openExternalUrl("https://opferchat.com")}
             >
               {t('socials.referral_more')}
             </span>
