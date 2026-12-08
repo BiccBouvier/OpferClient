@@ -584,7 +584,7 @@ pub async fn resolve_target_mods(
     // 1. Process Pack Mods (Only Modrinth)
     let effective_pack_id = profile.effective_norisk_pack_id().await;
     if let (Some(pack_id), Some(config)) = (effective_pack_id.as_ref(), norisk_config) {
-        info!("Resolving mods from selected Norisk Pack: '{}'", pack_id);
+        info!("Resolving mods from selected Opferclient-Pack: '{}'", pack_id);
         match config.get_resolved_pack_definition(pack_id) {
             Ok(pack_definition) => {
                 for mod_entry in &pack_definition.mods {
@@ -604,7 +604,7 @@ pub async fn resolve_target_mods(
             }
             Err(e) => {
                 warn!(
-                    "Could not resolve Norisk Pack definition for pack ID '{}': {}. Skipping pack mods.",
+                    "Could not resolve Opferclient-Pack definition for pack ID '{}': {}. Skipping pack mods.",
                     pack_id, e
                 );
                 report.pack_resolve_failed = true;

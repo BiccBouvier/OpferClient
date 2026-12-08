@@ -207,14 +207,14 @@ async fn main() {
             }
 
             // --- Initialize System Tray (Tauri 2.0) ---
-            let show_item = MenuItem::with_id(app, "show", "Show NoRisk Launcher", true, None::<&str>)?;
-            let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+            let show_item = MenuItem::with_id(app, "show", "Opferclient öffnen", true, None::<&str>)?;
+            let quit_item = MenuItem::with_id(app, "quit", "Beenden", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
 
             let _tray = TrayIconBuilder::new()
                 .menu(&menu)
                 .show_menu_on_left_click(false)
-                .tooltip("NoRisk Client Launcher")
+                .tooltip("Opferclient")
                 .icon(app.default_window_icon().unwrap().clone())
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "show" => utils::main_window::show(app),
@@ -313,7 +313,7 @@ async fn main() {
                             .dialog()
                             .message(
                                 [
-                                    "The NoRisk Launcher could not start.".to_string(),
+                                    "Der Opferclient konnte nicht starten.".to_string(),
                                     String::new(),
                                     e.to_string(),
                                     String::new(),
@@ -330,7 +330,7 @@ async fn main() {
                                 .join("\n"),
                             )
                             .kind(MessageDialogKind::Error)
-                            .title("NoRisk Launcher - Startup Failed")
+                            .title("Opferclient – Start fehlgeschlagen")
                             .buttons(MessageDialogButtons::OkCancelCustom(
                                 "Reset database and restart".to_string(),
                                 "Quit".to_string(),
@@ -349,7 +349,7 @@ async fn main() {
                                         .dialog()
                                         .message(format!("{}", err))
                                         .kind(MessageDialogKind::Error)
-                                        .title("NoRisk Launcher - Reset Failed")
+                                        .title("Opferclient – Zurücksetzen fehlgeschlagen")
                                         .blocking_show();
                                 }
                             }
@@ -449,7 +449,7 @@ async fn main() {
                                         Please join our Discord for support:\n\
                                         https://opferchat.com")
                                     .kind(MessageDialogKind::Error)
-                                    .title("NoRisk Launcher - Critical Error")
+                                    .title("Opferclient – Schwerer Fehler")
                                     .blocking_show();
                             }
 
@@ -468,7 +468,7 @@ async fn main() {
                                 Please join our Discord for support:\n\
                                 https://opferchat.com")
                             .kind(MessageDialogKind::Error)
-                            .title("NoRisk Launcher - Critical Error")
+                            .title("Opferclient – Schwerer Fehler")
                             .blocking_show();
                     }
 

@@ -92,7 +92,7 @@ pub struct StartUpHelper {
     pub additional_paths: Vec<String>,
 }
 
-/// Defines a single mod entry within a Norisk pack definition.
+/// Defines a single mod entry within a Opferclient-Pack definition.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct NoriskModEntryDefinition {
     /// Unique internal identifier for the mod (e.g., "sodium"). Should be consistent across packs.
@@ -182,7 +182,7 @@ pub struct LoaderSpec {
     pub strategy: Option<LoaderStrategy>,
 }
 
-/// Helper function to determine the definitive filename for a mod defined within a Norisk Pack.
+/// Helper function to determine the definitive filename for a mod defined within a Opferclient-Pack.
 /// Prioritizes the filename specified in the compatibility target, otherwise derives it for known types.
 /// Returns an error if the filename cannot be determined (e.g., missing in target for URL mods).
 pub fn get_norisk_pack_mod_filename(
@@ -678,7 +678,7 @@ pub async fn import_noriskpack_as_profile(pack_path: PathBuf, event_id: Option<U
                 e
             );
             AppError::Other(format!(
-                "Noriskpack override extraction tasks panicked: {}",
+                "Pack override extraction tasks panicked: {}",
                 e
             ))
         })?;

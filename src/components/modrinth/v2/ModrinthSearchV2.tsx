@@ -2814,7 +2814,7 @@ export function ModrinthSearchV2({
         console.warn("[ModrinthSearchV2] Unhandled project_type for NrContentType mapping in toggle:", project.project_type);
     }
 
-    // Check if this is a NoRisk Pack item
+    // Check if this is a Opferclient-Pack-Mod
     if (currentVersionStatus?.norisk_pack_item_details?.norisk_mod_identifier) {
       const noriskIdentifier = currentVersionStatus.norisk_pack_item_details.norisk_mod_identifier;
       
@@ -2882,12 +2882,12 @@ export function ModrinthSearchV2({
           return { versionName: version.version_number };
         },
         {
-          loading: `${toastMessage} NoRisk Pack item: ${project.title} (${version.version_number})...`,
-          success: ({ versionName }) => `Successfully ${successMessage} NoRisk Pack item: ${project.title} (${versionName})`,
-          error: (err) => `Failed to ${toastMessage.toLowerCase()} NoRisk Pack item: ${err.message || parseErrorMessage(err)}`
+          loading: `${toastMessage} Opferclient-Pack-Mod: ${project.title} (${version.version_number})...`,
+          success: ({ versionName }) => `Successfully ${successMessage} Opferclient-Pack-Mod: ${project.title} (${versionName})`,
+          error: (err) => `Failed to ${toastMessage.toLowerCase()} Opferclient-Pack-Mod: ${err.message || parseErrorMessage(err)}`
         }
       ).catch(err => {
-        console.error(`Error ${toastMessage.toLowerCase()} NoRisk Pack item:`, err);
+        console.error(`Error ${toastMessage.toLowerCase()} Opferclient-Pack-Mod:`, err);
       });
       
       return; // Exit after handling NoRisk pack item

@@ -24,7 +24,7 @@ import { FloatingActionBar, useSelectAllUndo, type FABActionConfig } from "../pr
 import { useSyncPacks } from "./useSyncPacks";
 import { BetaNotice } from "../ui/BetaNotice";
 
-const SYNC_PACKS_DISCORD_URL = "https://discord.norisk.gg";
+const SYNC_PACKS_DISCORD_URL = "https://opferchat.com";
 
 preloadIcons([
   "solar:arrow-left-linear",

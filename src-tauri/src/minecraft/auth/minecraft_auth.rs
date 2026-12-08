@@ -618,11 +618,15 @@ impl MinecraftAuthStore {
             "Getting Minecraft access token",
             Some(70.0),
         ).await?;
-        let minecraft_token = minecraft_token(xsts_token).await
-            .map_err(|e| {
-                Self::emit_login_error_event(&state, event_id, format!("Failed to get Minecraft token: {}", e));
-                e
-            })?;
+        // Opferclient: eigene Azure-Apps melden sich über login_with_xbox an (nicht über den Endpunkt des offiziellen Launchers)
+        let minecraft_token = match minecraft_token_with_xbox(xsts_token).await {
+            Ok(t) => t,
+            Err(e) => {
+                let msg = opfer_minecraft_error_message(&e);
+                Self::emit_login_error_event(&state, event_id, msg.clone());
+                return Err(AppError::AccountError(msg));
+            }
+        };
         
         // Check entitlements
         info!("[Direct OAuth Flow] Checking Minecraft entitlements");
@@ -633,11 +637,11 @@ impl MinecraftAuthStore {
             "Checking Minecraft entitlements",
             Some(80.0),
         ).await?;
-        minecraft_entitlements(&minecraft_token.access_token).await
-            .map_err(|e| {
-                Self::emit_login_error_event(&state, event_id, format!("Failed to check Minecraft entitlements: {}", e));
-                e
-            })?;
+        if let Err(e) = minecraft_entitlements(&minecraft_token.access_token).await {
+            let msg = format!("Auf diesem Microsoft-Konto wurde kein Minecraft: Java Edition gefunden. ({})", e);
+            Self::emit_login_error_event(&state, event_id, msg.clone());
+            return Err(AppError::AccountError(msg));
+        }
         
         // Get profile
         info!("[Direct OAuth Flow] Fetching Minecraft profile");
@@ -958,7 +962,7 @@ impl MinecraftAuthStore {
         let xsts_token = xsts_authorize_direct(xbox_token).await?;
 
         info!("[Token Refresh] Getting Minecraft token");
-        let minecraft_token = minecraft_token(xsts_token).await?;
+        let minecraft_token = minecraft_token_with_xbox(xsts_token).await?;
 
         info!("[Token Refresh] Creating new credentials");
         let val = Credentials {
@@ -2078,6 +2082,70 @@ async fn minecraft_token(
             status_code: status,
         }
     })
+}
+
+/// Opferclient: Minecraft-Token für eigene Azure-Apps (offiziell dokumentierter Weg).
+async fn minecraft_token_with_xbox(
+    token: DeviceToken,
+) -> std::result::Result<MinecraftToken, MinecraftAuthenticationError> {
+    let uhs = token
+        .display_claims
+        .get("xui")
+        .and_then(|x| x.get(0))
+        .and_then(|x| x.get("uhs"))
+        .and_then(|x| x.as_str().map(String::from))
+        .ok_or_else(|| MinecraftAuthenticationError::NoUserHash)?;
+
+    let token = token.token;
+
+    let res = auth_retry(|| {
+        HTTP_CLIENT
+            .post("https://api.minecraftservices.com/authentication/login_with_xbox")
+            .header("Accept", "application/json")
+            .timeout(AUTH_REQUEST_TIMEOUT)
+            .json(&json!({
+                "identityToken": format!("XBL3.0 x={uhs};{token}"),
+            }))
+            .send()
+    })
+    .await
+    .map_err(|source| MinecraftAuthenticationError::Request {
+        source,
+        step: MinecraftAuthStep::MinecraftToken,
+    })?;
+
+    let status = res.status();
+    let text = res
+        .text()
+        .await
+        .map_err(|source| MinecraftAuthenticationError::Request {
+            source,
+            step: MinecraftAuthStep::MinecraftToken,
+        })?;
+
+    serde_json::from_str(&text).map_err(|source| {
+        MinecraftAuthenticationError::DeserializeResponse {
+            source,
+            raw: text,
+            step: MinecraftAuthStep::MinecraftToken,
+            status_code: status,
+        }
+    })
+}
+
+/// Opferclient: verständliche Meldung, wenn Minecraft die Anmeldung ablehnt.
+fn opfer_minecraft_error_message(e: &MinecraftAuthenticationError) -> String {
+    if let MinecraftAuthenticationError::DeserializeResponse { raw, status_code, .. } = e {
+        let lower = raw.to_lowercase();
+        if status_code.as_u16() == 403 || lower.contains("invalid app registration") || lower.contains("appreg") {
+            return "Die Microsoft-Anmeldung hat geklappt, aber Mojang hat die Opferclient-App noch nicht für Minecraft freigegeben. Sobald die Freigabe da ist, funktioniert die Anmeldung.".to_string();
+        }
+        if status_code.as_u16() == 429 {
+            return "Zu viele Anmeldeversuche. Bitte warte ein paar Minuten und versuch es dann noch mal.".to_string();
+        }
+        return format!("Minecraft hat die Anmeldung abgelehnt (Fehler {}): {}", status_code.as_u16(), raw.chars().take(300).collect::<String>());
+    }
+    format!("Minecraft-Anmeldung fehlgeschlagen: {}", e)
 }
 
 #[derive(Deserialize, Debug)]

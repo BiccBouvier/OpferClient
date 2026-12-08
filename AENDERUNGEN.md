@@ -22,4 +22,9 @@ Geändert ab 6. Dezember 2026 (Opferchat):
 - Keine NoRisk-Feature-Flags mehr (Flagsmith hätte eine Installations-ID an NoRisk geschickt).
 - Navigation: Spielen, Profile, Mods, Skins, Einstellungen.
 - Profil-Detailseite im OpferChat-Stil, Standard-Profil dort gegen Versionswechsel gesperrt. Sprache standardmäßig Deutsch.
+- Anmeldung: Microsoft-Login in einem eigenen Launcher-Fenster (eigene Azure-App, Client-ID eingebaut), Minecraft-Token
+  über login_with_xbox, verständliche deutsche Fehlermeldungen (z. B. wenn Mojang die App noch nicht freigegeben hat).
+  Kein Referral-Bericht an NoRisk mehr nach der Anmeldung. Anmelde-Seiten im OpferChat-Stil.
+- Begrüßungsbildschirm neu (ohne NoRisk-Schriftzug und Capes), Tray-Menü und Fehlerfenster auf Opferclient umbenannt,
+  Capes- und Clips-Seiten entfernt, NoRisk-Links (AGB, Datenschutz, Discord) auf opferchat.com.
 - Einstellungen ohne Clips, Discord-Status, Auto-/Beta-Updates, Experimentell-Modus und Analysen. Weniger Akzentfarben.

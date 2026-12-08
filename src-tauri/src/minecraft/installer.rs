@@ -513,7 +513,7 @@ pub async fn install_minecraft_version(
 
         if let Some(version) = resolved_loader.version {
             let reason_str = match resolved_loader.reason {
-                crate::minecraft::modloader::LoaderVersionReason::NoriskPack => "Norisk pack policy",
+                crate::minecraft::modloader::LoaderVersionReason::NoriskPack => "Opferclient-Pack policy",
                 crate::minecraft::modloader::LoaderVersionReason::UserOverwrite => "user overwrite",
                 crate::minecraft::modloader::LoaderVersionReason::ProfileDefault => "profile default",
                 crate::minecraft::modloader::LoaderVersionReason::NotResolved => "not resolved",
@@ -611,7 +611,7 @@ pub async fn install_minecraft_version(
         &profile.selected_norisk_pack_id
     {
         info!(
-            "Fetching Norisk config because pack '{}' is selected. Attempting to refresh first.",
+            "Fetching Opferclient-Pack-Konfiguration because pack '{}' is selected. Attempting to refresh first.",
             pack_id
         );
         if let Some(creds) = credentials.as_ref() {
@@ -620,19 +620,19 @@ pub async fn install_minecraft_version(
                 .get_token_for_mode(is_experimental_mode)
             {
                 Ok(norisk_token_value) => {
-                    info!("Attempting to update Norisk pack configuration using obtained token for pack '{}'...", pack_id);
+                    info!("Attempting to update Opferclient-Pack configuration using obtained token for pack '{}'...", pack_id);
                     if let Err(update_err) = state
                         .norisk_pack_manager
                         .fetch_and_update_config(&norisk_token_value, is_experimental_mode)
                         .await
                     {
                         warn!(
-                                "Failed to update Norisk pack '{}' configuration: {}. Will proceed with cached version.",
+                                "Failed to update Opferclient-Pack '{}' configuration: {}. Will proceed with cached version.",
                                 pack_id, update_err
                             );
                     } else {
                         info!(
-                            "Successfully updated Norisk pack '{}' configuration from API.",
+                            "Successfully updated Opferclient-Pack '{}' configuration from API.",
                             pack_id
                         );
                     }
@@ -646,7 +646,7 @@ pub async fn install_minecraft_version(
             }
         } else {
             error!(
-                    "A Norisk pack ('{}') is selected, but no credentials were provided. Cannot attempt to update pack configuration.",
+                    "A Opferclient-Pack ('{}') is selected, but no credentials were provided. Cannot attempt to update pack configuration.",
                     pack_id
                 );
         }
@@ -677,7 +677,7 @@ pub async fn install_minecraft_version(
         }).await?;
     }
 
-    // --- Step: Download mods from selected Norisk Pack (if any) ---
+    // --- Step: Download mods from selected Opferclient-Pack (if any) ---
     if let Some(selected_pack_id) = profile.effective_norisk_pack_id().await {
         // Use the already loaded config
         if let Some(config) = loaded_norisk_config.as_ref() {
@@ -686,7 +686,7 @@ pub async fn install_minecraft_version(
                 EventType::DownloadingMods,
                 profile.id,
                 &format!(
-                    "Downloading Norisk Pack '{}' Mods... (Phase 2)",
+                    "Downloading Opferclient-Pack '{}' Mods... (Phase 2)",
                     selected_pack_id
                 ),
                 0.0,
@@ -695,7 +695,7 @@ pub async fn install_minecraft_version(
             .await?;
 
             info!(
-                "Downloading mods for selected Norisk Pack '{}'...",
+                "Downloading mods for selected Opferclient-Pack '{}'...",
                 selected_pack_id
             );
 
@@ -717,7 +717,7 @@ pub async fn install_minecraft_version(
             {
                 Ok(_) => {
                     info!(
-                        "Norisk Pack '{}' mods download completed successfully.",
+                        "Opferclient-Pack '{}' mods download completed successfully.",
                         selected_pack_id
                     );
                     emit_progress_event(
@@ -725,7 +725,7 @@ pub async fn install_minecraft_version(
                         EventType::DownloadingMods,
                         profile.id,
                         &format!(
-                            "Norisk Pack '{}' Mods downloaded successfully! (Phase 2) ({}ms)",
+                            "Opferclient-Pack '{}' Mods downloaded successfully! (Phase 2) ({}ms)",
                             selected_pack_id, pack_download_start.elapsed().as_millis()
                         ),
                         1.0,
@@ -735,14 +735,14 @@ pub async fn install_minecraft_version(
                 }
                 Err(e) => {
                     error!(
-                        "Failed to download Norisk Pack '{}' mods: {}",
+                        "Failed to download Opferclient-Pack '{}' mods: {}",
                         selected_pack_id, e
                     );
                     emit_progress_event(
                         &state,
                         EventType::DownloadingMods,
                         profile.id,
-                        &format!("Error downloading Norisk Pack '{}' mods!", selected_pack_id),
+                        &format!("Error downloading Opferclient-Pack '{}' mods!", selected_pack_id),
                         1.0,
                         Some(e.to_string()),
                     )
@@ -752,13 +752,13 @@ pub async fn install_minecraft_version(
         } else {
             // Should not happen if selected_pack_id is Some, but handle defensively
             error!(
-                "Norisk config was expected but not loaded for pack ID: {}",
+                "Opferclient-Pack-Konfiguration was expected but not loaded for pack ID: {}",
                 selected_pack_id
             );
         }
     } else {
         info!(
-            "No Norisk Pack selected for profile '{}', skipping pack download.",
+            "No Opferclient-Pack selected for profile '{}', skipping pack download.",
             profile.name
         );
     }

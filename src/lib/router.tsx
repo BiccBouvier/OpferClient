@@ -64,14 +64,7 @@ export const router = createHashRouter([
         path: "skins",
         element: <SkinsTab />,
       },
-      {
-        path: "capes",
-        element: <StoreTab />,
-      },
-      {
-        path: "clips",
-        element: <ClipsPage />,
-      },
+      // Opferclient: Capes-Shop und Clips (NoRisk-Funktionen) sind entfernt
       // DISABLED: Advent Calendar (seasonal feature)
       // {
       //   path: "advent-calendar",

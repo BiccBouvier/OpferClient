@@ -135,7 +135,7 @@ fn ceil_boundary(s: &str, mut idx: usize) -> usize {
 
 fn truncation_marker(omitted: u64, total: u64, budget: u64) -> String {
     format!(
-        "\n[... NoRisk Launcher: {} bytes omitted here (original size {} bytes, limit {} bytes) ...]\n",
+        "\n[... Opferclient: {} bytes omitted here (original size {} bytes, limit {} bytes) ...]\n",
         omitted, total, budget
     )
 }

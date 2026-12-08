@@ -136,17 +136,18 @@ export const useMinecraftAuthStore = create<MinecraftAuthState>((set, get) => ({
           loading: i18n.t('auth.loading.browser_sign_in'),
           success: ({ newAccount }) =>
             i18n.t('auth.success.account_added', { username: newAccount.username }),
-          error: (err) => err.message,
+          // Opferclient: Fehlertext richtig auslesen (Tauri liefert kein Error-Objekt) und lange genug zeigen
+          error: (err) => parseErrorMessage(err) || i18n.t('auth.errors.login_failed'),
         },
         {
           loading: {
-            duration: 50000,
+            duration: 600000,
           },
           success: {
-            duration: 1500,
+            duration: 2500,
           },
           error: {
-            duration: 1500,
+            duration: 15000,
           },
         },
       );
@@ -182,7 +183,7 @@ export const useMinecraftAuthStore = create<MinecraftAuthState>((set, get) => ({
       // Only show error toast if using browser login (toast.promise already handles it)
       if (useBrowserLogin && !errorMessage.includes(i18n.t('auth.errors.login_cancelled'))) {
         toast.error(errorMessage || i18n.t('auth.errors.login_failed'), {
-          duration: 1500,
+          duration: 15000,
         });
       }
       

@@ -103,11 +103,30 @@ pub async fn begin_login<R: Runtime>(
             error: None,
         }).await?;
 
-        // Open the browser with the authorization URL
-        info!("[Login] Opening browser with URL: {}", flow.authorize_url);
-        app.opener()
-            .open_url(&flow.authorize_url, None::<&str>)
-            .map_err(|e| CommandError::from(AppError::Other(format!("Failed to open browser: {}", e))))?;
+        // Opferclient: Anmeldung in einem eigenen Launcher-Fenster (wie beim offiziellen Launcher).
+        // Klappt das Fenster nicht, wird wie vorher der Standard-Browser geöffnet.
+        info!("[Login] Opening sign-in window");
+        if let Some(old) = app.get_webview_window("signin") {
+            let _ = old.close();
+        }
+        let signin_window = match url::Url::parse(&flow.authorize_url) {
+            Ok(url) => tauri::WebviewWindowBuilder::new(&app, "signin", tauri::WebviewUrl::External(url))
+                .title("Bei Minecraft anmelden – Opferclient")
+                .inner_size(520.0, 720.0)
+                .resizable(true)
+                .center()
+                .focused(true)
+                .build()
+                .ok(),
+            Err(_) => None,
+        };
+        if let Some(w) = &signin_window {
+            let _ = w.request_user_attention(Some(UserAttentionType::Informational));
+        } else {
+            app.opener()
+                .open_url(&flow.authorize_url, None::<&str>)
+                .map_err(|e| CommandError::from(AppError::Other(format!("Failed to open browser: {}", e))))?;
+        }
 
         // Wait for the callback (with timeout)
         let start = Utc::now();
@@ -116,6 +135,9 @@ pub async fn begin_login<R: Runtime>(
         loop {
             if (Utc::now() - start) >= timeout {
                 info!("[Login] Timeout waiting for OAuth callback");
+                if let Some(w) = &signin_window {
+                    let _ = w.close();
+                }
                 // Abort server via state
                 if let Some(handle) = state.login_server_handle.lock().await.take() {
                     handle.abort();
@@ -132,10 +154,24 @@ pub async fn begin_login<R: Runtime>(
                 return Ok(None);
             }
 
+            // Fenster vom Nutzer geschlossen: Anmeldung abbrechen
+            if let Some(w) = &signin_window {
+                if w.title().is_err() {
+                    info!("[Login] Sign-in window closed by user");
+                    if let Some(handle) = state.login_server_handle.lock().await.take() {
+                        handle.abort();
+                    }
+                    return Ok(None);
+                }
+            }
+
             // Check if we received the code
             match code_rx.try_recv() {
                 Ok(Ok(code)) => {
                     info!("[Login] Received authorization code");
+                    if let Some(w) = &signin_window {
+                        let _ = w.close();
+                    }
                     // Abort server via state
                     if let Some(handle) = state.login_server_handle.lock().await.take() {
                         handle.abort();
@@ -169,11 +205,7 @@ pub async fn begin_login<R: Runtime>(
                                 error: None,
                             }).await?;
 
-                            // Report referral code with account if available
-                            if let Err(e) = referral_utils::report_referral_after_login(account.id).await {
-                                warn!("[Login] Failed to report referral: {}", e);
-                            }
-
+                            // Opferclient: kein Referral-Bericht an NoRisk
                             return Ok(Some(account));
                         }
                         Err(e) => {
@@ -193,6 +225,9 @@ pub async fn begin_login<R: Runtime>(
                 }
                 Ok(Err(e)) => {
                     error!("[Login] OAuth callback error: {:?}", e);
+                    if let Some(w) = &signin_window {
+                        let _ = w.close();
+                    }
                     // Abort server via state
                     if let Some(handle) = state.login_server_handle.lock().await.take() {
                         handle.abort();
@@ -292,10 +327,6 @@ pub async fn begin_login<R: Runtime>(
                             .login_finish(&code, flow)
                             .await?;
 
-                        // Report referral code with account if available
-                        if let Err(e) = referral_utils::report_referral_after_login(account.id).await {
-                            warn!("[Login] Failed to report referral: {}", e);
-                        }
 
                         return Ok(Some(account));
                     }

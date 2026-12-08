@@ -1,9 +1,9 @@
 export type LegalLocale = "de" | "en";
 
 export const LEGAL_DOCUMENT_URLS = {
-  terms: { en: "https://norisk.gg/tos", de: "https://norisk.gg/de/agbs" },
-  privacy: { en: "https://norisk.gg/privacy", de: "https://norisk.gg/de/datenschutzerklaerung" },
-  licenses: { en: "https://norisk.gg/licenses", de: "https://norisk.gg/de/lizenzen" },
+  terms: { en: "https://opferchat.com", de: "https://opferchat.com" },
+  privacy: { en: "https://opferchat.com", de: "https://opferchat.com" },
+  licenses: { en: "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/LICENSE", de: "https://github.com/NoRiskClient/noriskclient-launcher/blob/v3/LICENSE" },
 } satisfies Record<string, Record<LegalLocale, string>>;
 
 export const legalLocale = (language: string | undefined): LegalLocale =>
