@@ -1,16 +1,16 @@
 use chrono::Utc;
-use noriskclient_launcher_v3_lib::state::db;
-use noriskclient_launcher_v3_lib::state::profile_state::{
+use opferclient_launcher_v3_lib::state::db;
+use opferclient_launcher_v3_lib::state::profile_state::{
     ModLoader, Profile, ProfileSettings, ProfileState,
 };
-use noriskclient_launcher_v3_lib::state::sync_pack_state::SyncPackManager;
-use noriskclient_launcher_v3_lib::sync::context::SyncContext;
-use noriskclient_launcher_v3_lib::sync::handlers::dir_link::DirLinkHandler;
-use noriskclient_launcher_v3_lib::sync::handlers::file_copy::FileCopyHandler;
-use noriskclient_launcher_v3_lib::sync::handlers::options_merge::OptionsMergeHandler;
-use noriskclient_launcher_v3_lib::sync::handlers::SyncHandler;
-use noriskclient_launcher_v3_lib::sync::model::{DetachMode, SyncPack, SyncTarget, SyncTargetKind};
-use noriskclient_launcher_v3_lib::sync::report::HandlerOutcome;
+use opferclient_launcher_v3_lib::state::sync_pack_state::SyncPackManager;
+use opferclient_launcher_v3_lib::sync::context::SyncContext;
+use opferclient_launcher_v3_lib::sync::handlers::dir_link::DirLinkHandler;
+use opferclient_launcher_v3_lib::sync::handlers::file_copy::FileCopyHandler;
+use opferclient_launcher_v3_lib::sync::handlers::options_merge::OptionsMergeHandler;
+use opferclient_launcher_v3_lib::sync::handlers::SyncHandler;
+use opferclient_launcher_v3_lib::sync::model::{DetachMode, SyncPack, SyncTarget, SyncTargetKind};
+use opferclient_launcher_v3_lib::sync::report::HandlerOutcome;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -126,7 +126,7 @@ impl Shared {
     pub async fn try_launch(
         &self,
         player: &Player,
-    ) -> noriskclient_launcher_v3_lib::error::Result<HandlerOutcome> {
+    ) -> opferclient_launcher_v3_lib::error::Result<HandlerOutcome> {
         self.handler()
             .apply_pre_launch(&self.context(player, &[], &HashSet::new()))
             .await
@@ -215,8 +215,8 @@ fn test_profile(name: &str) -> Profile {
         settings: ProfileSettings::default(),
         state: ProfileState::NotInstalled,
         mods: Vec::new(),
-        selected_norisk_pack_id: None,
-        disabled_norisk_mods_detailed: HashSet::new(),
+        selected_opfer_pack_id: None,
+        disabled_opfer_mods_detailed: HashSet::new(),
         source_standard_profile_id: None,
         group: None,
         use_shared_minecraft_folder: false,
@@ -224,7 +224,7 @@ fn test_profile(name: &str) -> Profile {
         description: None,
         banner: None,
         background: None,
-        norisk_information: None,
+        opfer_information: None,
         modpack_info: None,
         preferred_account_id: None,
         playtime_seconds: 0,

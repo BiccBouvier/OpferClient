@@ -21,7 +21,7 @@ export function ModsPanel({ profile, onToggle }: Props) {
   const withMods = hasOpferMods(profile);
   // Schalter springen sofort um, auch wenn das Speichern einen Moment dauert
   const [pending, setPending] = useState<Record<string, boolean>>({});
-  useEffect(() => setPending({}), [profile?.id, profile?.game_version, profile?.disabled_norisk_mods_detailed]);
+  useEffect(() => setPending({}), [profile?.id, profile?.game_version, profile?.disabled_opfer_mods_detailed]);
 
   return (
     <div className="h-full flex flex-col min-h-0">

@@ -169,7 +169,7 @@ export function ProfileDetailViewV3({
   // Stub — tabs handle their own refresh; mirrors V2's handleRefresh noop.
   const handleRefresh = useCallback(() => {}, []);
 
-  const refreshNoRiskMods = useCallback(async () => {
+  const refreshOpferMods = useCallback(async () => {
     try {
       await fetchProfiles();
       setCurrentProfile((prev) => ({ ...prev }));
@@ -459,7 +459,7 @@ export function ProfileDetailViewV3({
               {!isVanillaLoader && currentProfile.loader && (() => {
                 // Resolve priority (matches Rust `ModloaderFactory::resolve_loader_version`):
                 //   1. settings.use_overwrite_loader_version + overwrite_loader_version
-                //   2. selected_norisk_pack policy
+                //   2. selected_opfer_pack policy
                 //   3. profile.loader_version (stored)
                 //   4. auto-fetch latest from loader API
                 // `resolvedLoaderVersion` already encapsulates this, so it's the
@@ -626,7 +626,7 @@ export function ProfileDetailViewV3({
               itemTypeNamePlural={t(contentTab.pluralKey)}
               addContentButtonText={t(contentTab.addKey)}
               emptyStateIconOverride={contentTab.icon}
-              onRefreshRequired={contentTab.contentType === "NoRiskMod" ? refreshNoRiskMods : handleRefresh}
+              onRefreshRequired={contentTab.contentType === "OpferMod" ? refreshOpferMods : handleRefresh}
             />
           )}
 

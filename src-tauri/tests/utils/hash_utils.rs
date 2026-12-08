@@ -1,10 +1,10 @@
-use noriskclient_launcher_v3_lib::utils::hash_utils::*;
+use opferclient_launcher_v3_lib::utils::hash_utils::*;
 
 #[test]
 fn matches_independent_murmur2_reference() {
     assert_eq!(curseforge_fingerprint_from_bytes(b""), 1540447798);
     assert_eq!(
-        curseforge_fingerprint_from_bytes(b"NoRiskClient"),
+        curseforge_fingerprint_from_bytes(b"Opferclient"),
         3941284744
     );
     assert_eq!(curseforge_fingerprint_from_bytes(b"abc"), 1621425345);

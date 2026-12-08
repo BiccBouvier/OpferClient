@@ -205,7 +205,7 @@ pub async fn begin_login<R: Runtime>(
                                 error: None,
                             }).await?;
 
-                            // Opferclient: kein Referral-Bericht an NoRisk
+                            // Opferclient: kein Referral-Bericht an Opfer
                             return Ok(Some(account));
                         }
                         Err(e) => {

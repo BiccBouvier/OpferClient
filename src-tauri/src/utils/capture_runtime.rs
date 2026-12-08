@@ -11,16 +11,16 @@ use crate::utils::download_utils::{DownloadConfig, DownloadUtils};
 
 #[cfg(not(target_os = "macos"))]
 const ENGINE_NAMES: [&str; 2] = [
-    "norisk-capture.exe",
-    "norisk-capture-x86_64-pc-windows-msvc.exe",
+    "opfer-capture.exe",
+    "opfer-capture-x86_64-pc-windows-msvc.exe",
 ];
 #[cfg(target_os = "macos")]
 const ENGINE_NAMES: [&str; 2] = [
-    "norisk-capture",
+    "opfer-capture",
     if cfg!(target_arch = "aarch64") {
-        "norisk-capture-aarch64-apple-darwin"
+        "opfer-capture-aarch64-apple-darwin"
     } else {
-        "norisk-capture-x86_64-apple-darwin"
+        "opfer-capture-x86_64-apple-darwin"
     },
 ];
 const COMPLETE_MARKER: &str = ".complete";
@@ -57,8 +57,8 @@ static PINNED: Lazy<Option<(&'static str, &'static str)>> = Lazy::new(|| {
     if cfg!(target_os = "macos") {
         return None;
     }
-    let sha = option_env!("NRC_CAPTURE_RUNTIME_SHA256")?;
-    let url = option_env!("NRC_CAPTURE_RUNTIME_URL")?;
+    let sha = option_env!("OPC_CAPTURE_RUNTIME_SHA256")?;
+    let url = option_env!("OPC_CAPTURE_RUNTIME_URL")?;
 
     if !is_sha256(sha) {
         log::error!("Ignoring a capture runtime pin: the hash is not a SHA256 digest");
@@ -112,7 +112,7 @@ pub async fn ensure_engine() -> Result<PathBuf> {
     let Some((sha, url)) = *PINNED else {
         return Err(AppError::Other(
             "The capture engine was not found next to the launcher. \
-             Build it with: cargo build -p norisk-capture"
+             Build it with: cargo build -p opfer-capture"
                 .into(),
         ));
     };
@@ -204,7 +204,7 @@ async fn download_and_unpack(sha: &str, url: &str) -> Result<PathBuf> {
     let _ = tokio::fs::remove_file(&archive).await;
 
     let engine = engine_in(&dir).ok_or_else(|| {
-        AppError::Other("the capture runtime archive holds no norisk-capture.exe".into())
+        AppError::Other("the capture runtime archive holds no opfer-capture.exe".into())
     })?;
     tokio::fs::write(dir.join(COMPLETE_MARKER), sha).await?;
     remove_stale_runtimes(&dir).await;

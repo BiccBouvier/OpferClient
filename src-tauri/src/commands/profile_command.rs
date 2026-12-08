@@ -3,8 +3,8 @@ use crate::error::{AppError, CommandError};
 use crate::integrations::curseforge;
 use crate::integrations::modrinth::ModrinthVersion;
 use crate::integrations::mrpack;
-use crate::integrations::norisk_packs::NoriskModpacksConfig;
-use crate::integrations::norisk_versions::NoriskVersionsConfig;
+use crate::integrations::opfer_packs::OpferModpacksConfig;
+use crate::integrations::opfer_versions::OpferVersionsConfig;
 use crate::minecraft::auth::minecraft_auth::Credentials;
 use crate::minecraft::installer;
 use crate::minecraft::modloader::{ModloaderFactory, ResolvedLoaderVersion};
@@ -47,7 +47,7 @@ pub struct CreateProfileParams {
     game_version: String,
     loader: String,
     loader_version: Option<String>,
-    selected_norisk_pack_id: Option<String>,
+    selected_opfer_pack_id: Option<String>,
     use_shared_minecraft_folder: Option<bool>,
 }
 
@@ -58,12 +58,12 @@ pub struct UpdateProfileParams {
     loader: Option<String>,
     loader_version: Option<String>,
     settings: Option<ProfileSettings>,
-    selected_norisk_pack_id: Option<String>,
+    selected_opfer_pack_id: Option<String>,
     group: Option<String>,
     clear_group: Option<bool>,
     use_shared_minecraft_folder: Option<bool>,
-    clear_selected_norisk_pack: Option<bool>,
-    norisk_information: Option<crate::state::profile_state::NoriskInformation>,
+    clear_selected_opfer_pack: Option<bool>,
+    opfer_information: Option<crate::state::profile_state::OpferInformation>,
     preferred_account_id: Option<String>,
     clear_preferred_account: Option<bool>,
 }
@@ -84,7 +84,7 @@ pub struct CopyProfileParams {
 #[serde(rename_all = "snake_case")]
 pub enum ExportFormat {
     #[default]
-    Noriskpack,
+    Opferpack,
     Mrpack,
     Curseforge,
 }
@@ -92,7 +92,7 @@ pub enum ExportFormat {
 impl ExportFormat {
     fn extension(&self) -> &'static str {
         match self {
-            Self::Noriskpack => "noriskpack",
+            Self::Opferpack => "opferpack",
             Self::Mrpack => "mrpack",
             Self::Curseforge => "zip",
         }
@@ -174,8 +174,8 @@ pub async fn create_profile(params: CreateProfileParams) -> Result<Uuid, Command
         settings: ProfileSettings::default(),
         state: ProfileState::NotInstalled,
         mods: Vec::new(),
-        selected_norisk_pack_id: params.selected_norisk_pack_id.clone(),
-        disabled_norisk_mods_detailed: HashSet::new(),
+        selected_opfer_pack_id: params.selected_opfer_pack_id.clone(),
+        disabled_opfer_mods_detailed: HashSet::new(),
         source_standard_profile_id: None,
         use_shared_minecraft_folder: params.use_shared_minecraft_folder.unwrap_or(false),
         group: None,
@@ -183,7 +183,7 @@ pub async fn create_profile(params: CreateProfileParams) -> Result<Uuid, Command
         banner: None,
         background: None,
         is_standard_version: false,
-        norisk_information: None,
+        opfer_information: None,
         modpack_info: None,
         preferred_account_id: None,
         playtime_seconds: 0,
@@ -248,7 +248,7 @@ pub async fn launch_profile(
                 "Profile with ID {} not found, checking standard versions",
                 id
             );
-            let standard_versions = state.norisk_version_manager.get_config().await;
+            let standard_versions = state.opfer_version_manager.get_config().await;
 
             // Find a standard profile with matching ID
             let standard_profile = standard_versions
@@ -383,13 +383,13 @@ pub async fn launch_profile(
                     props.insert("loader".to_string(), serde_json::Value::String(modloader.as_str().to_string()));
                     track_analytics("minecraft_started", props);
 
-                    if let Some(pack_id) = profile_clone.selected_norisk_pack_id.clone() {
+                    if let Some(pack_id) = profile_clone.selected_opfer_pack_id.clone() {
                         let mut pack_props = std::collections::HashMap::new();
                         pack_props.insert("profile_id".to_string(), serde_json::Value::String(profile_id.to_string()));
                         pack_props.insert("version".to_string(), serde_json::Value::String(version.clone()));
                         pack_props.insert("loader".to_string(), serde_json::Value::String(modloader.as_str().to_string()));
                         pack_props.insert("pack_id".to_string(), serde_json::Value::String(pack_id));
-                        track_analytics("play_norisk_pack", pack_props);
+                        track_analytics("play_opfer_pack", pack_props);
                     }
                     // Emit the new LaunchSuccessful event
                     let success_payload = EventPayload {
@@ -680,19 +680,19 @@ async fn try_update_profile(id: Uuid, params: UpdateProfileParams) -> Result<(),
         }
     }
 
-    // Handle selected_norisk_pack_id based on clear_selected_norisk_pack and new value
-    if params.clear_selected_norisk_pack == Some(true) {
-        info!("Clearing selected_norisk_pack_id for profile {}", id);
-        profile.selected_norisk_pack_id = None;
-    } else if let Some(pack_id) = &params.selected_norisk_pack_id {
+    // Handle selected_opfer_pack_id based on clear_selected_opfer_pack and new value
+    if params.clear_selected_opfer_pack == Some(true) {
+        info!("Clearing selected_opfer_pack_id for profile {}", id);
+        profile.selected_opfer_pack_id = None;
+    } else if let Some(pack_id) = &params.selected_opfer_pack_id {
         info!(
-            "Updating selected_norisk_pack_id to: {} for profile {}",
+            "Updating selected_opfer_pack_id to: {} for profile {}",
             pack_id, id
         );
-        profile.selected_norisk_pack_id = Some(pack_id.clone());
+        profile.selected_opfer_pack_id = Some(pack_id.clone());
     } else {
-        info!("selected_norisk_pack_id not explicitly changed or cleared for profile {}. Current: {:?}", id, profile.selected_norisk_pack_id);
-        // No change to selected_norisk_pack_id if neither clear is true nor a new value is provided
+        info!("selected_opfer_pack_id not explicitly changed or cleared for profile {}. Current: {:?}", id, profile.selected_opfer_pack_id);
+        // No change to selected_opfer_pack_id if neither clear is true nor a new value is provided
     }
 
     // Handle group based on clear_group and new value
@@ -710,20 +710,20 @@ async fn try_update_profile(id: Uuid, params: UpdateProfileParams) -> Result<(),
         profile.use_shared_minecraft_folder = use_shared;
     }
 
-    // Handle norisk_information
-    if let Some(norisk_info) = params.norisk_information {
-        info!("Updating norisk_information to: {:?}", norisk_info);
-        profile.norisk_information = Some(norisk_info);
+    // Handle opfer_information
+    if let Some(opfer_info) = params.opfer_information {
+        info!("Updating opfer_information to: {:?}", opfer_info);
+        profile.opfer_information = Some(opfer_info);
     } else {
-        // This else block handles the case where `norisk_information` is explicitly `null` in JSON,
-        // which Serde maps to `None` for `Option<NoriskInformation>`.
+        // This else block handles the case where `opfer_information` is explicitly `null` in JSON,
+        // which Serde maps to `None` for `Option<OpferInformation>`.
         // If you want to distinguish between `null` and `undefined` (field not present),
-        // you might need `Option<Option<NoriskInformation>>` or a custom deserializer.
+        // you might need `Option<Option<OpferInformation>>` or a custom deserializer.
         // For now, if it's `None` (either not sent or sent as null), we keep the existing value.
-        // If you want `null` to clear it, you would do: `profile.norisk_information = None;`
+        // If you want `null` to clear it, you would do: `profile.opfer_information = None;`
         info!(
-            "norisk_information not provided or explicitly null, keeping existing: {:?}",
-            profile.norisk_information
+            "opfer_information not provided or explicitly null, keeping existing: {:?}",
+            profile.opfer_information
         );
     }
 
@@ -821,12 +821,12 @@ pub async fn resolve_loader_version(
 
     let state = State::get().await?;
     let profile = state.profile_manager.get_profile(profile_id).await?;
-    let norisk_pack_config = state.norisk_pack_manager.get_config().await;
+    let opfer_pack_config = state.opfer_pack_manager.get_config().await;
 
     let resolved = ModloaderFactory::resolve_loader_version(
         &profile,
         &minecraft_version,
-        Some(&norisk_pack_config),
+        Some(&opfer_pack_config),
     ).await;
 
     Ok(resolved)
@@ -888,7 +888,7 @@ pub async fn list_removed_standard_profiles() -> Result<Vec<Profile>, CommandErr
     let state = State::get().await?;
     let removed = state.profile_manager.removed_standard_profile_ids().await?;
     Ok(state
-        .norisk_version_manager
+        .opfer_version_manager
         .get_config()
         .await
         .profiles
@@ -935,10 +935,10 @@ pub async fn reimport_profiles_from_legacy_json() -> Result<usize, CommandError>
 
 /// Loads and returns the list of standard profiles from the local configuration file.
 #[tauri::command]
-pub async fn get_standard_profiles() -> Result<NoriskVersionsConfig, CommandError> {
+pub async fn get_standard_profiles() -> Result<OpferVersionsConfig, CommandError> {
     info!("Executing get_standard_profiles command");
     let state = State::get().await?;
-    let config = state.norisk_version_manager.get_config().await;
+    let config = state.opfer_version_manager.get_config().await;
     Ok(config)
 }
 
@@ -971,21 +971,21 @@ pub async fn delete_mod_from_profile(profile_id: Uuid, mod_id: Uuid) -> Result<(
     Ok(())
 }
 
-// Command to retrieve the list of available Norisk Modpacks
+// Command to retrieve the list of available Opfer Modpacks
 #[tauri::command]
-pub async fn get_norisk_packs() -> Result<NoriskModpacksConfig, CommandError> {
-    info!("Received command get_norisk_packs");
+pub async fn get_opfer_packs() -> Result<OpferModpacksConfig, CommandError> {
+    info!("Received command get_opfer_packs");
     let state = State::get().await?;
-    let config = state.norisk_pack_manager.get_config().await;
+    let config = state.opfer_pack_manager.get_config().await;
     Ok(config)
 }
 
-/// Retrieves the Norisk packs configuration with fully resolved mod lists for each pack.
+/// Retrieves the Opfer packs configuration with fully resolved mod lists for each pack.
 #[tauri::command]
-pub async fn get_norisk_packs_resolved() -> Result<NoriskModpacksConfig, CommandError> {
-    info!("Received command get_norisk_packs_resolved");
+pub async fn get_opfer_packs_resolved() -> Result<OpferModpacksConfig, CommandError> {
+    info!("Received command get_opfer_packs_resolved");
     let state = State::get().await?;
-    let manager = &state.norisk_pack_manager; // Get a reference
+    let manager = &state.opfer_pack_manager; // Get a reference
 
     // Get the base configuration to access metadata and pack IDs
     let base_config = manager.get_config().await;
@@ -1012,7 +1012,7 @@ pub async fn get_norisk_packs_resolved() -> Result<NoriskModpacksConfig, Command
     }
 
     // Construct the final config object with the resolved packs
-    let resolved_config = NoriskModpacksConfig {
+    let resolved_config = OpferModpacksConfig {
         packs: resolved_packs, // Use the newly created map with resolved packs
         repositories: base_config.repositories, // Copy repositories from base config
     };
@@ -1021,7 +1021,7 @@ pub async fn get_norisk_packs_resolved() -> Result<NoriskModpacksConfig, Command
 }
 
 #[tauri::command]
-pub async fn set_norisk_mod_status(
+pub async fn set_opfer_mod_status(
     profile_id: Uuid,
     pack_id: String,
     mod_id: String,
@@ -1030,7 +1030,7 @@ pub async fn set_norisk_mod_status(
     disabled: bool,
 ) -> Result<(), CommandError> {
     info!(
-        "Received command set_norisk_mod_status: profile={}, pack={}, mod={}, mc={}, loader={}, disabled={}",
+        "Received command set_opfer_mod_status: profile={}, pack={}, mod={}, mc={}, loader={}, disabled={}",
         profile_id, pack_id, mod_id, game_version, loader_str, disabled
     );
     let state = State::get().await?;
@@ -1040,7 +1040,7 @@ pub async fn set_norisk_mod_status(
 
     state
         .profile_manager
-        .set_norisk_mod_status(profile_id, pack_id, mod_id, game_version, loader, disabled)
+        .set_opfer_mod_status(profile_id, pack_id, mod_id, game_version, loader, disabled)
         .await?;
     Ok(())
 }
@@ -1274,13 +1274,13 @@ async fn apply_import_overrides(
     profile_id: Uuid,
     name_override: Option<String>,
     group_override: Option<String>,
-    norisk_pack_id: Option<String>,
-    clear_norisk_pack: Option<bool>,
+    opfer_pack_id: Option<String>,
+    clear_opfer_pack: Option<bool>,
 ) {
     let name = name_override.map(|n| n.trim().to_string()).filter(|n| !n.is_empty());
     let group = group_override.map(|g| g.trim().to_string());
-    let clear_pack = clear_norisk_pack.unwrap_or(false);
-    if name.is_none() && group.is_none() && norisk_pack_id.is_none() && !clear_pack {
+    let clear_pack = clear_opfer_pack.unwrap_or(false);
+    if name.is_none() && group.is_none() && opfer_pack_id.is_none() && !clear_pack {
         return;
     }
 
@@ -1299,9 +1299,9 @@ async fn apply_import_overrides(
         profile.group = if group.is_empty() { None } else { Some(group) };
     }
     if clear_pack {
-        profile.selected_norisk_pack_id = None;
-    } else if let Some(pack_id) = norisk_pack_id {
-        profile.selected_norisk_pack_id = Some(pack_id);
+        profile.selected_opfer_pack_id = None;
+    } else if let Some(pack_id) = opfer_pack_id {
+        profile.selected_opfer_pack_id = Some(pack_id);
     }
 
     if let Err(e) = state.profile_manager.update_profile(profile_id, profile).await {
@@ -1316,8 +1316,8 @@ pub async fn import_profile(
     event_id: Option<String>,
     name_override: Option<String>,
     group_override: Option<String>,
-    norisk_pack_id: Option<String>,
-    clear_norisk_pack: Option<bool>,
+    opfer_pack_id: Option<String>,
+    clear_opfer_pack: Option<bool>,
 ) -> Result<Uuid, CommandError> {
     log::info!(
         "Executing import_profile command with file_path: {}",
@@ -1372,9 +1372,9 @@ pub async fn import_profile(
             log::info!("File extension is .mrpack, proceeding with mrpack processing.");
             mrpack::import_mrpack_as_profile(file_path_buf, None, None, event_id_uuid, 0.0, 1.0).await?
         }
-        Some("noriskpack") => {
-            log::info!("File extension is .noriskpack, proceeding with noriskpack processing.");
-            crate::integrations::norisk_packs::import_noriskpack_as_profile(file_path_buf, event_id_uuid).await?
+        Some("opferpack") | Some("noriskpack") => {
+            log::info!("File extension is .opferpack, proceeding with opferpack processing.");
+            crate::integrations::opfer_packs::import_opferpack_as_profile(file_path_buf, event_id_uuid).await?
         }
         Some("zip") => {
             log::info!("File extension is .zip, proceeding with CurseForge modpack processing.");
@@ -1386,7 +1386,7 @@ pub async fn import_profile(
                 file_path_buf
             );
             return Err(CommandError::from(AppError::Other(
-                "Invalid file type selected. Please select a .mrpack, .noriskpack, or .zip file."
+                "Invalid file type selected. Please select a .mrpack, .opferpack, or .zip file."
                     .to_string(),
             )));
         }
@@ -1397,8 +1397,8 @@ pub async fn import_profile(
         new_profile_id,
         name_override,
         group_override,
-        norisk_pack_id,
-        clear_norisk_pack,
+        opfer_pack_id,
+        clear_opfer_pack,
     )
     .await;
 
@@ -1540,7 +1540,7 @@ pub async fn get_profile_directory_structure(
                 "Profile with ID {} not found, checking standard versions",
                 profile_id
             );
-            let standard_versions = state.norisk_version_manager.get_config().await;
+            let standard_versions = state.opfer_version_manager.get_config().await;
 
             // Finde ein Standard-Profil mit passender ID
             let standard_profile = standard_versions
@@ -1600,7 +1600,7 @@ pub async fn copy_profile(params: CopyProfileParams) -> Result<Uuid, CommandErro
                 "Profile with ID {} not found, checking standard versions",
                 params.source_profile_id
             );
-            let standard_versions = state.norisk_version_manager.get_config().await;
+            let standard_versions = state.opfer_version_manager.get_config().await;
 
             // Finde ein Standard-Profil mit passender ID
             let standard_profile = standard_versions
@@ -1655,14 +1655,14 @@ pub async fn copy_profile(params: CopyProfileParams) -> Result<Uuid, CommandErro
         settings: source_profile.settings.clone(),
         state: ProfileState::NotInstalled, // Neues Profil ist noch nicht installiert
         mods: source_profile.mods.clone(), // Kopiere die Modrinth-Mods aus dem Quellprofil
-        selected_norisk_pack_id: source_profile.selected_norisk_pack_id.clone(),
-        disabled_norisk_mods_detailed: source_profile.disabled_norisk_mods_detailed.clone(),
+        selected_opfer_pack_id: source_profile.selected_opfer_pack_id.clone(),
+        disabled_opfer_mods_detailed: source_profile.disabled_opfer_mods_detailed.clone(),
         source_standard_profile_id: None, // Manual copies are independent and not linked to standard profiles
         group: source_profile.group.clone(),
         use_shared_minecraft_folder: params.use_shared_minecraft_folder.unwrap_or(source_profile.should_use_shared_minecraft_folder()),
         is_standard_version: false,
         description: source_profile.description.clone(),
-        norisk_information: source_profile.norisk_information.clone(),
+        opfer_information: source_profile.opfer_information.clone(),
         banner: source_profile.banner.clone(),
         background: source_profile.background.clone(),
         modpack_info: source_profile.modpack_info.clone(),
@@ -1762,7 +1762,7 @@ pub async fn copy_profile(params: CopyProfileParams) -> Result<Uuid, CommandErro
     Ok(new_profile_id)
 }
 
-/// Exports a profile to a .noriskpack file format with a fixed export directory
+/// Exports a profile to a .opferpack file format with a fixed export directory
 #[tauri::command]
 pub async fn export_profile(
     app_handle: tauri::AppHandle,
@@ -1779,7 +1779,7 @@ pub async fn export_profile(
         .await
         .map_err(|e| CommandError::from(AppError::Io(e)))?;
 
-    // Sanitize the filename and add .noriskpack extension
+    // Sanitize the filename and add .opferpack extension
     let sanitized_name = sanitize(&params.file_name);
     if sanitized_name.is_empty() {
         return Err(CommandError::from(AppError::Other(
@@ -1797,8 +1797,8 @@ pub async fn export_profile(
 
     // Perform the export
     let result_path = match params.format {
-        ExportFormat::Noriskpack => {
-            profile_utils::export_profile_to_noriskpack(
+        ExportFormat::Opferpack => {
+            profile_utils::export_profile_to_opferpack(
                 params.profile_id,
                 Some(export_path.clone()),
                 params.include_files,
@@ -1848,24 +1848,24 @@ pub async fn is_profile_launching(profile_id: Uuid) -> Result<bool, CommandError
     Ok(state.process_manager.has_launching_process(profile_id))
 }
 
-/// Fetches the latest Norisk packs configuration from the API and updates the local cache.
+/// Fetches the latest Opfer packs configuration from the API and updates the local cache.
 #[tauri::command]
-pub async fn refresh_norisk_packs() -> Result<(), CommandError> {
-    info!("Refreshing Norisk packs via command...");
+pub async fn refresh_opfer_packs() -> Result<(), CommandError> {
+    info!("Refreshing Opfer packs via command...");
     let state = State::get().await?;
     let config = state.config_manager.get_config().await;
 
     match state
-        .norisk_pack_manager
+        .opfer_pack_manager
         .fetch_and_update_config(&"", config.is_experimental)
         .await
     {
         Ok(_) => {
-            info!("Successfully refreshed Norisk packs via command.");
+            info!("Successfully refreshed Opfer packs via command.");
             Ok(())
         }
         Err(e) => {
-            error!("Failed to refresh Norisk packs via command: {}", e);
+            error!("Failed to refresh Opfer packs via command: {}", e);
             Err(CommandError::from(e))
         }
     }
@@ -1880,7 +1880,7 @@ pub async fn refresh_standard_versions() -> Result<Vec<Profile>, CommandError> {
     let config = state.config_manager.get_config().await;
 
     match state
-        .norisk_version_manager
+        .opfer_version_manager
         .fetch_and_update_config(&"", config.is_experimental)
         .await
     {
@@ -1893,7 +1893,7 @@ pub async fn refresh_standard_versions() -> Result<Vec<Profile>, CommandError> {
             }
 
             // Return the standard profiles
-            let standard_profiles = state.norisk_version_manager.get_config().await.profiles;
+            let standard_profiles = state.opfer_version_manager.get_config().await.profiles;
             Ok(standard_profiles)
         }
         Err(e) => {
@@ -2361,12 +2361,12 @@ pub async fn get_all_profiles_and_last_played() -> Result<AllProfilesAndLastPlay
         info!("Last played profile ID is not set or invalid. Attempting to set a default.");
 
         // First, try to find a standard profile marked as main version
-        let standard_profiles = state.norisk_version_manager.get_config().await.profiles;
+        let standard_profiles = state.opfer_version_manager.get_config().await.profiles;
         let new_default_id = if !standard_profiles.is_empty() {
             standard_profiles
                 .iter()
                 .find(|p| {
-                    p.norisk_information
+                    p.opfer_information
                         .as_ref()
                         .map(|ni| ni.is_main_version)
                         .unwrap_or(false)
@@ -2758,7 +2758,7 @@ pub async fn launch_profile_with_overrides(
         profile.game_version,
         profile.loader.as_str(),
         profile.loader_version,
-        profile.selected_norisk_pack_id,
+        profile.selected_opfer_pack_id,
         qp_sp,
         qp_mp,
         jvm_args,
@@ -2875,7 +2875,7 @@ fn apply_overrides(profile: &mut Profile, ov: LaunchOverrides) -> Result<(), Com
         profile.loader_version = Some(lv);
     }
     if let Some(p) = ov.pack {
-        profile.selected_norisk_pack_id = Some(p);
+        profile.selected_opfer_pack_id = Some(p);
     }
     Ok(())
 }
@@ -3019,7 +3019,7 @@ pub struct TempLaunchArgs {
 
 /// Spin up a throwaway MC instance with the given overrides. Builds an
 /// in-memory Profile, never touches profiles.json. Instance directory lives
-/// at `<root>/profiles/noriskclient/temp/<uuid>/` and is swept into the trash
+/// at `<root>/profiles/opferclient/temp/<uuid>/` and is swept into the trash
 /// on the next launcher start by `utils::trash_utils::reap_temp_profiles`; the
 /// trash's own 30-day retention then deletes it for good.
 #[tauri::command]
@@ -3039,10 +3039,10 @@ pub async fn launch_temp_profile(args: TempLaunchArgs) -> Result<(), CommandErro
         id,
         name: display_name.clone(),
         // Relative segment. calculate_instance_path_for_profile resolves this to
-        // <root>/profiles/noriskclient/temp/<uuid>/. The `noriskclient/` prefix
+        // <root>/profiles/opferclient/temp/<uuid>/. The `opferclient/` prefix
         // is a reserved namespace (also used for grouped profiles) so it can't
         // collide with a user profile literally named "temp".
-        path: format!("noriskclient/temp/{}", id),
+        path: format!("opferclient/temp/{}", id),
         game_version: args.game_version.clone(),
         loader: loader.clone(),
         loader_version: args.loader_version.clone(),
@@ -3051,8 +3051,8 @@ pub async fn launch_temp_profile(args: TempLaunchArgs) -> Result<(), CommandErro
         settings: ProfileSettings::default(),
         state: ProfileState::NotInstalled,
         mods: Vec::new(),
-        selected_norisk_pack_id: args.pack.clone(),
-        disabled_norisk_mods_detailed: HashSet::new(),
+        selected_opfer_pack_id: args.pack.clone(),
+        disabled_opfer_mods_detailed: HashSet::new(),
         source_standard_profile_id: None,
         use_shared_minecraft_folder: false,
         group: None,
@@ -3060,7 +3060,7 @@ pub async fn launch_temp_profile(args: TempLaunchArgs) -> Result<(), CommandErro
         banner: None,
         background: None,
         is_standard_version: false,
-        norisk_information: None,
+        opfer_information: None,
         modpack_info: None,
         preferred_account_id: None,
         playtime_seconds: 0,
@@ -3080,7 +3080,7 @@ pub async fn launch_temp_profile(args: TempLaunchArgs) -> Result<(), CommandErro
         profile.game_version,
         profile.loader.as_str(),
         profile.loader_version,
-        profile.selected_norisk_pack_id,
+        profile.selected_opfer_pack_id,
         args.quick_play_singleplayer,
         args.quick_play_multiplayer,
         args.jvm_args,

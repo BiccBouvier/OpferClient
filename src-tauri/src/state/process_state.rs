@@ -59,7 +59,7 @@ pub struct ProcessMetadata {
     pub minecraft_version: Option<String>,
     pub modloader: Option<String>,
     pub modloader_version: Option<String>,
-    pub norisk_pack: Option<String>,
+    pub opfer_pack: Option<String>,
     pub profile_name: Option<String>,
     pub profile_image_url: Option<String>,
     pub post_exit_hook: Option<String>,
@@ -104,7 +104,7 @@ pub fn crash_modpack_info(
     })
 }
 
-/// Mod from the launch manifest (incl. disabled). Mirrors backend `CrashModInfo`. `norisk` = pack module.
+/// Mod from the launch manifest (incl. disabled). Mirrors backend `CrashModInfo`. `opfer` = pack module.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct CrashModInfo {
     pub id: String,
@@ -112,7 +112,7 @@ pub struct CrashModInfo {
     pub version: Option<String>,
     pub source: Option<String>,
     pub enabled: bool,
-    pub norisk: bool,
+    pub opfer: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub resolution: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -156,13 +156,13 @@ fn custom_mod_id(m: &crate::state::profile_state::Mod) -> String {
         .unwrap_or_else(|| m.id.to_string())
 }
 
-/// Snapshot custom, NoRisk-pack and sync-pack mods (incl. disabled) for the crash payload.
+/// Snapshot custom, Opfer-pack and sync-pack mods (incl. disabled) for the crash payload.
 pub async fn build_crash_mod_manifest(
     profile: &crate::state::profile_state::Profile,
     state: &State,
     resolution: Option<&ModResolutionReport>,
 ) -> Vec<CrashModInfo> {
-    use crate::state::profile_state::NoriskModIdentifier;
+    use crate::state::profile_state::OpferModIdentifier;
     let mut out: Vec<CrashModInfo> = Vec::new();
 
     let loader_key = profile.loader.as_str();
@@ -186,15 +186,15 @@ pub async fn build_crash_mod_manifest(
             version: m.version.clone(),
             source: Some(mod_source_kind(&m.source).to_string()),
             enabled: m.enabled,
-            norisk: false,
+            opfer: false,
             ..Default::default()
         };
         apply(&mut info, report.and_then(|r| r.profile_mod(&m.id)));
         out.push(info);
     }
 
-    if let Some(pack_id) = profile.effective_norisk_pack_id().await {
-        let config = state.norisk_pack_manager.get_config().await;
+    if let Some(pack_id) = profile.effective_opfer_pack_id().await {
+        let config = state.opfer_pack_manager.get_config().await;
         // the resolver saw no pack at all, so nothing from it reached the loader
         let pack_failed = report
             .filter(|r| r.pack_resolve_failed())
@@ -209,7 +209,7 @@ pub async fn build_crash_mod_manifest(
                     {
                         continue;
                     }
-                    let identifier = NoriskModIdentifier {
+                    let identifier = OpferModIdentifier {
                         pack_id: pack_id.clone(),
                         mod_id: entry.id.clone(),
                         game_version: profile.game_version.clone(),
@@ -219,9 +219,9 @@ pub async fn build_crash_mod_manifest(
                         id: entry.id.clone(),
                         name: entry.display_name.clone(),
                         version: None,
-                        source: Some("norisk".to_string()),
-                        enabled: !profile.disabled_norisk_mods_detailed.contains(&identifier),
-                        norisk: true,
+                        source: Some("opfer".to_string()),
+                        enabled: !profile.disabled_opfer_mods_detailed.contains(&identifier),
+                        opfer: true,
                         ..Default::default()
                     };
                     let outcome = pack_failed
@@ -252,7 +252,7 @@ pub async fn build_crash_mod_manifest(
                     version: entry.version_name.clone(),
                     source: Some("sync_pack".to_string()),
                     enabled: entry.is_switched_on(),
-                    norisk: false,
+                    opfer: false,
                     ..Default::default()
                 };
                 apply(
@@ -723,7 +723,7 @@ impl ProcessManager {
         minecraft_version: Option<String>,
         modloader: Option<String>,
         modloader_version: Option<String>,
-        norisk_pack: Option<String>,
+        opfer_pack: Option<String>,
         profile_name: Option<String>,
         profile_image_url: Option<String>,
         post_exit_hook: Option<String>,
@@ -766,7 +766,7 @@ impl ProcessManager {
                 minecraft_version: minecraft_version.as_deref(),
                 modloader: modloader.as_deref(),
                 modloader_version: modloader_version.as_deref(),
-                norisk_pack: norisk_pack.as_deref(),
+                opfer_pack: opfer_pack.as_deref(),
                 account_name: account_name.as_deref(),
                 start_time: session_start,
                 mods: &mods,
@@ -840,7 +840,7 @@ impl ProcessManager {
             minecraft_version,
             modloader,
             modloader_version,
-            norisk_pack,
+            opfer_pack,
             profile_name: profile_name.clone(),
             profile_image_url,
             post_exit_hook,
@@ -1185,7 +1185,7 @@ impl ProcessManager {
                 if global_state.config_manager.get_config().await.clips.enabled {
                     let _ = global_state
                         .capture_supervisor
-                        .send(norisk_ipc::LauncherToCapture::DetachWindow);
+                        .send(opfer_ipc::LauncherToCapture::DetachWindow);
                 }
             }
 

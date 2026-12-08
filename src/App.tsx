@@ -34,7 +34,7 @@ import { useThemeStore } from "./store/useThemeStore";
 import { useLaunchStateStore } from "./store/launch-state-store";
 import { useGlobalModal } from "./hooks/useGlobalModal";
 import { Modal } from "./components/ui/Modal";
-import { refreshNrcDataOnMount } from "./services/nrc-service";
+import { refreshOpcDataOnMount } from "./services/opc-service";
 import {
   getLauncherConfig,
   setProfileGroupingPreference,
@@ -106,7 +106,7 @@ export function App() {
     loadLegalStatus(legalLocale(language), acceptedLegacyTerms);
   }, [loadLegalStatus, language, acceptedLegacyTerms]);
 
-  const ready = accountsLoaded; // Opferclient: keine NoRisk-Rechtstexte
+  const ready = accountsLoaded; // Opferclient: keine Opfer-Rechtstexte
   void legalChecked;
   const showWelcome = ready && !activeAccount && !welcomeSkipped;
 
@@ -331,7 +331,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    refreshNrcDataOnMount();
+    refreshOpcDataOnMount();
   }, []);
 
   useEffect(() => {

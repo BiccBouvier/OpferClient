@@ -8,8 +8,8 @@ use crate::state::cosmetic_pack_state::CosmeticPackManager;
 use crate::state::discord_state::DiscordManager;
 use crate::state::event_state::{EventPayload, EventState};
 use crate::state::friends_state::FriendsState;
-use crate::state::norisk_packs_state::{default_norisk_packs_path, NoriskPackManager};
-use crate::state::norisk_versions_state::{default_norisk_versions_path, NoriskVersionManager};
+use crate::state::opfer_packs_state::{default_opfer_packs_path, OpferPackManager};
+use crate::state::opfer_versions_state::{default_opfer_versions_path, OpferVersionManager};
 use crate::state::post_init::PostInitializationHandler;
 use crate::state::process_state::{default_processes_path, ProcessManager};
 use crate::state::profile_state::ProfileManager;
@@ -29,8 +29,8 @@ pub struct State {
     pub event_state: EventState,
     pub process_manager: ProcessManager,
     pub minecraft_account_manager_v2: MinecraftAuthStore,
-    pub norisk_pack_manager: NoriskPackManager,
-    pub norisk_version_manager: NoriskVersionManager,
+    pub opfer_pack_manager: OpferPackManager,
+    pub opfer_version_manager: OpferVersionManager,
     pub config_manager: ConfigManager,
     pub skin_manager: SkinManager,
     pub active_skin_manager: ActiveSkinManager,
@@ -67,8 +67,8 @@ impl State {
                 let io_semaphore = Arc::new(Semaphore::new(10));
                 let event_state = EventState::new(Some(app.clone()));
                 let minecraft_account_manager_v2 = MinecraftAuthStore::new().await?;
-                let norisk_pack_manager = NoriskPackManager::new(default_norisk_packs_path())?;
-                let norisk_version_manager = NoriskVersionManager::new(default_norisk_versions_path())?;
+                let opfer_pack_manager = OpferPackManager::new(default_opfer_packs_path())?;
+                let opfer_version_manager = OpferVersionManager::new(default_opfer_versions_path())?;
                 let skin_manager = SkinManager::new(default_skins_path())?;
                 let active_skin_manager = ActiveSkinManager::new(default_active_skins_path())?;
                 let db = crate::state::db::new_handle();
@@ -89,8 +89,8 @@ impl State {
                     event_state,
                     process_manager,
                     minecraft_account_manager_v2,
-                    norisk_pack_manager,
-                    norisk_version_manager,
+                    opfer_pack_manager,
+                    opfer_version_manager,
                     config_manager,
                     skin_manager,
                     active_skin_manager,
@@ -137,8 +137,8 @@ impl State {
             loaded_config.enable_discord_presence
         );
 
-        ready_step("NoriskVersionManager", initial_state_arc.norisk_version_manager.on_state_ready(app.clone())).await?;
-        ready_step("NoriskPackManager", initial_state_arc.norisk_pack_manager.on_state_ready(app.clone())).await?;
+        ready_step("OpferVersionManager", initial_state_arc.opfer_version_manager.on_state_ready(app.clone())).await?;
+        ready_step("OpferPackManager", initial_state_arc.opfer_pack_manager.on_state_ready(app.clone())).await?;
         ready_step("ProfileManager", initial_state_arc.profile_manager.on_state_ready(app.clone())).await?;
         ready_step("SyncPackManager", initial_state_arc.sync_pack_manager.on_state_ready(app.clone())).await?;
         ready_step("ProcessManager", initial_state_arc.process_manager.on_state_ready(app.clone())).await?;

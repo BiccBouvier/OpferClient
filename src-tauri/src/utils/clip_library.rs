@@ -54,14 +54,14 @@ pub struct ClipAudioTrack {
     pub peaks: Vec<u8>,
 }
 
-impl From<&norisk_ipc::ClipManifest> for ClipDetails {
-    fn from(manifest: &norisk_ipc::ClipManifest) -> Self {
+impl From<&opfer_ipc::ClipManifest> for ClipDetails {
+    fn from(manifest: &opfer_ipc::ClipManifest) -> Self {
         Self {
             duration_seconds: manifest.duration_seconds,
             width: manifest.width,
             height: manifest.height,
             fps: manifest.fps,
-            peak_step_ms: norisk_ipc::PEAK_STEP_MS,
+            peak_step_ms: opfer_ipc::PEAK_STEP_MS,
             game: None,
             favourite: false,
             audio_tracks: manifest
@@ -140,7 +140,7 @@ fn plain(path: PathBuf) -> PathBuf {
 pub fn meta_dir() -> PathBuf {
     #[cfg(test)]
     {
-        return std::env::temp_dir().join("nrc-clip-meta-test");
+        return std::env::temp_dir().join("opc-clip-meta-test");
     }
 
     #[cfg(not(test))]
@@ -216,14 +216,14 @@ pub fn write_thumbnail(dir: &Path, clip: &Path, jpeg: &[u8]) -> Result<PathBuf> 
 const MAX_THUMBNAIL_BYTES: usize = 2 * 1024 * 1024;
 
 pub fn details_path(clip: &Path) -> PathBuf {
-    meta_path(&resolved(clip), "nrc.json")
+    meta_path(&resolved(clip), "opc.json")
 }
 
 fn adopt_sidecars(clip: &Path, earlier: u32) {
     if earlier == fingerprint(clip) {
         return;
     }
-    for extension in ["nrc.json", "thumb.jpg"] {
+    for extension in ["opc.json", "thumb.jpg"] {
         let target = meta_path(clip, extension);
         let old = meta_path_with(clip, earlier, extension);
         if target.exists() || !old.exists() {
@@ -247,12 +247,12 @@ pub fn tidy_clip_folder(dir: &Path) {
         let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
             continue;
         };
-        if !name.ends_with(".nrc.json") && !name.ends_with(".thumb.jpg") {
+        if !name.ends_with(".opc.json") && !name.ends_with(".thumb.jpg") {
             continue;
         }
 
-        let (stem, extension) = match name.strip_suffix(".nrc.json") {
-            Some(stem) => (stem, "nrc.json"),
+        let (stem, extension) = match name.strip_suffix(".opc.json") {
+            Some(stem) => (stem, "opc.json"),
             None => (name.trim_end_matches(".thumb.jpg"), "thumb.jpg"),
         };
         let target = meta_path(&canonical.join(format!("{stem}.mp4")), extension);
@@ -337,7 +337,7 @@ pub fn list(dir: &Path) -> Result<Vec<ClipEntry>> {
             if let Some(earlier) = unc_fingerprint(&path) {
                 adopt_sidecars(&path, earlier);
             }
-            let details = read_details_at(&meta_path(&path, "nrc.json"));
+            let details = read_details_at(&meta_path(&path, "opc.json"));
             let thumbnail = Some(meta_path(&path, "thumb.jpg")).filter(|thumb| thumb.exists());
             Some(ClipEntry {
                 managed: details.as_ref().is_some_and(ClipDetails::recorded),
@@ -599,13 +599,13 @@ pub fn enforce_limit(dir: &Path, limit_gb: u32, keep: &[PathBuf]) -> Result<Vec<
 pub fn shaped_destination(
     dir: &Path,
     source: &Path,
-    shape: norisk_ipc::ClipShape,
+    shape: opfer_ipc::ClipShape,
 ) -> Result<PathBuf> {
     let suffix = match shape {
-        norisk_ipc::ClipShape::Vertical => "_vertical",
-        norisk_ipc::ClipShape::Square => "_square",
-        norisk_ipc::ClipShape::Wide => "_wide",
-        norisk_ipc::ClipShape::Original => "_edited",
+        opfer_ipc::ClipShape::Vertical => "_vertical",
+        opfer_ipc::ClipShape::Square => "_square",
+        opfer_ipc::ClipShape::Wide => "_wide",
+        opfer_ipc::ClipShape::Original => "_edited",
     };
     beside(dir, source, suffix, "mp4")
 }
@@ -773,7 +773,7 @@ mod tests {
         let clip = write_clip(&dir, "fight.mp4", 10);
 
         assert_eq!(
-            shaped_destination(&dir, &clip, norisk_ipc::ClipShape::Vertical)
+            shaped_destination(&dir, &clip, opfer_ipc::ClipShape::Vertical)
                 .unwrap()
                 .file_name()
                 .unwrap(),
@@ -786,7 +786,7 @@ mod tests {
     }
 
     fn temp_dir(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("nrc-clip-test-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("opc-clip-test-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -896,7 +896,7 @@ mod tests {
     #[test]
     fn a_path_outside_the_clip_folder_is_refused() {
         let dir = temp_dir("guard-inside");
-        let outside = std::env::temp_dir().join("nrc-guard-inside-outside.mp4");
+        let outside = std::env::temp_dir().join("opc-guard-inside-outside.mp4");
         std::fs::write(&outside, b"x").unwrap();
 
         assert!(guard_inside(&dir, &outside).is_err());
@@ -918,7 +918,7 @@ mod tests {
 
     #[test]
     fn a_missing_folder_is_empty_rather_than_an_error() {
-        let dir = std::env::temp_dir().join("nrc-clip-test-does-not-exist");
+        let dir = std::env::temp_dir().join("opc-clip-test-does-not-exist");
         let _ = std::fs::remove_dir_all(&dir);
         assert!(list(&dir).unwrap().is_empty());
     }
@@ -1270,7 +1270,7 @@ mod tests {
     #[test]
     fn deleting_outside_the_clip_folder_is_refused() {
         let dir = temp_dir("guard");
-        let outside = std::env::temp_dir().join("nrc-not-a-clip.mp4");
+        let outside = std::env::temp_dir().join("opc-not-a-clip.mp4");
         std::fs::write(&outside, b"x").unwrap();
 
         let result = delete(&dir, &outside);
@@ -1334,7 +1334,7 @@ mod tests {
         let clip = write_clip(&dir, "my_edited_run.mp4", 10);
 
         let destination =
-            shaped_destination(&dir, &clip, norisk_ipc::ClipShape::Original).unwrap();
+            shaped_destination(&dir, &clip, opfer_ipc::ClipShape::Original).unwrap();
         assert_eq!(destination.file_name().unwrap(), "my_edited_run_edited.mp4");
     }
 
@@ -1402,7 +1402,7 @@ mod tests {
 
     fn plant_details(clip: &Path, details: &ClipDetails) -> PathBuf {
         std::fs::create_dir_all(meta_dir()).unwrap();
-        let path = meta_path(clip, "nrc.json");
+        let path = meta_path(clip, "opc.json");
         std::fs::write(&path, serde_json::to_vec(details).unwrap()).unwrap();
         path
     }
@@ -1465,7 +1465,7 @@ mod tests {
     #[test]
     fn a_source_outside_the_clip_folder_is_refused() {
         let dir = temp_dir("trim-escape");
-        let outside = std::env::temp_dir().join("nrc-not-a-clip-to-trim.mp4");
+        let outside = std::env::temp_dir().join("opc-not-a-clip-to-trim.mp4");
         std::fs::write(&outside, [0u8; 4]).unwrap();
 
         assert!(trimmed_destination(&dir, &outside).is_err());

@@ -13,14 +13,14 @@ const force = process.argv.includes("--force");
 
 const ARCHIVE = {
   label: "native capture dependencies",
-  stampFile: ".norisk-native-deps-version",
+  stampFile: ".opfer-native-deps-version",
   url:
     "https://github.com/NoRiskClient/noriskclient-launcher/releases/download/native-deps-v1/" +
-    "norisk-native-deps-win64-v1.zip",
+    "opfer-native-deps-win64-v1.zip",
   sha256: "3c5ff4ed9e243a0b7374ac5b9c7342d9b2983098ed765c0ce6b95a7754ef8463",
   abi: [
-    "src-tauri/crates/norisk-capture/src/encoder/d3d11_ffi.rs",
-    "src-tauri/crates/norisk-capture/src/capture/hook/info.rs",
+    "src-tauri/crates/opfer-capture/src/encoder/d3d11_ffi.rs",
+    "src-tauri/crates/opfer-capture/src/capture/hook/info.rs",
   ],
   expect: [
     ...FFMPEG_DLLS.map((dll) => `ffmpeg/bin/${dll}`),
@@ -101,7 +101,7 @@ if (!force && isCurrent()) {
 console.log("");
 
 async function install() {
-  const cache = path.join(os.tmpdir(), "norisk-native-deps");
+  const cache = path.join(os.tmpdir(), "opfer-native-deps");
   fs.mkdirSync(cache, { recursive: true });
   const archive = path.join(cache, path.basename(new URL(ARCHIVE.url).pathname));
 

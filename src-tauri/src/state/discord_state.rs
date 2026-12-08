@@ -328,7 +328,7 @@ impl DiscordManager {
             .assets(
                 activity::Assets::new()
                     .large_image(icon)
-                    .large_text("NoRisk Client"),
+                    .large_text("Opfer Client"),
             )
             .timestamps(activity::Timestamps::new().start(start_time))
             .buttons(buttons);

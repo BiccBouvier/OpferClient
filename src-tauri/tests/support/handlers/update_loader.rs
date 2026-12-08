@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::state::profile_state::ModLoader;
-use noriskclient_launcher_v3_lib::support::handlers::update_loader::latest_stable;
+use opferclient_launcher_v3_lib::state::profile_state::ModLoader;
+use opferclient_launcher_v3_lib::support::handlers::update_loader::latest_stable;
 
 #[test]
 fn latest_picks_newest_stable() {

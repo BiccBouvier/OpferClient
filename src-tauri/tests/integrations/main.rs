@@ -5,6 +5,6 @@ mod lenient;
 mod mod_dependencies;
 mod mod_lookup;
 mod modrinth;
-mod norisk_packs;
+mod opfer_packs;
 mod pack_preview;
 mod provenance;

@@ -20,15 +20,15 @@ async fn get_auth_info() -> Result<(String, Uuid, String, bool), CommandError> {
 
     let is_experimental = state.config_manager.get_config().await.is_experimental;
 
-    let norisk_token = if is_experimental {
-        account.norisk_credentials.experimental.as_ref()
+    let opfer_token = if is_experimental {
+        account.opfer_credentials.experimental.as_ref()
     } else {
-        account.norisk_credentials.production.as_ref()
+        account.opfer_credentials.production.as_ref()
     }
-    .ok_or_else(|| CommandError { message: "No NoRisk token available".to_string(), kind: "NoToken".to_string(), ..Default::default() })?;
+    .ok_or_else(|| CommandError { message: "No Opfer token available".to_string(), kind: "NoToken".to_string(), ..Default::default() })?;
 
     Ok((
-        norisk_token.value.clone(),
+        opfer_token.value.clone(),
         account.id,
         account.username.clone(),
         is_experimental,

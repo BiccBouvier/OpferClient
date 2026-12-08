@@ -18,7 +18,7 @@ import {
   parseCrashReport,
   parseJvmCrash,
   parseModList,
-  countNrcModules,
+  countOpcModules,
   previewText,
   optionValue,
   str,
@@ -99,10 +99,10 @@ const PREVIEW_TEMPLATES: Readonly<Record<string, SupportPreviewTemplate>> = {
       return joinParts([view && t("support_request.summary.view", { view }), fps && `${fps} FPS`]);
     }),
   },
-  NRC_PROFILE: {
+  OPC_PROFILE: {
     Preview: RawPreview,
     summarize: safe((item, t) => {
-      const modules = countNrcModules(item);
+      const modules = countOpcModules(item);
       return modules && t("support_request.summary.modules", modules);
     }),
   },

@@ -33,7 +33,7 @@ export interface LocalContentItem extends ProfileLocalContentItem {
 }
 
 // Enum for the types of content this hook can manage (used for UI/logic, maps to NrContentType for backend)
-export type LocalContentType = 'ShaderPack' | 'ResourcePack' | 'DataPack' | 'Mod' | 'NoRiskMod';
+export type LocalContentType = 'ShaderPack' | 'ResourcePack' | 'DataPack' | 'Mod' | 'OpferMod';
 
 interface UseLocalContentManagerProps<T extends LocalContentItem> {
   profile?: Profile;
@@ -110,7 +110,7 @@ function mapUiContentTypeToBackend(uiType: LocalContentType): NrContentType {
     case 'ShaderPack': return NrContentType.ShaderPack;
     case 'DataPack': return NrContentType.DataPack;
     case 'Mod': return NrContentType.Mod;
-    case 'NoRiskMod': return NrContentType.NoRiskMod;
+    case 'OpferMod': return NrContentType.OpferMod;
     default: throw new Error(`Unsupported UI content type: ${uiType}`);
   }
 }
@@ -131,11 +131,11 @@ function warnOnDuplicateItemKeys(contentType: LocalContentType, items: LocalCont
 // Helper to map backend ProfileLocalContentItem to frontend T (which extends LocalContentItem)
 function mapBackendItemToFrontendType<T extends LocalContentItem>(rawItem: ProfileLocalContentItem): T {
   // rawItem is typed as ProfileLocalContentItem (from types/profile.ts)
-  // It has fields like: filename, path_str, ..., norisk_identifier, fallback_version
-  // The actual object from Rust via invoke might have `norisk_info` field instead of `norisk_identifier` being populated.
+  // It has fields like: filename, path_str, ..., opfer_identifier, fallback_version
+  // The actual object from Rust via invoke might have `opfer_info` field instead of `opfer_identifier` being populated.
   const outputItem = {
     ...rawItem, // Spread all properties from rawItem (which is typed as ProfileLocalContentItem)
-    path: rawItem.path_str, // Add/override path using path_str from ProfileLocalContentItem // Fallback to the typed norisk_identifier if norisk_info isn't there
+    path: rawItem.path_str, // Add/override path using path_str from ProfileLocalContentItem // Fallback to the typed opfer_identifier if opfer_info isn't there
   };
 
   // Optional: For cleanliness, if T is not expected to have path_str, we could delete it.
@@ -172,9 +172,9 @@ function createUninstallPayload<T extends LocalContentItem>(
       return null;
     }
     return { profile_id: profileId, file_path: item.path };
-  } else if (uiContentType === 'NoRiskMod') {
-    toast.error(i18n.t('content_manager.errors.norisk_uninstall_not_supported'));
-    console.error("[useLocalContentManager] Attempted to create uninstall payload for NoRiskMod. This is generally not supported here.");
+  } else if (uiContentType === 'OpferMod') {
+    toast.error(i18n.t('content_manager.errors.opfer_uninstall_not_supported'));
+    console.error("[useLocalContentManager] Attempted to create uninstall payload for OpferMod. This is generally not supported here.");
     return null;
   }
 
@@ -191,18 +191,18 @@ function createTogglePayload<T extends LocalContentItem>(
 ): ToggleContentPayload | null {
   const backendContentType = mapUiContentTypeToBackend(uiContentType);
 
-  const payloadBase: Omit<ToggleContentPayload, 'sha1_hash' | 'file_path' | 'norisk_mod_identifier'> = {
+  const payloadBase: Omit<ToggleContentPayload, 'sha1_hash' | 'file_path' | 'opfer_mod_identifier'> = {
     profile_id: profileId,
     enabled: targetEnabledState,
     content_type: backendContentType,
   };
 
-  if (uiContentType === 'NoRiskMod') {
-    const noriskIdentifierFromItem = (item as ProfileLocalContentItem).norisk_info; // Expect norisk_info from the item
-    if (noriskIdentifierFromItem) {
-      return { ...payloadBase, norisk_mod_identifier: noriskIdentifierFromItem }; // Map to payload's norisk_mod_identifier
+  if (uiContentType === 'OpferMod') {
+    const opferIdentifierFromItem = (item as ProfileLocalContentItem).opfer_info; // Expect opfer_info from the item
+    if (opferIdentifierFromItem) {
+      return { ...payloadBase, opfer_mod_identifier: opferIdentifierFromItem }; // Map to payload's opfer_mod_identifier
     } else {
-      toast.error(i18n.t('content_manager.errors.norisk_missing_info_toggle', { filename: item.filename }));
+      toast.error(i18n.t('content_manager.errors.opfer_missing_info_toggle', { filename: item.filename }));
       return null;
     }
   } else if (uiContentType === 'Mod') {
@@ -454,7 +454,7 @@ export function useLocalContentManager<T extends LocalContentItem>({
   useEffect(() => {
     fetchBasicInfo();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fetchBasicInfo, profile?.selected_norisk_pack_id]); // Added profile.selected_norisk_pack_id to ensure refetch on pack change
+  }, [fetchBasicInfo, profile?.selected_opfer_pack_id]); // Added profile.selected_opfer_pack_id to ensure refetch on pack change
 
   // Click outside to close dropdown
   useEffect(() => {
@@ -494,7 +494,7 @@ export function useLocalContentManager<T extends LocalContentItem>({
       for (const item of items) {
         if (!item.path) continue;
         const lowerPath = item.path.toLowerCase();
-        const isArchive = contentType === 'NoRiskMod' ? lowerPath.endsWith('.jar') : lowerPath.endsWith('.zip');
+        const isArchive = contentType === 'OpferMod' ? lowerPath.endsWith('.jar') : lowerPath.endsWith('.zip');
         if (!isArchive) continue;
 
         const key = archiveIconKey(item);
@@ -609,7 +609,7 @@ export function useLocalContentManager<T extends LocalContentItem>({
         }),
       );
 
-      if (contentType !== 'NoRiskMod' && onRefreshRequiredRef.current) {
+      if (contentType !== 'OpferMod' && onRefreshRequiredRef.current) {
         onRefreshRequiredRef.current();
       }
       if (result.failed > 0) {
@@ -664,7 +664,7 @@ export function useLocalContentManager<T extends LocalContentItem>({
           return i;
         })
       );
-      if (contentType !== 'NoRiskMod' && onRefreshRequiredRef.current) {
+      if (contentType !== 'OpferMod' && onRefreshRequiredRef.current) {
         onRefreshRequiredRef.current();
       }
     } catch (err) {
@@ -893,7 +893,7 @@ export function useLocalContentManager<T extends LocalContentItem>({
       const request: UnifiedUpdateCheckRequest = {
         hashes,
         algorithm: "sha1",
-        loaders: (contentType === 'Mod' || contentType === 'NoRiskMod') && currentProfile.loader ? [currentProfile.loader] : [],
+        loaders: (contentType === 'Mod' || contentType === 'OpferMod') && currentProfile.loader ? [currentProfile.loader] : [],
         game_versions: [currentProfile.game_version],
         hash_platforms: hashPlatforms, // Neue Plattform-Mapping
         hash_fingerprints: Object.keys(hashFingerprints).length > 0 ? hashFingerprints : undefined,
@@ -1080,18 +1080,18 @@ export function useLocalContentManager<T extends LocalContentItem>({
     const platform = updateVersion.source;
 
     // Basic validation for all content types
-    if (!item.path && !(contentType === 'Mod' && item.id && !item.source_type && !item.norisk_info)) {
+    if (!item.path && !(contentType === 'Mod' && item.id && !item.source_type && !item.opfer_info)) {
       toast.error(i18n.t('content_manager.errors.item_path_missing_update', { name: getDisplayFileName(item) }));
       return;
     }
 
     // Platform-specific validation
-    if (platform === 'Modrinth' && contentType === 'Mod' && item.id && !item.source_type && !item.norisk_info && !item.modrinth_info) {
+    if (platform === 'Modrinth' && contentType === 'Mod' && item.id && !item.source_type && !item.opfer_info && !item.modrinth_info) {
       toast.error(i18n.t('content_manager.errors.mod_not_modrinth', { name: getDisplayFileName(item) }));
       return;
     }
 
-    if (platform === 'CurseForge' && contentType === 'Mod' && item.id && !item.source_type && !item.norisk_info && !item.curseforge_info) {
+    if (platform === 'CurseForge' && contentType === 'Mod' && item.id && !item.source_type && !item.opfer_info && !item.curseforge_info) {
       toast.error(i18n.t('content_manager.errors.mod_not_curseforge', { name: getDisplayFileName(item) }));
       return;
     }

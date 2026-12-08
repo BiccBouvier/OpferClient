@@ -2,7 +2,7 @@ use serde::Serialize;
 
 use crate::error::CommandError;
 use crate::state::State;
-use norisk_ipc::{
+use opfer_ipc::{
     AudioDeviceInfo, CaptureState, ClipCodec, EncoderCapability, EncoderPreference,
     LauncherToCapture,
 };
@@ -10,7 +10,7 @@ use norisk_ipc::{
 #[tauri::command]
 pub fn capture_supported() -> bool {
     #[cfg(target_os = "macos")]
-    return norisk_capture::macos::capture_supported();
+    return opfer_capture::macos::capture_supported();
     #[cfg(not(target_os = "macos"))]
     cfg!(windows)
 }
@@ -26,11 +26,11 @@ pub struct CaptureStatus {
     pub capabilities: Vec<EncoderCapability>,
     pub active_codec: Option<ClipCodec>,
     pub active_encoder: Option<EncoderPreference>,
-    pub capture_method: Option<norisk_ipc::CaptureMethod>,
+    pub capture_method: Option<opfer_ipc::CaptureMethod>,
     pub capture_fps: f32,
     pub dropped_frames: u64,
     pub retry_in_seconds: Option<u32>,
-    pub last_error: Option<norisk_ipc::CaptureError>,
+    pub last_error: Option<opfer_ipc::CaptureError>,
     pub audio_devices: Vec<AudioDeviceInfo>,
     pub microphones: Vec<AudioDeviceInfo>,
     pub supports_game_only_audio: bool,
@@ -321,7 +321,7 @@ pub async fn clip_prepare_preview(
     state
         .capture_supervisor
         .send(LauncherToCapture::PrepareAudioPreview(
-            norisk_ipc::AudioPreviewRequest {
+            opfer_ipc::AudioPreviewRequest {
                 source,
                 waveform_only: waveform_only.unwrap_or(false),
             },
@@ -332,16 +332,16 @@ pub async fn clip_prepare_preview(
 #[tauri::command]
 pub async fn clip_export_vertical(
     path: std::path::PathBuf,
-    shape: Option<norisk_ipc::ClipShape>,
-    overlays: Option<Vec<norisk_ipc::ClipOverlay>>,
+    shape: Option<opfer_ipc::ClipShape>,
+    overlays: Option<Vec<opfer_ipc::ClipOverlay>>,
     start_seconds: Option<f64>,
     end_seconds: Option<f64>,
     video_start_seconds: Option<f64>,
     video_end_seconds: Option<f64>,
-    levels: Option<Vec<norisk_ipc::TrackLevel>>,
-    removed: Option<Vec<norisk_ipc::Span>>,
-    blanked: Option<Vec<norisk_ipc::Span>>,
-    muted: Option<Vec<norisk_ipc::TrackCut>>,
+    levels: Option<Vec<opfer_ipc::TrackLevel>>,
+    removed: Option<Vec<opfer_ipc::Span>>,
+    blanked: Option<Vec<opfer_ipc::Span>>,
+    muted: Option<Vec<opfer_ipc::TrackCut>>,
 ) -> Result<std::path::PathBuf, CommandError> {
     let dir = clip_dir().await?;
     let source = crate::utils::clip_library::resolve_clip(&dir, &path)?;
@@ -352,7 +352,7 @@ pub async fn clip_export_vertical(
     let state = State::get().await?;
     let destination = crate::utils::clip_library::shaped_destination(&dir, &source, shape)?;
     dispatch(&state, &destination, LauncherToCapture::ExportVertical(
-        norisk_ipc::ExportVerticalRequest {
+        opfer_ipc::ExportVerticalRequest {
             source,
             destination: destination.clone(),
             shape,
@@ -426,10 +426,10 @@ const ARROW_THICKNESS: (u32, u32) = (1, 32);
 const TEXT_SIZE: (u32, u32) = (8, 240);
 
 fn tidy_overlay(
-    overlay: norisk_ipc::ClipOverlay,
+    overlay: opfer_ipc::ClipOverlay,
     duration: Option<f64>,
-) -> norisk_ipc::ClipOverlay {
-    use norisk_ipc::OverlayKind;
+) -> opfer_ipc::ClipOverlay {
+    use opfer_ipc::OverlayKind;
 
     let left = unit(overlay.left);
     let top = unit(overlay.top);
@@ -452,7 +452,7 @@ fn tidy_overlay(
         other => other,
     };
 
-    norisk_ipc::ClipOverlay {
+    opfer_ipc::ClipOverlay {
         kind,
         left,
         top,
@@ -475,7 +475,7 @@ pub async fn clip_export_gif(
     dispatch(
         &state,
         &destination,
-        LauncherToCapture::ExportGif(norisk_ipc::ExportGifRequest {
+        LauncherToCapture::ExportGif(opfer_ipc::ExportGifRequest {
             source,
             destination: destination.clone(),
         }),
@@ -492,7 +492,7 @@ pub async fn clip_trim(
     end_seconds: f64,
     video_start_seconds: Option<f64>,
     video_end_seconds: Option<f64>,
-    levels: Option<Vec<norisk_ipc::TrackLevel>>,
+    levels: Option<Vec<opfer_ipc::TrackLevel>>,
 ) -> Result<std::path::PathBuf, CommandError> {
     if !start_seconds.is_finite() || !end_seconds.is_finite() || end_seconds <= start_seconds {
         return Err(crate::error::AppError::Other(
@@ -509,7 +509,7 @@ pub async fn clip_trim(
     dispatch(
         &state,
         &destination,
-        LauncherToCapture::TrimClip(norisk_ipc::TrimClipRequest {
+        LauncherToCapture::TrimClip(opfer_ipc::TrimClipRequest {
             source,
             destination: destination.clone(),
             start_seconds,

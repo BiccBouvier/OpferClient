@@ -1,7 +1,7 @@
-import type { NoriskPackDefinition, PackListing } from "../types/noriskPacks";
+import type { OpferPackDefinition, PackListing } from "../types/opferPacks";
 import { PERMISSION } from "../constants/permissions";
 
-export type Packs = Record<string, NoriskPackDefinition>;
+export type Packs = Record<string, OpferPackDefinition>;
 
 const DEV_PACK_PREFIX = "dev-";
 
@@ -34,7 +34,7 @@ export interface PackGroup {
 
 const DEFAULTS: Required<PackListing> = { category: "", weight: 0, hidden: false };
 
-function toOption(id: string, def: NoriskPackDefinition): PackOption {
+function toOption(id: string, def: OpferPackDefinition): PackOption {
   const listing = { ...DEFAULTS, ...(def.listing ?? {}) };
   const devPack = isDevPack(id);
   return {

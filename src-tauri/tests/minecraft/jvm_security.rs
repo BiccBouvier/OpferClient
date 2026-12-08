@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::minecraft::dto::piston_meta::Arguments;
-use noriskclient_launcher_v3_lib::minecraft::{
+use opferclient_launcher_v3_lib::minecraft::dto::piston_meta::Arguments;
+use opferclient_launcher_v3_lib::minecraft::{
     base64_intrinsics_mitigation, BASE64_INTRINSICS_MIN_JAVA, BASE64_INTRINSICS_MITIGATION,
 };
 

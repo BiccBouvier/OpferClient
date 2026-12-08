@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::support::files::preview_excerpt;
+use opferclient_launcher_v3_lib::support::files::preview_excerpt;
 
 #[test]
 fn small_texts_are_previewed_in_full() {

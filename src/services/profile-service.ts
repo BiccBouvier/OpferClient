@@ -24,7 +24,7 @@ import type {
   ResourcePackInfo,
   ShaderPackInfo,
 } from "../types/modrinth";
-import { NoriskVersionsConfig } from "../types/noriskVersions";
+import { OpferVersionsConfig } from "../types/opferVersions";
 import { FileNode } from "../types/fileSystem";
 
 export async function listProfiles(): Promise<Profile[]> {
@@ -231,7 +231,7 @@ export async function getProfileDirectoryStructure(
   return invoke<FileNode>("get_profile_directory_structure", { profileId });
 }
 
-export async function setNoriskModStatus(
+export async function setOpferModStatus(
   profileId: string,
   packId: string,
   modId: string,
@@ -239,7 +239,7 @@ export async function setNoriskModStatus(
   loader: string,
   disabled: boolean,
 ): Promise<void> {
-  return invoke<void>("set_norisk_mod_status", {
+  return invoke<void>("set_opfer_mod_status", {
     profileId,
     packId,
     modId,
@@ -321,20 +321,20 @@ export async function batchCheckContentInstalled(
   return invoke<BatchContentInstallStatus>("batch_check_content_installed", { params });
 }
 
-export async function getNoriskPacks(): Promise<any> {
-  return invoke<any>("get_norisk_packs");
+export async function getOpferPacks(): Promise<any> {
+  return invoke<any>("get_opfer_packs");
 }
 
-export async function getNoriskPacksResolved(): Promise<any> {
-  return invoke<any>("get_norisk_packs_resolved");
+export async function getOpferPacksResolved(): Promise<any> {
+  return invoke<any>("get_opfer_packs_resolved");
 }
 
-export async function getStandardProfiles(): Promise<NoriskVersionsConfig> {
-  return invoke<NoriskVersionsConfig>("get_standard_profiles");
+export async function getStandardProfiles(): Promise<OpferVersionsConfig> {
+  return invoke<OpferVersionsConfig>("get_standard_profiles");
 }
 
-export async function refreshNoriskPacks(): Promise<void> {
-  return invoke<void>("refresh_norisk_packs");
+export async function refreshOpferPacks(): Promise<void> {
+  return invoke<void>("refresh_opfer_packs");
 }
 
 export async function refreshStandardVersions(): Promise<void> {
@@ -361,16 +361,16 @@ export async function importProfileByPath(
   eventId?: string,
   nameOverride?: string,
   groupOverride?: string,
-  noriskPackId?: string,
-  clearNoriskPack?: boolean,
+  opferPackId?: string,
+  clearOpferPack?: boolean,
 ): Promise<string> {
   return invoke<string>("import_profile", {
     filePathStr,
     eventId,
     nameOverride,
     groupOverride,
-    noriskPackId,
-    clearNoriskPack,
+    opferPackId,
+    clearOpferPack,
   });
 }
 

@@ -374,13 +374,13 @@ impl ForgeLibrariesDownload {
 
     fn artifact_path(&self, artifact_version: &str) -> PathBuf {
         self.base_path.join(format!(
-            "gg/norisk/nrc-forgeloader/{0}/nrc-forgeloader-{0}.jar",
+            "gg/opfer/opc-forgeloader/{0}/opc-forgeloader-{0}.jar",
             artifact_version
         ))
     }
 
     async fn find_local_forgeloader(&self, loader: &str, mc_version: &str) -> Option<PathBuf> {
-        let dir = self.base_path.join("gg/norisk/nrc-forgeloader");
+        let dir = self.base_path.join("gg/opfer/opc-forgeloader");
         let suffix = format!("+{}.{}", loader, mc_version);
         let mut entries = fs::read_dir(&dir).await.ok()?;
         let mut best: Option<(std::time::SystemTime, PathBuf)> = None;
@@ -389,7 +389,7 @@ impl ForgeLibrariesDownload {
             if !name.ends_with(&suffix) {
                 continue;
             }
-            let jar = entry.path().join(format!("nrc-forgeloader-{}.jar", name));
+            let jar = entry.path().join(format!("opc-forgeloader-{}.jar", name));
             let meta = match fs::metadata(&jar).await {
                 Ok(m) if m.is_file() => m,
                 _ => continue,

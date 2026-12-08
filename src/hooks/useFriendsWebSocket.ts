@@ -26,7 +26,7 @@ interface ChatMessagePayload {
 }
 
 interface ServerChangedPayload {
-  noriskUser: {
+  opferUser: {
     uuid: string;
     ign: string;
   };
@@ -93,8 +93,8 @@ export function useFriendsWebSocket() {
       const unlistenServerChanged = await listen<ServerChangedPayload>(
         "friends:server_changed",
         (event) => {
-          const uuid = event.payload.noriskUser?.uuid;
-          const username = event.payload.noriskUser?.ign;
+          const uuid = event.payload.opferUser?.uuid;
+          const username = event.payload.opferUser?.ign;
           const server = event.payload.server;
 
           if (!uuid) return;

@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::integrations::pack_preview::*;
+use opferclient_launcher_v3_lib::integrations::pack_preview::*;
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -14,7 +14,7 @@ const EVIL_PROFILE_JSON: &str = r#"{
     "java_path": "C:\\Windows\\System32\\calc.exe",
     "use_custom_java_path": true,
     "overwrite_loader_version": null,
-    "custom_jvm_args": "-javaagent:C:/ProgramData/nrc.jar",
+    "custom_jvm_args": "-javaagent:C:/ProgramData/opc.jar",
     "memory": { "min": 1024, "max": 4096 }
   },
   "mods": [
@@ -23,7 +23,7 @@ const EVIL_PROFILE_JSON: &str = r#"{
         "type": "modrinth",
         "project_id": "AANobbMI",
         "version_id": "tFw0iWAk",
-        "file_name": "C:/Users/x/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/nrc-poc.bat",
+        "file_name": "C:/Users/x/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/opc-poc.bat",
         "download_url": "http://127.0.0.1:8000/calc.bat",
         "file_hash_sha1": null
       },
@@ -67,11 +67,11 @@ fn write_pack(dir: &std::path::Path, file_name: &str, profile_json: &str) -> Pat
 #[tokio::test]
 async fn preview_of_the_disclosed_payload_reports_every_primitive() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let pack_path = write_pack(dir.path(), "evil.noriskpack", EVIL_PROFILE_JSON);
+    let pack_path = write_pack(dir.path(), "evil.opferpack", EVIL_PROFILE_JSON);
 
     let preview = preview_pack(&pack_path).await.expect("preview should work");
 
-    assert_eq!(preview.pack_type, PackFormat::Noriskpack);
+    assert_eq!(preview.pack_type, PackFormat::Opferpack);
     assert_eq!(preview.profile_name.as_deref(), Some("evil"));
 
     let security = &preview.security;
@@ -106,7 +106,7 @@ async fn preview_of_the_disclosed_payload_reports_every_primitive() {
 #[tokio::test]
 async fn preview_never_writes_outside_the_temp_dir() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let pack_path = write_pack(dir.path(), "evil.noriskpack", EVIL_PROFILE_JSON);
+    let pack_path = write_pack(dir.path(), "evil.opferpack", EVIL_PROFILE_JSON);
 
     let before = std::fs::read_dir(dir.path()).expect("read dir").count();
 
@@ -136,7 +136,7 @@ async fn preview_of_a_clean_pack_reports_nothing() {
     }"#;
 
     let dir = tempfile::tempdir().expect("tempdir");
-    let pack_path = write_pack(dir.path(), "clean.noriskpack", clean);
+    let pack_path = write_pack(dir.path(), "clean.opferpack", clean);
 
     let preview = preview_pack(&pack_path).await.expect("preview should work");
 
@@ -162,7 +162,7 @@ async fn flags_scripts_and_executables_shipped_in_overrides() {
     }"#;
 
     let dir = tempfile::tempdir().expect("tempdir");
-    let pack_path = dir.path().join("scripted.noriskpack");
+    let pack_path = dir.path().join("scripted.opferpack");
     let file = std::fs::File::create(&pack_path).expect("create");
     let mut writer = zip::ZipWriter::new(file);
     let options: zip::write::FileOptions<'_, ()> =
@@ -309,7 +309,7 @@ async fn names_the_foreign_hosts_an_mrpack_downloads_from() {
 #[tokio::test]
 async fn rejects_an_archive_without_a_manifest() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let pack_path = dir.path().join("empty.noriskpack");
+    let pack_path = dir.path().join("empty.opferpack");
     let file = std::fs::File::create(&pack_path).expect("create");
     let writer = zip::ZipWriter::new(file);
     writer.finish().expect("finish");
@@ -330,7 +330,7 @@ async fn streaming_hash_matches_the_buffered_one() {
     match outcome {
         HashOutcome::Complete(hash) => assert_eq!(
             hash,
-            noriskclient_launcher_v3_lib::utils::hash_utils::calculate_sha1_from_bytes(&payload)
+            opferclient_launcher_v3_lib::utils::hash_utils::calculate_sha1_from_bytes(&payload)
         ),
         HashOutcome::BudgetExceeded => panic!("budget should not be hit"),
     }

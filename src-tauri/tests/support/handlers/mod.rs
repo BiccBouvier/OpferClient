@@ -1,14 +1,14 @@
 mod logs;
 mod mc_settings;
-mod nrc_profile;
+mod opc_profile;
 mod profile_summary;
 mod update_loader;
 
 use crate::test_ctx;
-use noriskclient_launcher_v3_lib::support::handler::PreparedItem;
-use noriskclient_launcher_v3_lib::support::handlers::redact_json;
-use noriskclient_launcher_v3_lib::support::registry::REGISTRY;
-use noriskclient_launcher_v3_lib::support::types::ItemParams;
+use opferclient_launcher_v3_lib::support::handler::PreparedItem;
+use opferclient_launcher_v3_lib::support::handlers::redact_json;
+use opferclient_launcher_v3_lib::support::registry::REGISTRY;
+use opferclient_launcher_v3_lib::support::types::ItemParams;
 use serde_json::json;
 use std::path::Path;
 

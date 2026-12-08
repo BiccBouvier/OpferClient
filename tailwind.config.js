@@ -44,7 +44,7 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        norisk: {
+        opfer: {
           DEFAULT: "#125a9d",
           light: "#1a6ebd",
           dark: "#0e4678",

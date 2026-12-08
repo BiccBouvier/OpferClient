@@ -117,13 +117,13 @@ pub struct ClipConfig {
     #[serde(default = "default_clip_bitrate")]
     pub bitrate_kbps: u32,
     #[serde(default)]
-    pub codec: norisk_ipc::ClipCodec,
+    pub codec: opfer_ipc::ClipCodec,
     #[serde(default = "default_clip_encoder")]
     pub encoder: String,
     #[serde(default = "default_true_bool")]
     pub capture_audio: bool,
     #[serde(default)]
-    pub audio_source: norisk_ipc::AudioSourceChoice,
+    pub audio_source: opfer_ipc::AudioSourceChoice,
     #[serde(default)]
     pub audio_device_id: Option<String>,
     #[serde(default = "default_volume")]
@@ -179,10 +179,10 @@ impl Default for ClipConfig {
             height: default_clip_height(),
             fps: default_clip_fps(),
             bitrate_kbps: default_clip_bitrate(),
-            codec: norisk_ipc::ClipCodec::default(),
+            codec: opfer_ipc::ClipCodec::default(),
             encoder: default_clip_encoder(),
             capture_audio: true,
-            audio_source: norisk_ipc::AudioSourceChoice::default(),
+            audio_source: opfer_ipc::AudioSourceChoice::default(),
             audio_device_id: None,
             game_volume: default_volume(),
             other_volume: default_volume(),
@@ -306,10 +306,10 @@ impl ClipConfig {
         video + audio
     }
 
-    pub fn to_capture_config(&self) -> norisk_ipc::CaptureConfig {
-        use norisk_ipc::EncoderPreference;
+    pub fn to_capture_config(&self) -> opfer_ipc::CaptureConfig {
+        use opfer_ipc::EncoderPreference;
         let quality = self.effective_quality();
-        norisk_ipc::CaptureConfig {
+        opfer_ipc::CaptureConfig {
             width: quality.width,
             height: quality.height,
             fps: quality.fps,
@@ -954,7 +954,7 @@ fn apply_log_level(level: LogLevel) {
     if let Some(env_level) = crate::logging::env_log_level() {
         if env_level != log::LevelFilter::from(level) {
             debug!(
-                "Config log level {:?} ignored, NRC_LOG_LEVEL={} is set",
+                "Config log level {:?} ignored, OPC_LOG_LEVEL={} is set",
                 level, env_level
             );
         }
@@ -1105,7 +1105,7 @@ mod clip_quality_tests {
 
         let mut config: ClipConfig = serde_json::from_value(stored).expect("parses");
         assert_eq!(config.quality, None, "the field is absent, not defaulted");
-        assert_eq!(config.codec, norisk_ipc::ClipCodec::H264);
+        assert_eq!(config.codec, opfer_ipc::ClipCodec::H264);
 
         assert_eq!(
             config.effective_quality(),
@@ -1191,7 +1191,7 @@ mod clip_quality_tests {
             height: 1080,
             fps: 60,
             bitrate_kbps: 20_000,
-            codec: norisk_ipc::ClipCodec::Av1,
+            codec: opfer_ipc::ClipCodec::Av1,
             encoder: "nvenc".to_string(),
             ..ClipConfig::default()
         };
@@ -1201,8 +1201,8 @@ mod clip_quality_tests {
         assert_eq!(capture.height, 360);
         assert_eq!(capture.fps, 24);
         assert_eq!(capture.bitrate_kbps, 2_000);
-        assert_eq!(capture.codec, norisk_ipc::ClipCodec::Av1);
-        assert_eq!(capture.encoder, norisk_ipc::EncoderPreference::Nvenc);
+        assert_eq!(capture.codec, opfer_ipc::ClipCodec::Av1);
+        assert_eq!(capture.encoder, opfer_ipc::EncoderPreference::Nvenc);
     }
 
     #[test]
@@ -1332,7 +1332,7 @@ mod clip_quality_tests {
         let changes: Vec<(&str, Box<dyn Fn(&mut ClipConfig)>)> = vec![
             ("enabled", Box::new(|c: &mut ClipConfig| c.enabled = !c.enabled)),
             ("quality", Box::new(|c: &mut ClipConfig| c.quality = Some(QualityPreset::Low))),
-            ("codec", Box::new(|c: &mut ClipConfig| c.codec = norisk_ipc::ClipCodec::Av1)),
+            ("codec", Box::new(|c: &mut ClipConfig| c.codec = opfer_ipc::ClipCodec::Av1)),
             ("encoder", Box::new(|c: &mut ClipConfig| c.encoder = "nvenc".into())),
             ("bitrate", Box::new(|c: &mut ClipConfig| c.bitrate_kbps = 55_000)),
             ("resolution", Box::new(|c: &mut ClipConfig| c.width = 854)),
@@ -1341,7 +1341,7 @@ mod clip_quality_tests {
             ("audio", Box::new(|c: &mut ClipConfig| c.capture_audio = !c.capture_audio)),
             (
                 "audio source",
-                Box::new(|c: &mut ClipConfig| c.audio_source = norisk_ipc::AudioSourceChoice::GameOnly),
+                Box::new(|c: &mut ClipConfig| c.audio_source = opfer_ipc::AudioSourceChoice::GameOnly),
             ),
             (
                 "audio device",

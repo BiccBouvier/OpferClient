@@ -23,7 +23,7 @@ type PackZip = ZipFileReader<BufReader<File>>;
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum PackFormat {
-    Noriskpack,
+    Opferpack,
     Mrpack,
     Curseforge,
 }
@@ -31,7 +31,7 @@ pub enum PackFormat {
 impl PackFormat {
     fn from_extension(extension: &str) -> Option<Self> {
         match extension {
-            "noriskpack" => Some(Self::Noriskpack),
+            "opferpack" | "noriskpack" => Some(Self::Opferpack),
             "mrpack" => Some(Self::Mrpack),
             "zip" => Some(Self::Curseforge),
             _ => None,
@@ -59,28 +59,28 @@ pub struct ImportPackPreview {
     pub override_file_count: usize,
     pub security: ImportSecurityReport,
     pub provenance: ProvenanceReport,
-    pub norisk_pack: NoriskPackOffer,
+    pub opfer_pack: OpferPackOffer,
     pub executable_content: ExecutableContentReport,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(rename_all = "camelCase")]
-pub struct NoriskPackOffer {
+pub struct OpferPackOffer {
     pub pack_id: String,
     pub preselected: bool,
 }
 
-impl Default for NoriskPackOffer {
+impl Default for OpferPackOffer {
     fn default() -> Self {
         Self {
-            pack_id: DEFAULT_NORISK_PACK.to_string(),
+            pack_id: DEFAULT_OPFER_PACK.to_string(),
             preselected: false,
         }
     }
 }
 
 struct PackDetails {
-    declared_norisk_pack: Option<String>,
+    declared_opfer_pack: Option<String>,
     profile_name: Option<String>,
     group: Option<String>,
     game_version: Option<String>,
@@ -96,7 +96,7 @@ struct PackDetails {
 impl Default for PackDetails {
     fn default() -> Self {
         Self {
-            declared_norisk_pack: None,
+            declared_opfer_pack: None,
             profile_name: None,
             group: None,
             game_version: None,
@@ -126,7 +126,7 @@ pub async fn preview_pack(pack_path: &Path) -> Result<ImportPackPreview> {
 
     let mut zip = open_archive(pack_path).await?;
     let details = match pack_type {
-        PackFormat::Noriskpack => read_noriskpack(&mut zip, pack_path).await?,
+        PackFormat::Opferpack => read_opferpack(&mut zip, pack_path).await?,
         PackFormat::Mrpack => read_mrpack(&mut zip).await?,
         PackFormat::Curseforge => read_curseforge(&mut zip).await?,
     };
@@ -148,9 +148,9 @@ pub async fn preview_pack(pack_path: &Path) -> Result<ImportPackPreview> {
         override_file_count: details.override_file_count,
         security: details.security,
         provenance: details.provenance,
-        norisk_pack: NoriskPackOffer {
-            pack_id: DEFAULT_NORISK_PACK.to_string(),
-            preselected: details.declared_norisk_pack.is_some(),
+        opfer_pack: OpferPackOffer {
+            pack_id: DEFAULT_OPFER_PACK.to_string(),
+            preselected: details.declared_opfer_pack.is_some(),
         },
         executable_content: details.executable_content,
     };
@@ -179,7 +179,7 @@ pub async fn preview_pack_at(path: impl Into<PathBuf>) -> Result<ImportPackPrevi
     preview_pack(&path).await
 }
 
-async fn read_noriskpack(zip: &mut PackZip, pack_path: &Path) -> Result<PackDetails> {
+async fn read_opferpack(zip: &mut PackZip, pack_path: &Path) -> Result<PackDetails> {
     let raw = read_zip_entry(zip, &["profile.json"]).await?;
     let (profile, security) = parse_untrusted_profile(&raw)?;
 
@@ -188,7 +188,7 @@ async fn read_noriskpack(zip: &mut PackZip, pack_path: &Path) -> Result<PackDeta
     collect_bundled_provenance(zip, &mut provenance).await;
 
     Ok(PackDetails {
-        declared_norisk_pack: profile.selected_norisk_pack_id.clone(),
+        declared_opfer_pack: profile.selected_opfer_pack_id.clone(),
         profile_name: pack_path
             .file_stem()
             .and_then(|s| s.to_str())
@@ -301,7 +301,7 @@ async fn read_curseforge(zip: &mut PackZip) -> Result<PackDetails> {
     })
 }
 
-const DEFAULT_NORISK_PACK: &str = "norisk-prod";
+const DEFAULT_OPFER_PACK: &str = "opfer-prod";
 
 fn scan_executable_content(zip: &PackZip, override_prefixes: &[&str]) -> ExecutableContentReport {
     let names = zip

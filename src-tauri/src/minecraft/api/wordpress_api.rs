@@ -1,5 +1,5 @@
 use crate::error::Result;
-use crate::utils::http_client::nrc_get;
+use crate::utils::http_client::opc_get;
 use log::trace;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -80,7 +80,7 @@ impl WordPressApi {
         }
 
         trace!("[WordPress API] Sending GET request");
-        nrc_get(url)
+        opc_get(url)
             .query(&query_params)
             .json::<Vec<BlogPost>>("WordPress blog posts")
             .await

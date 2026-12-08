@@ -26,7 +26,7 @@ const outArg = process.argv.indexOf("--out");
 const outDir = outArg >= 0 ? path.resolve(process.argv[outArg + 1]) : path.join(repoRoot, "src-tauri", "target", "capture-runtime");
 fs.mkdirSync(outDir, { recursive: true });
 
-const staging = fs.mkdtempSync(path.join(os.tmpdir(), "nrc-capture-runtime-"));
+const staging = fs.mkdtempSync(path.join(os.tmpdir(), "opc-capture-runtime-"));
 fs.mkdirSync(path.join(staging, "licenses"));
 
 copy(path.join(binaries, ENGINE_STAGED_NAME), path.join(staging, ENGINE_SHIPPED_NAME));
@@ -54,8 +54,8 @@ console.log(`\n  ${RUNTIME_ASSET_NAME}  ${mb} MB`);
 console.log(`  sha256  ${sha256}`);
 console.log(`  written ${zip}\n`);
 console.log("To test the download path locally, serve the zip over HTTP and build with:");
-console.log(`  NRC_CAPTURE_RUNTIME_SHA256=${sha256}`);
-console.log(`  NRC_CAPTURE_RUNTIME_URL=http://localhost:8000/${RUNTIME_ASSET_NAME}`);
+console.log(`  OPC_CAPTURE_RUNTIME_SHA256=${sha256}`);
+console.log(`  OPC_CAPTURE_RUNTIME_URL=http://localhost:8000/${RUNTIME_ASSET_NAME}`);
 
 function copy(from, to) {
   if (!fs.existsSync(from)) {

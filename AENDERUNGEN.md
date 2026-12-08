@@ -27,4 +27,9 @@ Geändert ab 6. Dezember 2026 (Opferchat):
   Kein Referral-Bericht an NoRisk mehr nach der Anmeldung. Anmelde-Seiten im OpferChat-Stil.
 - Begrüßungsbildschirm neu (ohne NoRisk-Schriftzug und Capes), Tray-Menü und Fehlerfenster auf Opferclient umbenannt,
   Capes- und Clips-Seiten entfernt, NoRisk-Links (AGB, Datenschutz, Discord) auf opferchat.com.
+- Großes Umbenennen: alle Namen mit "norisk"/"nrc" in Code, Dateien, Ordnern, Befehlen, Übersetzungs-Schlüsseln und
+  Crates heißen jetzt "opfer"/"opc" (z. B. opfer_packs, OpferMod, opfer-ipc). Dateiformat .opferpack, alte .noriskpack-Dateien
+  lassen sich weiter importieren. Gespeicherte Profile und Konten aus älteren Versionen werden weiter gelesen (serde-Alias).
+  Absichtlich unverändert: NoRisk-Server-Adressen (werden blockiert), das Skin-Renderer-Paket @noriskclient/… samt
+  Paketquelle in .npmrc, Lizenz- und Herkunftsangaben. NoRisk-Changelogs, Flatpak-Packaging, Testdaten und Editor-Regeln gelöscht.
 - Einstellungen ohne Clips, Discord-Status, Auto-/Beta-Updates, Experimentell-Modus und Analysen. Weniger Akzentfarben.

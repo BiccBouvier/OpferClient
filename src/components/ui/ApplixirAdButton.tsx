@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "./buttons/Button";
 import { Tooltip } from "./Tooltip";
-import { getAfkPointsBalance, showApplixirAd } from "../../services/nrc-service";
+import { getAfkPointsBalance, showApplixirAd } from "../../services/opc-service";
 import { useThemeStore } from "../../store/useThemeStore";
 import { log } from "../../utils/logging-utils";
 

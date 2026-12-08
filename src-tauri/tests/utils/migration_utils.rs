@@ -1,7 +1,7 @@
-use noriskclient_launcher_v3_lib::state::profile_state::{
+use opferclient_launcher_v3_lib::state::profile_state::{
     MemorySettings, Profile, LEGACY_DEFAULT_MEMORY_MAX_MB, LEGACY_DEFAULT_MEMORY_MIN_MB,
 };
-use noriskclient_launcher_v3_lib::utils::migration_utils::*;
+use opferclient_launcher_v3_lib::utils::migration_utils::*;
 use std::collections::HashMap;
 use std::path::Path;
 use uuid::Uuid;
@@ -15,7 +15,7 @@ fn profile(min: u32, max: u32, pack: Option<&str>) -> Profile {
     }))
     .expect("profile fixture must deserialize");
     p.settings.memory = MemorySettings { min, max };
-    p.selected_norisk_pack_id = pack.map(String::from);
+    p.selected_opfer_pack_id = pack.map(String::from);
     p
 }
 
@@ -73,14 +73,14 @@ fn always_migration_still_runs_with_ledger_present() {
     let dir = tempfile::tempdir().unwrap();
     let ledger = dir.path().join("applied.json");
 
-    let mut first = profiles(vec![profile(1024, 4096, Some("norisk-dev"))]);
+    let mut first = profiles(vec![profile(1024, 4096, Some("opfer-dev"))]);
     migrate_profiles_with_ledger(&mut first, &ledger);
 
-    let mut second = profiles(vec![profile(1024, 4096, Some("norisk-dev"))]);
+    let mut second = profiles(vec![profile(1024, 4096, Some("opfer-dev"))]);
     migrate_profiles_with_ledger(&mut second, &ledger);
     assert_eq!(
-        only(&second).selected_norisk_pack_id.as_deref(),
-        Some("norisk-prod")
+        only(&second).selected_opfer_pack_id.as_deref(),
+        Some("opfer-prod")
     );
 }
 

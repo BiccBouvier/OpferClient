@@ -1,7 +1,7 @@
 import type {
   ExecutableContentReport,
   ImportSecurityReport,
-  NoriskPackOffer,
+  OpferPackOffer,
   ProvenanceReport,
 } from "./importPreview";
 import type { ImageSource } from "./profile";
@@ -92,7 +92,7 @@ export interface ExternalInstancePreview {
   provenance: ProvenanceReport;
   executableContent: ExecutableContentReport;
   managedPack: string | null;
-  noriskPack: NoriskPackOffer;
+  opferPack: OpferPackOffer;
   warnings: string[];
   alreadyImportedAt: string | null;
 }

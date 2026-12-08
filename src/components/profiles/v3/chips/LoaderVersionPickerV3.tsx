@@ -22,7 +22,7 @@ import type { LoaderVersionReason } from "../../../../types/profile";
 // influencing it".
 const SOURCE_LABEL_KEY: Record<LoaderVersionReason, string | null> = {
   profile_default: null,
-  norisk_pack:     "profiles.v3.chips.loaderVersion.source.pack",
+  opfer_pack:     "profiles.v3.chips.loaderVersion.source.pack",
   user_overwrite:  "profiles.v3.chips.loaderVersion.source.override",
   not_resolved:    null,
 };
@@ -40,7 +40,7 @@ interface LoaderVersionPickerV3Props {
 
 // Fabric/Quilt list items carry a " (stable)" suffix (matches the wizard's
 // stored format, see useHeroChipEditors.formatFabricLike). Resolved values
-// that come from norisk_pack don't carry it — normalize on both sides so the
+// that come from opfer_pack don't carry it — normalize on both sides so the
 // highlight still lights up the right row.
 const stripStable = (v: string | null | undefined): string | null =>
   v ? v.replace(/\s*\(stable\)\s*$/i, "") : null;

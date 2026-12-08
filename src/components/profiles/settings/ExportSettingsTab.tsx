@@ -28,9 +28,9 @@ const EXPORT_FORMATS: {
   disabled?: boolean;
 }[] = [
   {
-    value: "noriskpack",
-    labelKey: "export.format_noriskpack",
-    extension: "noriskpack",
+    value: "opferpack",
+    labelKey: "export.format_opferpack",
+    extension: "opferpack",
     image: "/logo.png",
   },
   {
@@ -72,7 +72,7 @@ export function ExportSettingsTab({
   const { t } = useTranslation();
   const [exportFilename, setExportFilename] = useState(profile.name);
   const [exportFormat, setExportFormat] =
-    useState<ExportPackFormat>("noriskpack");
+    useState<ExportPackFormat>("opferpack");
   const [selectedExportPaths, setSelectedExportPaths] = useState<Set<string>>(
     new Set()
   );
@@ -425,7 +425,7 @@ export function ExportSettingsTab({
                 "resourcepacks",
                 "shaderpacks",
                 "options.txt",
-                "NoRiskClientLauncher",
+                "OpferclientLauncher",
                 "config",
                 "custom_mods",
                 "mods",

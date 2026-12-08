@@ -36,7 +36,7 @@ export function ProfileImport({
         filters: [
           {
             name: t('profiles.import.modpack_files'),
-            extensions: ["noriskpack", "mrpack", "zip"],
+            extensions: ["opferpack", "noriskpack", "mrpack", "zip"],
           },
         ],
         title: t('profiles.import.select_modpack'),
@@ -136,7 +136,7 @@ export function ProfileImport({
                       className="w-5 h-5 text-green-400"
                     />
                   </div>
-                  <span>{t('profiles.format_noriskpack')}</span>
+                  <span>{t('profiles.format_opferpack')}</span>
                 </li>
                 <li className="flex items-center">
                   <div

@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::utils::security_utils::{
+use opferclient_launcher_v3_lib::utils::security_utils::{
     mask_identifier, mask_sensitive_data, set_known_accounts,
 };
 
@@ -35,10 +35,10 @@ fn masks_bearer_header() {
 
 #[test]
 fn masks_launch_args() {
-    let masked = mask_sensitive_data("-Dnorisk.token=secret --accessToken topsecret --width 800");
+    let masked = mask_sensitive_data("-Dopfer.token=secret --accessToken topsecret --width 800");
     assert_eq!(
         masked,
-        "-Dnorisk.token=***** --accessToken ***** --width 800"
+        "-Dopfer.token=***** --accessToken ***** --width 800"
     );
 }
 
@@ -94,10 +94,10 @@ fn ignores_accounts_with_a_too_short_name() {
 #[test]
 fn masks_os_username_in_paths() {
     let masked =
-        mask_sensitive_data(r"Loading C:\Users\sheesh\AppData\Roaming\NoRiskClientV3\mods");
+        mask_sensitive_data(r"Loading C:\Users\sheesh\AppData\Roaming\OpferclientV3\mods");
     assert_eq!(
         masked,
-        r"Loading C:\Users\*****\AppData\Roaming\NoRiskClientV3\mods"
+        r"Loading C:\Users\*****\AppData\Roaming\OpferclientV3\mods"
     );
 
     let masked = mask_sensitive_data("path: C:/Users/sheesh/Desktop/test.jar");
@@ -110,12 +110,12 @@ fn masks_os_username_in_paths() {
 #[test]
 fn masks_os_username_in_debug_escaped_paths() {
     let masked = mask_sensitive_data(
-        r#"Successfully saved config to "C:\\Users\\sheesh\\AppData\\Roaming\\norisk""#,
+        r#"Successfully saved config to "C:\\Users\\sheesh\\AppData\\Roaming\\opfer""#,
     );
     assert!(!masked.contains("sheesh"), "os username leaked: {}", masked);
     assert_eq!(
         masked,
-        r#"Successfully saved config to "C:\\Users\\*****\\AppData\\Roaming\\norisk""#
+        r#"Successfully saved config to "C:\\Users\\*****\\AppData\\Roaming\\opfer""#
     );
 }
 

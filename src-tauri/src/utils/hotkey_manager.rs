@@ -87,7 +87,7 @@ pub fn apply(app: &AppHandle, config: &ClipConfig) -> Result<Vec<String>> {
         } else {
             let handle = app.clone();
             std::thread::Builder::new()
-                .name("nrc-hotkey-dispatch".into())
+                .name("opc-hotkey-dispatch".into())
                 .spawn(move || {
                     while let Ok(press) = presses.recv() {
                         let tag = match press {
@@ -155,10 +155,10 @@ async fn dispatch(app: &AppHandle, action: Action) {
 
     match action {
         Action::SaveClip => {
-            let request = norisk_ipc::LauncherToCapture::SaveClip(norisk_ipc::SaveClipRequest {
+            let request = opfer_ipc::LauncherToCapture::SaveClip(opfer_ipc::SaveClipRequest {
                 pre_roll_seconds: clips.pre_roll_seconds,
                 post_roll_seconds: clips.post_roll_seconds,
-                reason: norisk_ipc::ClipReason::Manual,
+                reason: opfer_ipc::ClipReason::Manual,
             });
             match state.capture_supervisor.send(request) {
                 Ok(()) => log::info!("Clip requested by hotkey"),
@@ -167,7 +167,7 @@ async fn dispatch(app: &AppHandle, action: Action) {
         }
         Action::ToggleBuffering => {
             let resume = !state.capture_supervisor.buffering_wanted();
-            let request = norisk_ipc::LauncherToCapture::SetBufferEnabled { enabled: resume };
+            let request = opfer_ipc::LauncherToCapture::SetBufferEnabled { enabled: resume };
             match state.capture_supervisor.send(request) {
                 Ok(()) => log::info!("Buffering {}", if resume { "resumed" } else { "paused" }),
                 Err(e) => log::warn!("Buffer toggle went nowhere: {e}"),

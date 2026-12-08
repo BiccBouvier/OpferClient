@@ -35,7 +35,7 @@ export interface ContentTileProps {
   quickUpdateDisabled?: boolean;
   quickUpdateTooltip?: React.ReactNode;
   isQuickUpdating?: boolean;
-  noRiskStatus?: "blocked" | "warning" | null;
+  opferStatus?: "blocked" | "warning" | null;
   overridesPack?: string;
   versionDropdownOpen: boolean;
   availableVersions: UnifiedVersion[] | null;
@@ -74,7 +74,7 @@ export function ContentTile({
   quickUpdateDisabled,
   quickUpdateTooltip,
   isQuickUpdating,
-  noRiskStatus,
+  opferStatus,
   overridesPack,
 }: ContentTileProps) {
   const { t } = useTranslation();
@@ -124,16 +124,16 @@ export function ContentTile({
             <Icon icon="solar:bolt-bold-duotone" className="w-6 h-6 text-white/50" />
           )}
         </div>
-        {noRiskStatus === "blocked" && (
+        {opferStatus === "blocked" && (
           <div className="absolute top-0.5 left-0.5 z-10">
-            <Tooltip content={t("profiles.v3.tile.noriskBlocked")}>
+            <Tooltip content={t("profiles.v3.tile.opferBlocked")}>
               <Icon icon="solar:danger-triangle-bold" className="w-4 h-4 text-red-500 drop-shadow-lg" />
             </Tooltip>
           </div>
         )}
-        {noRiskStatus === "warning" && (
+        {opferStatus === "warning" && (
           <div className="absolute top-0.5 left-0.5 z-10">
-            <Tooltip content={t("profiles.v3.tile.noriskWarning")}>
+            <Tooltip content={t("profiles.v3.tile.opferWarning")}>
               <Icon icon="solar:danger-triangle-bold" className="w-4 h-4 text-yellow-500 drop-shadow-lg" />
             </Tooltip>
           </div>
@@ -290,7 +290,7 @@ export function ContentTile({
               </ThemedDropdownItem>
             </>
           )}
-          {!item.norisk_info && (
+          {!item.opfer_info && (
             <>
               <ThemedDropdownDivider />
               <ThemedDropdownItem

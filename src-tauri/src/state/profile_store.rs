@@ -2,7 +2,7 @@
 use crate::error::{AppError, Result};
 use crate::state::db::{self, DbHandle};
 use crate::state::profile_state::{
-    Mod, ModLoader, NoriskModIdentifier, Profile, ProfileSettings, ProfileState,
+    Mod, ModLoader, OpferModIdentifier, Profile, ProfileSettings, ProfileState,
 };
 use chrono::{DateTime, Utc};
 use log::warn;
@@ -66,7 +66,7 @@ fn nanos_into(raw: i64) -> DateTime<Utc> {
 pub fn canonical_value(profile: &Profile) -> Result<serde_json::Value> {
     let mut value = serde_json::to_value(profile)?;
     if let Some(set) = value
-        .get_mut("disabled_norisk_mods_detailed")
+        .get_mut("disabled_opfer_mods_detailed")
         .and_then(|v| v.as_array_mut())
     {
         set.sort_by_key(|entry| entry.to_string());
@@ -152,8 +152,8 @@ pub fn row_to_profile(row: &sqlx::sqlite::SqliteRow) -> Result<Profile> {
             ProfileState::NotInstalled
         }),
         mods: Vec::new(),
-        selected_norisk_pack_id: row.get("selected_norisk_pack_id"),
-        disabled_norisk_mods_detailed: HashSet::new(),
+        selected_opfer_pack_id: row.get("selected_opfer_pack_id"),
+        disabled_opfer_mods_detailed: HashSet::new(),
         source_standard_profile_id: parse_optional_uuid(row.get("source_standard_profile_id")),
         group: row.get("group_name"),
         use_shared_minecraft_folder: row.get::<i64, _>("use_shared_minecraft_folder") != 0,
@@ -161,7 +161,7 @@ pub fn row_to_profile(row: &sqlx::sqlite::SqliteRow) -> Result<Profile> {
         description: row.get("description"),
         banner: json_option(row.get("banner"), "banner"),
         background: json_option(row.get("background"), "background"),
-        norisk_information: json_option(row.get("norisk_information"), "norisk information"),
+        opfer_information: json_option(row.get("opfer_information"), "opfer information"),
         modpack_info: json_option(row.get("modpack_info"), "modpack info"),
         preferred_account_id: parse_optional_uuid(row.get("preferred_account_id")),
         playtime_seconds: row.get::<i64, _>("playtime_seconds").max(0) as u64,
@@ -216,7 +216,7 @@ pub fn row_to_mod(row: &sqlx::sqlite::SqliteRow) -> Result<(Uuid, Mod)> {
     ))
 }
 
-pub fn row_to_disabled(row: &sqlx::sqlite::SqliteRow) -> Result<(Uuid, NoriskModIdentifier)> {
+pub fn row_to_disabled(row: &sqlx::sqlite::SqliteRow) -> Result<(Uuid, OpferModIdentifier)> {
     let raw_profile: String = row.get("profile_id");
     let profile_id = Uuid::parse_str(&raw_profile)
         .map_err(|e| AppError::Other(format!("Invalid profile id '{}': {}", raw_profile, e)))?;
@@ -224,14 +224,14 @@ pub fn row_to_disabled(row: &sqlx::sqlite::SqliteRow) -> Result<(Uuid, NoriskMod
     let loader_raw: String = row.get("loader");
     let Some(loader) = tag_into(&loader_raw) else {
         return Err(AppError::Other(format!(
-            "Unknown loader '{}' on a disabled norisk mod",
+            "Unknown loader '{}' on a disabled opfer mod",
             loader_raw
         )));
     };
 
     Ok((
         profile_id,
-        NoriskModIdentifier {
+        OpferModIdentifier {
             pack_id: row.get("pack_id"),
             mod_id: row.get("mod_id"),
             game_version: row.get("game_version"),
@@ -348,14 +348,14 @@ impl ProfileStore {
             }
         }
 
-        for row in sqlx::query("SELECT * FROM profile_disabled_norisk_mods")
+        for row in sqlx::query("SELECT * FROM profile_disabled_opfer_mods")
             .fetch_all(&pool)
             .await?
         {
             match row_to_disabled(&row) {
                 Ok((profile_id, identifier)) => {
                     if let Some(profile) = profiles.get_mut(&profile_id) {
-                        profile.disabled_norisk_mods_detailed.insert(identifier);
+                        profile.disabled_opfer_mods_detailed.insert(identifier);
                     }
                 }
                 Err(e) => warn!("Skipping an unreadable disabled-mod row: {}", e),
@@ -461,10 +461,10 @@ impl ProfileStore {
         Ok(removed)
     }
 
-    pub async fn set_norisk_mod_statuses(
+    pub async fn set_opfer_mod_statuses(
         &self,
         profile_id: Uuid,
-        entries: &[(NoriskModIdentifier, bool)],
+        entries: &[(OpferModIdentifier, bool)],
     ) -> Result<()> {
         if entries.is_empty() {
             return Ok(());
@@ -474,11 +474,11 @@ impl ProfileStore {
 
         for (identifier, enabled) in entries {
             let sql = if *enabled {
-                "DELETE FROM profile_disabled_norisk_mods
+                "DELETE FROM profile_disabled_opfer_mods
                   WHERE profile_id = ?1 AND pack_id = ?2 AND mod_id = ?3
                     AND game_version = ?4 AND loader = ?5"
             } else {
-                "INSERT OR IGNORE INTO profile_disabled_norisk_mods
+                "INSERT OR IGNORE INTO profile_disabled_opfer_mods
                      (profile_id, pack_id, mod_id, game_version, loader)
                  VALUES (?1, ?2, ?3, ?4, ?5)"
             };
@@ -637,10 +637,10 @@ async fn write_profile(
         r#"
         INSERT INTO profiles (
             id, name, path, game_version, loader, loader_version, created, last_played,
-            state, selected_norisk_pack_id, source_standard_profile_id, group_name,
+            state, selected_opfer_pack_id, source_standard_profile_id, group_name,
             use_shared_minecraft_folder, is_standard_version, description,
             preferred_account_id, playtime_seconds, settings, banner, background,
-            norisk_information, modpack_info, extra, updated_at
+            opfer_information, modpack_info, extra, updated_at
         ) VALUES (
             ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,
             ?18, ?19, ?20, ?21, ?22, ?23, ?24
@@ -654,7 +654,7 @@ async fn write_profile(
             created = excluded.created,
             last_played = excluded.last_played,
             state = excluded.state,
-            selected_norisk_pack_id = excluded.selected_norisk_pack_id,
+            selected_opfer_pack_id = excluded.selected_opfer_pack_id,
             source_standard_profile_id = excluded.source_standard_profile_id,
             group_name = excluded.group_name,
             use_shared_minecraft_folder = excluded.use_shared_minecraft_folder,
@@ -665,7 +665,7 @@ async fn write_profile(
             settings = excluded.settings,
             banner = excluded.banner,
             background = excluded.background,
-            norisk_information = excluded.norisk_information,
+            opfer_information = excluded.opfer_information,
             modpack_info = excluded.modpack_info,
             extra = excluded.extra,
             updated_at = excluded.updated_at
@@ -680,7 +680,7 @@ async fn write_profile(
     .bind(nanos_of(&profile.created))
     .bind(profile.last_played.as_ref().map(nanos_of))
     .bind(tag_of(&profile.state)?)
-    .bind(&profile.selected_norisk_pack_id)
+    .bind(&profile.selected_opfer_pack_id)
     .bind(profile.source_standard_profile_id.map(|v| v.to_string()))
     .bind(&profile.group)
     .bind(profile.use_shared_minecraft_folder as i64)
@@ -691,7 +691,7 @@ async fn write_profile(
     .bind(json_of(&profile.settings)?)
     .bind(profile.banner.as_ref().map(json_of).transpose()?)
     .bind(profile.background.as_ref().map(json_of).transpose()?)
-    .bind(profile.norisk_information.as_ref().map(json_of).transpose()?)
+    .bind(profile.opfer_information.as_ref().map(json_of).transpose()?)
     .bind(profile.modpack_info.as_ref().map(json_of).transpose()?)
     .bind(json_of(&profile.extra)?)
     .bind(Utc::now().timestamp_millis())
@@ -724,14 +724,14 @@ async fn write_profile(
         .await?;
     }
 
-    sqlx::query("DELETE FROM profile_disabled_norisk_mods WHERE profile_id = ?1")
+    sqlx::query("DELETE FROM profile_disabled_opfer_mods WHERE profile_id = ?1")
         .bind(&id)
         .execute(&mut **tx)
         .await?;
 
-    for identifier in &profile.disabled_norisk_mods_detailed {
+    for identifier in &profile.disabled_opfer_mods_detailed {
         sqlx::query(
-            "INSERT OR IGNORE INTO profile_disabled_norisk_mods
+            "INSERT OR IGNORE INTO profile_disabled_opfer_mods
                  (profile_id, pack_id, mod_id, game_version, loader)
              VALUES (?1, ?2, ?3, ?4, ?5)",
         )
@@ -818,7 +818,7 @@ impl ProfileStore {
 
         for table in [
             "profile_sync_packs",
-            "profile_disabled_norisk_mods",
+            "profile_disabled_opfer_mods",
             "profile_mods",
             "profiles",
         ] {
@@ -944,12 +944,12 @@ async fn verify_import(
         }
 
         let disabled_rows =
-            sqlx::query("SELECT * FROM profile_disabled_norisk_mods WHERE profile_id = ?1")
+            sqlx::query("SELECT * FROM profile_disabled_opfer_mods WHERE profile_id = ?1")
                 .bind(profile.id.to_string())
                 .fetch_all(&mut **tx)
                 .await?;
         for row in &disabled_rows {
-            stored.disabled_norisk_mods_detailed.insert(row_to_disabled(row)?.1);
+            stored.disabled_opfer_mods_detailed.insert(row_to_disabled(row)?.1);
         }
 
         if canonical_value(profile)? != canonical_value(&stored)? {

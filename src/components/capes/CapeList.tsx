@@ -10,7 +10,7 @@ import React, {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
-import type { CosmeticCape } from "../../types/noriskCapes";
+import type { CosmeticCape } from "../../types/opferCapes";
 import type { VanillaCape } from "../../types/vanillaCapes";
 import type { SkinVariant } from "../../types/localSkin";
 import { EmptyState } from "../ui/EmptyState";
@@ -32,7 +32,7 @@ import gsap from "gsap";
 import { IconButton } from "../ui/buttons/IconButton";
 import { useCapeFavoritesStore } from "../../store/useCapeFavoritesStore";
 import { useGlobalModal } from "../../hooks/useGlobalModal";
-import type { CapeReviewState } from "../../types/noriskCapes";
+import type { CapeReviewState } from "../../types/opferCapes";
 import { ConfirmUnequipModal } from "./ConfirmUnequipModal";
 import { NO_CAPE_ID } from "./noCape";
 
@@ -774,7 +774,7 @@ export function CapeList({
             const isEquipped = equippedCapeId === capeId;
             return (
               <CapeItemDisplay
-                key={`${isVanilla ? "vanilla" : "norisk"}-${capeId}`}
+                key={`${isVanilla ? "vanilla" : "opfer"}-${capeId}`}
                 cape={cape}
                 imageUrl={imageUrl}
                 isCurrentlyEquipping={isEquippingCapeId === capeId}

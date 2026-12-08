@@ -36,7 +36,7 @@ const useCrashModalStore = create<CrashModalState>((set) => ({
 
         await trackEvent('minecraft_crash', {
           minecraft_version: metadata?.minecraft_version ?? null,
-          nrc_pack: metadata?.norisk_pack ?? null,
+          opc_pack: metadata?.opfer_pack ?? null,
           local_mods: localMods,
           local_mods_total: localModsTotal,
           modloader: metadata?.modloader ?? null,

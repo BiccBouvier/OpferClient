@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify/react";
-import { fetchNewsAndChangelogs } from "../../services/nrc-service";
+import { fetchNewsAndChangelogs } from "../../services/opc-service";
 import { openExternalUrl } from "../../services/tauri-service";
 import type { BlogPost } from "../../types/wordPress";
 import { cn } from "../../lib/utils";

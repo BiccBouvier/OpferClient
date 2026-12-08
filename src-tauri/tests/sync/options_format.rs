@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::sync::model::MergeFormat;
-use noriskclient_launcher_v3_lib::sync::options_format::*;
+use opferclient_launcher_v3_lib::sync::model::MergeFormat;
+use opferclient_launcher_v3_lib::sync::options_format::*;
 
 const MC: char = ':';
 

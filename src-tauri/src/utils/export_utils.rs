@@ -91,7 +91,7 @@ pub(crate) async fn resolve_export_loader_version(
         }
     }
 
-    let config = state.norisk_pack_manager.get_config().await;
+    let config = state.opfer_pack_manager.get_config().await;
     crate::minecraft::modloader::ModloaderFactory::resolve_loader_version(
         profile,
         &profile.game_version,
@@ -365,7 +365,7 @@ pub fn override_zip_path(rel_path: &str) -> Option<String> {
         return None;
     }
 
-    let is_managed_mod = rel_path.starts_with("mods/nrc-") || rel_path.starts_with("custom_mods/");
+    let is_managed_mod = rel_path.starts_with("mods/opc-") || rel_path.starts_with("custom_mods/");
     if is_managed_mod {
         let filename = rel_path.rsplit('/').next()?;
         return Some(format!("{}{}", OVERRIDES_MODS_PREFIX, filename));

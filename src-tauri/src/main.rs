@@ -4,8 +4,8 @@
     windows_subsystem = "windows"
 )]
 
-use noriskclient_launcher_v3_lib::*;
-use noriskclient_launcher_v3_lib::{cli, commands, logging, state, utils};
+use opferclient_launcher_v3_lib::*;
+use opferclient_launcher_v3_lib::{cli, commands, logging, state, utils};
 
 use log::{error, info, trace};
 use std::sync::Arc;
@@ -55,16 +55,16 @@ use commands::profile_command::{
     create_profile, delete_custom_mod, delete_mod_from_profile, delete_profile, delete_world,
     export_profile, get_all_profiles_and_last_played, get_custom_mods, get_local_content,
     get_local_datapacks, get_local_resourcepacks, get_local_shaderpacks, get_log_file_content,
-    get_norisk_packs, get_norisk_packs_resolved, get_profile, get_profile_directory_structure,
+    get_opfer_packs, get_opfer_packs_resolved, get_profile, get_profile_directory_structure,
     get_profile_log_files,
     get_servers_for_profile,
     get_default_memory_max_mb, get_standard_profiles, get_system_ram_mb, get_worlds_for_profile, import_local_mods,
     import_profile, import_world, is_content_installed, is_profile_launching,
     launch_profile, list_profile_backups, list_profile_screenshots, list_profiles, open_profile_folder,
-    open_profile_latest_log, preview_import_pack, refresh_norisk_packs, refresh_standard_versions,
+    open_profile_latest_log, preview_import_pack, refresh_opfer_packs, refresh_standard_versions,
     repair_profile,
     get_profile_store_status, reimport_profiles_from_legacy_json,
-    resolve_loader_version, restore_profile_backup, search_profiles, set_custom_mod_enabled, set_norisk_mod_status,
+    resolve_loader_version, restore_profile_backup, search_profiles, set_custom_mod_enabled, set_opfer_mod_status,
     set_profile_mod_enabled, update_datapack_from_modrinth, update_modrinth_mod_version,
     update_profile, update_resourcepack_from_modrinth, update_shaderpack_from_modrinth,
 };
@@ -83,7 +83,7 @@ use commands::modrinth_commands::{
 };
 
 use commands::file_command::{
-    delete_file, get_icons_for_archives, get_icons_for_norisk_mods, list_all_mc_logs,
+    delete_file, get_icons_for_archives, get_icons_for_opfer_mods, list_all_mc_logs,
     list_crash_reports, list_launcher_logs, list_process_logs, open_file, open_file_directory,
     read_file_bytes,
     set_file_enabled,
@@ -123,8 +123,8 @@ use commands::vanilla_cape_command::{
 // Import Assets commands
 use commands::assets_command::get_or_download_asset_model;
 
-// Import NRC commands
-use commands::nrc_commands::{check_update_available_command, download_and_install_update_command, get_news_and_changelogs_command};
+// Import OPC commands
+use commands::opc_commands::{check_update_available_command, download_and_install_update_command, get_news_and_changelogs_command};
 
 // Import Content commands
 use commands::content_command::{
@@ -161,15 +161,15 @@ async fn main() {
         eprintln!("FEHLER: Logging konnte nicht initialisiert werden: {}", e);
     }
 
-    info!("Starting NoRiskClient Launcher...");
+    info!("Starting Opferclient Launcher...");
 
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             let logged_args: Vec<String> = argv
                 .iter()
                 .map(|a| match url::Url::parse(a) {
-                    Ok(u) if u.scheme() == "norisk" => {
-                        format!("norisk://{}{} (query hidden)", u.host_str().unwrap_or_default(), u.path())
+                    Ok(u) if u.scheme() == "opfer" => {
+                        format!("opfer://{}{} (query hidden)", u.host_str().unwrap_or_default(), u.path())
                     }
                     _ => a.clone(),
                 })
@@ -264,7 +264,7 @@ async fn main() {
             }
             // --- End Deep Link Setup ---
 
-            // --- Handle .noriskpack file opening on initial startup (all platforms) ---
+            // --- Handle .opferpack file opening on initial startup (all platforms) ---
             // The single-instance plugin does not handle the *very first* launch with arguments.
             // We still need to check std::env::args() here for that first launch.
             /*info!("Checking for startup file arguments...");
@@ -272,11 +272,11 @@ async fn main() {
             if startup_args.len() > 1 { // args[0] is exe path, check if there are more
                 let handle_clone = app_handle.clone();
                 tauri::async_runtime::spawn(async move {
-                    // Pass all startup_args; handle_noriskpack_file_paths will skip the exe path if needed
-                    norisk_packs::handle_noriskpack_file_paths(&handle_clone, startup_args).await;
+                    // Pass all startup_args; handle_opferpack_file_paths will skip the exe path if needed
+                    opfer_packs::handle_opferpack_file_paths(&handle_clone, startup_args).await;
                 });
             }*/
-            // --- End .noriskpack handling on startup ---
+            // --- End .opferpack handling on startup ---
 
             // Task for State Init and Updater Window
             let state_init_app_handle = app_handle.clone();
@@ -445,7 +445,7 @@ async fn main() {
                                 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
                                 let _ = state_init_app_handle
                                     .dialog()
-                                    .message("The NoRisk Launcher encountered a critical error.\n\n\
+                                    .message("The Opfer Launcher encountered a critical error.\n\n\
                                         Please join our Discord for support:\n\
                                         https://opferchat.com")
                                     .kind(MessageDialogKind::Error)
@@ -464,7 +464,7 @@ async fn main() {
                         use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
                         let _ = state_init_app_handle
                             .dialog()
-                            .message("The NoRisk Launcher encountered a critical error.\n\n\
+                            .message("The Opfer Launcher encountered a critical error.\n\n\
                                 Please join our Discord for support:\n\
                                 https://opferchat.com")
                             .kind(MessageDialogKind::Error)
@@ -569,9 +569,9 @@ async fn main() {
             get_icons_for_archives,
             set_profile_mod_enabled,
             delete_mod_from_profile,
-            get_norisk_packs,
-            get_norisk_packs_resolved,
-            set_norisk_mod_status,
+            get_opfer_packs,
+            get_opfer_packs_resolved,
+            set_opfer_mod_status,
             update_modrinth_mod_version,
             get_all_modrinth_versions_for_contexts,
             get_process_log_cursor,
@@ -595,7 +595,7 @@ async fn main() {
             get_quilt_loader_versions,
             set_file_enabled,
             delete_file,
-            get_icons_for_norisk_mods,
+            get_icons_for_opfer_mods,
             open_file_directory,
             download_and_install_modrinth_modpack,
             get_standard_profiles,
@@ -640,7 +640,7 @@ async fn main() {
             unequip_cape,
             add_favorite_cape,
             remove_favorite_cape,
-            refresh_norisk_packs,
+            refresh_opfer_packs,
             refresh_standard_versions,
             is_content_installed,
             batch_check_content_installed,
@@ -703,16 +703,16 @@ async fn main() {
             commands::applixir_command::afk_shop_purchase,
             commands::applixir_command::afk_daily_state,
             commands::applixir_command::afk_daily_claim,
-            commands::nrc_commands::discord_auth_link,
-            commands::nrc_commands::discord_auth_status,
-            commands::nrc_commands::discord_auth_unlink,
-            commands::nrc_commands::github_auth_link,
-            commands::nrc_commands::github_auth_status,
-            commands::nrc_commands::github_auth_unlink,
-            commands::nrc_commands::check_crash_log_command,
+            commands::opc_commands::discord_auth_link,
+            commands::opc_commands::discord_auth_status,
+            commands::opc_commands::discord_auth_unlink,
+            commands::opc_commands::github_auth_link,
+            commands::opc_commands::github_auth_status,
+            commands::opc_commands::github_auth_unlink,
+            commands::opc_commands::check_crash_log_command,
             commands::crash_fix_command::apply_crash_fix,
             commands::crash_fix_command::revert_crash_fix,
-            commands::nrc_commands::log_message_command,
+            commands::opc_commands::log_message_command,
             commands::flagsmith_commands::set_blocked_mods_config,
             commands::flagsmith_commands::get_blocked_mods_config,
             commands::flagsmith_commands::is_filename_blocked,
@@ -731,15 +731,15 @@ async fn main() {
             commands::permission_commands::get_cached_permissions,
             commands::permission_commands::has_permission,
             commands::permission_commands::get_granted_permissions,
-            commands::nrc_commands::get_mobile_app_token,
-            commands::nrc_commands::reset_mobile_app_token,
-            commands::nrc_commands::get_advent_calendar_command,
-            commands::nrc_commands::claim_advent_calendar_day_command,
-            commands::nrc_commands::get_unique_players_24h_command,
-            commands::nrc_commands::get_referral_info,
-            commands::nrc_commands::get_notifications,
-            commands::nrc_commands::mark_all_notifications_read,
-            commands::nrc_commands::mark_notification_read,
+            commands::opc_commands::get_mobile_app_token,
+            commands::opc_commands::reset_mobile_app_token,
+            commands::opc_commands::get_advent_calendar_command,
+            commands::opc_commands::claim_advent_calendar_day_command,
+            commands::opc_commands::get_unique_players_24h_command,
+            commands::opc_commands::get_referral_info,
+            commands::opc_commands::get_notifications,
+            commands::opc_commands::mark_all_notifications_read,
+            commands::opc_commands::mark_notification_read,
             get_capes_by_hashes,
             get_owned_vanilla_capes,
             get_currently_equipped_vanilla_cape,

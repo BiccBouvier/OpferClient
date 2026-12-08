@@ -181,9 +181,9 @@ pub async fn copy_contents(request: CopyContentsRequest) -> Result<CopyContentsR
             "Source and target profile are the same".to_string(),
         ));
     }
-    if request.content_type == ContentType::NoRiskMod {
+    if request.content_type == ContentType::OpferMod {
         return Err(AppError::Other(
-            "NoRisk mods come from the pack and cannot be copied".to_string(),
+            "Opfer mods come from the pack and cannot be copied".to_string(),
         ));
     }
 

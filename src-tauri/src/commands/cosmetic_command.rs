@@ -16,7 +16,7 @@ use rand::seq::SliceRandom;
 use serde::Serialize;
 use serde_json::Value;
 
-const PACK_ID: &str = "norisk-prod";
+const PACK_ID: &str = "opfer-prod";
 const ZERO_UUID: &str = "00000000-0000-0000-0000-000000000000";
 
 #[tauri::command]

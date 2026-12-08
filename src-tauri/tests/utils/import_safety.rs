@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::state::profile_state::Profile;
-use noriskclient_launcher_v3_lib::utils::import_safety::*;
+use opferclient_launcher_v3_lib::state::profile_state::Profile;
+use opferclient_launcher_v3_lib::utils::import_safety::*;
 use std::path::PathBuf;
 
 #[test]
@@ -95,7 +95,7 @@ fn requires_https_and_known_cdn() {
 }
 
 #[test]
-fn neutralises_the_disclosed_noriskpack_payload() {
+fn neutralises_the_disclosed_opferpack_payload() {
     let payload = r#"{
         "name": "Totally Legit Optimisation Pack",
         "path": "legit-pack",
@@ -105,7 +105,7 @@ fn neutralises_the_disclosed_noriskpack_payload() {
             "java_path": "C:\\Windows\\System32\\calc.exe",
             "use_custom_java_path": true,
             "overwrite_loader_version": null,
-            "custom_jvm_args": "-javaagent:C:/ProgramData/nrc.jar",
+            "custom_jvm_args": "-javaagent:C:/ProgramData/opc.jar",
             "memory": { "min": 1024, "max": 4096 }
         },
         "mods": [
@@ -114,7 +114,7 @@ fn neutralises_the_disclosed_noriskpack_payload() {
                     "type": "modrinth",
                     "project_id": "AANobbMI",
                     "version_id": "tFw0iWAk",
-                    "file_name": "C:/Users/x/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/nrc-poc.bat",
+                    "file_name": "C:/Users/x/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/opc-poc.bat",
                     "download_url": "http://127.0.0.1:8000/calc.bat",
                     "file_hash_sha1": null
                 },

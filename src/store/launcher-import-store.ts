@@ -32,7 +32,7 @@ export const useLauncherImportPrefs = create<LauncherImportPrefs>()(
         set({ manualPaths: get().manualPaths.filter((entry) => entry !== path) }),
       dismissBanner: () => set({ bannerDismissed: true }),
     }),
-    { name: "norisk-launcher-import" },
+    { name: "opfer-launcher-import" },
   ),
 );
 

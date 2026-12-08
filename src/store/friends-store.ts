@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { invoke } from '@tauri-apps/api/core';
-import { translateApiError } from '../utils/nrc-error-translations';
+import { translateApiError } from '../utils/opc-error-translations';
 
 export type OnlineState = 'ONLINE' | 'OFFLINE' | 'AFK' | 'BUSY' | 'INVISIBLE';
 

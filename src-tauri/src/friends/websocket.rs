@@ -2,7 +2,7 @@ use crate::error::{AppError, Result};
 use crate::friends::models::{
     ChatMessage, FriendOnlineEvent, OnlineStateChangeEvent, UserTypingEvent,
 };
-use crate::minecraft::api::norisk_api::NoRiskApi;
+use crate::minecraft::api::opfer_api::OpferApi;
 use futures_util::{SinkExt, StreamExt};
 use log::error;
 use std::sync::Arc;
@@ -50,7 +50,7 @@ impl FriendsWebSocket {
         token: String,
         is_experimental: bool,
     ) -> Result<()> {
-        // Opferclient: Die Freunde-Verbindung lief über NoRisk-Server und ist abgeschaltet.
+        // Opferclient: Die Freunde-Verbindung lief über Opfer-Server und ist abgeschaltet.
         if true {
             let _ = (&app_handle, &uuid, &username, &token, is_experimental);
             return Ok(());
@@ -70,7 +70,7 @@ impl FriendsWebSocket {
             let max_reconnect_delay = Duration::from_secs(60);
 
             loop {
-                let base_url = NoRiskApi::get_api_base(is_experimental);
+                let base_url = OpferApi::get_api_base(is_experimental);
                 let ws_url = base_url
                     .replace("https://", "wss://")
                     .replace("http://", "ws://");
@@ -179,31 +179,31 @@ impl FriendsWebSocket {
         };
 
         match channel {
-            "nrc_friends:friend_online" => {
+            "opc_friends:friend_online" => {
                 if let Ok(event) = serde_json::from_value::<FriendOnlineEvent>(payload.clone()) {
                     let _ = app.emit("friends:friend_online", event);
                 } else {
                     let _ = app.emit("friends:friend_online", payload);
                 }
             }
-            "nrc_friends:friend_offline" => {
+            "opc_friends:friend_offline" => {
                 if let Ok(event) = serde_json::from_value::<FriendOnlineEvent>(payload.clone()) {
                     let _ = app.emit("friends:friend_offline", event);
                 } else {
                     let _ = app.emit("friends:friend_offline", payload);
                 }
             }
-            "nrc_friends:friend_changed_online_state" => {
+            "opc_friends:friend_changed_online_state" => {
                 if let Ok(event) = serde_json::from_value::<OnlineStateChangeEvent>(payload.clone()) {
                     let _ = app.emit("friends:status_changed", event);
                 } else {
                     let _ = app.emit("friends:status_changed", payload);
                 }
             }
-            "nrc_friends:friend_request" => {
+            "opc_friends:friend_request" => {
                 let _ = app.emit("friends:request_received", payload);
             }
-            "nrc_friends:server_change" => {
+            "opc_friends:server_change" => {
                 let _ = app.emit("friends:server_changed", payload);
             }
             "messaging:message_received" => {

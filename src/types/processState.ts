@@ -28,7 +28,7 @@ export interface ProcessMetadata {
   minecraft_version?: string | null;
   modloader?: string | null;
   modloader_version?: string | null;
-  norisk_pack?: string | null;
+  opfer_pack?: string | null;
   profile_name?: string | null;
   profile_image_url?: string | null;
   memory_max_mb: number; // u32 - Max RAM allocated for the process
@@ -60,7 +60,7 @@ export interface CrashModInfo {
   version?: string | null;
   source?: string | null;
   enabled: boolean;
-  norisk: boolean;
+  opfer: boolean;
   resolution?: ModResolutionStatus;
   in_launch_set?: boolean | null;
   filename?: string | null;

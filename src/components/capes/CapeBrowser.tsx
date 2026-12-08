@@ -16,7 +16,7 @@ import type {
   CosmeticCape,
   GetPlayerCapesPayloadOptions,
   PaginationInfo,
-} from "../../types/noriskCapes";
+} from "../../types/opferCapes";
 import { CapeList } from "./CapeList";
 import { NO_CAPE_ID, createNoCapePlaceholder } from "./noCape";
 import type { CapeFiltersData } from "./CapeFilters";
@@ -40,7 +40,7 @@ import { UploadCapeModal } from "./UploadCapeModal";
 import { ConfirmDeletionModal } from "./ConfirmDeletionModal";
 import { CapeGuidelinesModal } from "./CapeGuidelinesModal";
 import { isCapeInReview } from "../../utils/cape-error-translations";
-import { translateApiError } from "../../utils/nrc-error-translations";
+import { translateApiError } from "../../utils/opc-error-translations";
 import { getLauncherConfig } from "../../services/launcher-config-service";
 
 const PAGE_SIZE = 20;
@@ -127,7 +127,7 @@ export function CapeBrowser(): JSX.Element {
     if (filters.showVanillaOnly) {
       return equippedCape?.id || NO_CAPE_ID;
     }
-    // For NoRisk capes, we don't have equipped state yet
+    // For Opfer capes, we don't have equipped state yet
     return null;
   }, [filters.showVanillaOnly, equippedCape]);
 
@@ -161,7 +161,7 @@ export function CapeBrowser(): JSX.Element {
       return [noCapeOption, ...filteredCapes];
     }
 
-    // When searching NoRisk capes, always show search results from allCapes
+    // When searching Opfer capes, always show search results from allCapes
     if (searchQuery && searchQuery.trim() !== "") {
       return allCapes;
     }

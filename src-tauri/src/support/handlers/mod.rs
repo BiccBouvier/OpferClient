@@ -1,7 +1,7 @@
 pub mod logs;
 pub mod mc_settings;
 pub mod mod_list;
-pub mod nrc_profile;
+pub mod opc_profile;
 pub mod profile_summary;
 pub mod switch_pack;
 pub mod system_info;
@@ -86,7 +86,7 @@ pub async fn resolved_loader_version(state: &State, profile: &Profile) -> Option
     if profile.loader == ModLoader::Vanilla {
         return None;
     }
-    let pack_config = state.norisk_pack_manager.get_config().await;
+    let pack_config = state.opfer_pack_manager.get_config().await;
     ModloaderFactory::resolve_loader_version(profile, &profile.game_version, Some(&pack_config))
         .await
         .version
@@ -95,7 +95,7 @@ pub async fn resolved_loader_version(state: &State, profile: &Profile) -> Option
 
 fn lock_reason(profile: &Profile, vanilla_reason: &'static str) -> Option<&'static str> {
     if profile.is_standard_version {
-        return Some("profile_locked: standard NoRisk profiles are managed by the launcher");
+        return Some("profile_locked: standard Opfer profiles are managed by the launcher");
     }
     (profile.loader == ModLoader::Vanilla).then_some(vanilla_reason)
 }

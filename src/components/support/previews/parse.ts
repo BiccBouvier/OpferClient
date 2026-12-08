@@ -47,7 +47,7 @@ export function optionValue(item: PreparedItem, key: string): string | null {
   return line ? str(line.slice(prefix.length).trim()) : null;
 }
 
-export function countNrcModules(item: PreparedItem): { count: number; on: number } | null {
+export function countOpcModules(item: PreparedItem): { count: number; on: number } | null {
   const modules = itemData(item)?.modules;
   if (!Array.isArray(modules)) return null;
   const on = modules.filter((entry) => {

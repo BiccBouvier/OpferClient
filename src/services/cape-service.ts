@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { CapesBrowseResponse, BrowseCapesOptions, GetPlayerCapesPayloadOptions, CosmeticCape, OwnedCapesResponse } from '../types/noriskCapes';
+import type { CapesBrowseResponse, BrowseCapesOptions, GetPlayerCapesPayloadOptions, CosmeticCape, OwnedCapesResponse } from '../types/opferCapes';
 import type { MinecraftProfile } from '../types/minecraft';
 import { invalidateEquippedCosmetics } from './cosmetic-cache';
 
@@ -48,18 +48,18 @@ export const getPlayerCapes = (
  * Equip a specific cape for a player
  * 
  * @param capeHash Hash of the cape to equip
- * @param noriskToken Optional NoRisk token
+ * @param opferToken Optional Opfer token
  * @param playerUuid Optional UUID of the player (defaults to active account)
  * @returns A promise that resolves when the cape is equipped
  */
 export const equipCape = async (
   capeHash: string,
-  noriskToken?: string,
+  opferToken?: string,
   playerUuid?: string
 ): Promise<void> => {
   await invoke('equip_cape', {
      capeHash,
-     noriskToken,
+     opferToken,
      playerUuid
   });
   invalidateEquippedCosmetics();
@@ -69,19 +69,19 @@ export const equipCape = async (
  * Delete a specific cape owned by the player
  * 
  * @param capeHash Hash of the cape to delete
- * @param noriskToken Optional NoRisk token
+ * @param opferToken Optional Opfer token
  * @param playerUuid Optional UUID of the player (defaults to active account)
  * @returns A promise that resolves when the cape is deleted
  */
 export const deleteCape = (
   capeHash: string,
-  noriskToken?: string,
+  opferToken?: string,
   playerUuid?: string,
   reason?: string
 ): Promise<void> => {
   return invoke('delete_cape', {
     capeHash,
-    noriskToken,
+    opferToken,
     playerUuid,
     reason
   });
@@ -102,18 +102,18 @@ export interface CapeUploadResponse {
  * Upload a new cape image for the active player
  *
  * @param imagePath Path to the cape image file (PNG)
- * @param noriskToken Optional NoRisk token
+ * @param opferToken Optional Opfer token
  * @param playerUuid Optional UUID of the player (defaults to active account)
  * @returns A promise that resolves to the cape upload response with hash
  */
 export const uploadCape = (
   imagePath: string,
-  noriskToken?: string,
+  opferToken?: string,
   playerUuid?: string
 ): Promise<CapeUploadResponse> => {
   return invoke('upload_cape', {
     imagePath,
-    noriskToken,
+    opferToken,
     playerUuid
   });
 };
@@ -121,16 +121,16 @@ export const uploadCape = (
 /**
  * Unequip the currently equipped cape for the active player
  * 
- * @param noriskToken Optional NoRisk token
+ * @param opferToken Optional Opfer token
  * @param playerUuid Optional UUID of the player (defaults to active account)
  * @returns A promise that resolves when the cape is unequipped
  */
 export const unequipCape = async (
-  noriskToken?: string,
+  opferToken?: string,
   playerUuid?: string
 ): Promise<void> => {
   await invoke('unequip_cape', {
-    noriskToken,
+    opferToken,
     playerUuid
   });
   invalidateEquippedCosmetics();
@@ -164,9 +164,9 @@ export const getPlayerProfileByUuidOrName = (nameOrUuidQuery: string): Promise<M
  */
 export const addFavoriteCape = (
   capeHash: string,
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<string[]> => {
-  return invoke('add_favorite_cape', { capeHash, noriskToken });
+  return invoke('add_favorite_cape', { capeHash, opferToken });
 };
 
 /**
@@ -175,9 +175,9 @@ export const addFavoriteCape = (
  */
 export const removeFavoriteCape = (
   capeHash: string,
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<string[]> => {
-  return invoke('remove_favorite_cape', { capeHash, noriskToken });
+  return invoke('remove_favorite_cape', { capeHash, opferToken });
 };
 
 /**
@@ -187,12 +187,12 @@ export const removeFavoriteCape = (
 export const setCapeFavorite = async (
   capeHash: string,
   favorite: boolean,
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<string[]> => {
   if (favorite) {
-    return addFavoriteCape(capeHash, noriskToken);
+    return addFavoriteCape(capeHash, opferToken);
   }
-  return removeFavoriteCape(capeHash, noriskToken);
+  return removeFavoriteCape(capeHash, opferToken);
 };
 
 /**
@@ -201,9 +201,9 @@ export const setCapeFavorite = async (
 export const toggleCapeFavorite = async (
   capeHash: string,
   isCurrentlyFavorite: boolean,
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<string[]> => {
-  return setCapeFavorite(capeHash, !isCurrentlyFavorite, noriskToken);
+  return setCapeFavorite(capeHash, !isCurrentlyFavorite, opferToken);
 }; 
 
 /**
@@ -211,15 +211,15 @@ export const toggleCapeFavorite = async (
  */
 export const getCapesByHashes = (
   hashes: string[],
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<CosmeticCape[]> => {
-  return invoke('get_capes_by_hashes', { hashes, noriskToken });
+  return invoke('get_capes_by_hashes', { hashes, opferToken });
 };
 
 export const getOwnedCapesList = (
   page?: number,
   limit?: number,
-  noriskToken?: string,
+  opferToken?: string,
 ): Promise<OwnedCapesResponse> => {
-  return invoke('get_owned_capes_list', { page, limit, noriskToken });
+  return invoke('get_owned_capes_list', { page, limit, opferToken });
 };

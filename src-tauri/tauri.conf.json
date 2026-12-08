@@ -58,7 +58,7 @@
             {
               "name": "pack",
               "takesValue": true,
-              "description": "Override NoRisk pack id"
+              "description": "Override Opfer pack id"
             },
             {
               "name": "world",
@@ -158,7 +158,7 @@
             {
               "name": "pack",
               "takesValue": true,
-              "description": "Optional NoRisk pack id"
+              "description": "Optional Opfer pack id"
             },
             {
               "name": "name",
@@ -342,7 +342,7 @@
     "createUpdaterArtifacts": false,
     "publisher": "Opferchat",
     "shortDescription": "Opferclient – Minecraft-Launcher im OpferChat-Look",
-    "copyright": "GPL-3.0 – basiert auf dem NoRisk Client Launcher"
+    "copyright": "GPL-3.0 – basiert auf dem Opfer Client Launcher"
   },
   "mainBinaryName": "Opferclient"
 }

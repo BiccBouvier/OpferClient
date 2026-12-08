@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::integrations::lenient::*;
+use opferclient_launcher_v3_lib::integrations::lenient::*;
 use serde::Deserialize;
 
 #[derive(Deserialize, Debug, PartialEq)]

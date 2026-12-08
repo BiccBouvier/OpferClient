@@ -26,7 +26,7 @@ struct ProfileSummary {
     #[serde(skip_serializing_if = "Option::is_none")]
     loader_version: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    norisk_pack: Option<String>,
+    opfer_pack: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     java_version: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -118,7 +118,7 @@ impl SupportItemHandler for ProfileSummaryHandler {
             minecraft_version: profile.game_version.clone(),
             loader: profile.loader.as_str().to_string(),
             loader_version: resolved_loader_version(&state, profile).await,
-            norisk_pack: profile.effective_norisk_pack_id().await,
+            opfer_pack: profile.effective_opfer_pack_id().await,
             java_version: java.version,
             java_vendor: java.vendor,
             memory_max_mb,

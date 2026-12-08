@@ -6,9 +6,9 @@ mod registry;
 mod service;
 mod types;
 
-use noriskclient_launcher_v3_lib::state::profile_state::Profile;
-use noriskclient_launcher_v3_lib::support::handler::SupportContext;
-use noriskclient_launcher_v3_lib::support::normalize_code;
+use opferclient_launcher_v3_lib::state::profile_state::Profile;
+use opferclient_launcher_v3_lib::support::handler::SupportContext;
+use opferclient_launcher_v3_lib::support::normalize_code;
 use std::path::{Path, PathBuf};
 
 pub fn test_ctx(instance: &Path, file_byte_budget: u64) -> SupportContext {
@@ -28,7 +28,7 @@ pub fn test_ctx(instance: &Path, file_byte_budget: u64) -> SupportContext {
 
 pub fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
-        "nrc-support-test-{}-{}",
+        "opc-support-test-{}-{}",
         name,
         uuid::Uuid::new_v4()
     ));

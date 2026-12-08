@@ -27,7 +27,7 @@ export function AppearanceTab() {
 
   return (
     <div className="space-y-6">
-      {/* Opferclient: keine NoRisk-Themes, keine Hintergrund-Effekte, kein Schnee */}
+      {/* Opferclient: keine Opfer-Themes, keine Hintergrund-Effekte, kein Schnee */}
       <SettingsSection
         id="settings-section-font"
         title={t("settings.font.title")}

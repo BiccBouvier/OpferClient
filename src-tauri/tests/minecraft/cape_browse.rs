@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::minecraft::api::cape_api::{legacy_next, legacy_page};
+use opferclient_launcher_v3_lib::minecraft::api::cape_api::{legacy_next, legacy_page};
 
 #[test]
 fn a_legacy_bookmark_names_the_old_route_page() {

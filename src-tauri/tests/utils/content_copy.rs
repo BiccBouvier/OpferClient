@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::state::profile_state::{Mod, Profile};
-use noriskclient_launcher_v3_lib::utils::content_copy::*;
+use opferclient_launcher_v3_lib::state::profile_state::{Mod, Profile};
+use opferclient_launcher_v3_lib::utils::content_copy::*;
 use std::path::Path;
 use std::sync::Arc;
 use tokio::sync::Semaphore;

@@ -175,7 +175,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
           </div>
         );
 
-      case "NrcPlus":
+      case "OpcPlus":
         return (
           <div className="flex flex-col items-center gap-4">
             <div
@@ -193,7 +193,7 @@ function RewardDisplay({ reward, shopItemName, shopItemModelUrl }: { reward: Rew
             </div>
             <div className="text-center">
               <p className="font-minecraft text-xl text-white mb-1">
-                NoRisk Plus
+                Opfer Plus
               </p>
               <p className="font-minecraft text-white/60 text-sm">
                 {Math.floor(reward.duration / (1000 * 60 * 60 * 24))} days

@@ -18,7 +18,7 @@ pub struct BrowseCapesPayload {
     filter_has_elytra: Option<bool>,
     filter_creator: Option<String>,
     time_frame: Option<String>,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     request_uuid: Option<String>,
 }
 
@@ -47,16 +47,16 @@ pub async fn browse_capes(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    // Get the NoRisk token: prioritize passed token, otherwise get from active account
-    let token_to_use = match payload.norisk_token {
+    // Get the Opfer token: prioritize passed token, otherwise get from active account
+    let token_to_use = match payload.opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -127,7 +127,7 @@ pub async fn browse_capes(
 #[derive(Deserialize, Debug)]
 pub struct GetPlayerCapesPayload {
     pub player_identifier: String,
-    pub norisk_token: Option<String>,
+    pub opfer_token: Option<String>,
     pub request_uuid: Option<String>,
 }
 
@@ -136,7 +136,7 @@ pub struct GetPlayerCapesPayload {
 /// Parameters:
 /// - player_identifier: UUID or username of the player
 /// - request_uuid: UUID for tracking the request (optional)
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 #[tauri::command]
 pub async fn get_player_capes(
     payload: GetPlayerCapesPayload,
@@ -198,18 +198,18 @@ pub async fn get_player_capes(
         player_uuid_to_use
     );
 
-    let token_to_use = match payload.norisk_token {
+    let token_to_use = match payload.opfer_token {
         Some(token) => {
-            debug!("[CMD get_player_capes] Using norisk_token from payload.");
+            debug!("[CMD get_player_capes] Using opfer_token from payload.");
             token
         }
         None => {
-            debug!("[CMD get_player_capes] No norisk_token in payload, attempting to use token from active account.");
+            debug!("[CMD get_player_capes] No opfer_token in payload, attempting to use token from active account.");
             let acc = active_account_opt.as_ref().ok_or_else(|| {
-                error!("[CMD get_player_capes] NoRisk token required (neither in payload nor from active account).");
+                error!("[CMD get_player_capes] Opfer token required (neither in payload nor from active account).");
                 CommandError::from(AppError::NoCredentialsError)
             })?;
-            acc.norisk_credentials.get_token_for_mode(is_experimental)?
+            acc.opfer_credentials.get_token_for_mode(is_experimental)?
         }
     };
     debug!(
@@ -269,7 +269,7 @@ pub async fn get_player_capes(
 pub async fn get_owned_capes_list(
     page: Option<u32>,
     limit: Option<u32>,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
 ) -> Result<HashMap<String, Vec<CosmeticCape>>, CommandError> {
     debug!("Command called: get_owned_capes_list");
 
@@ -282,10 +282,10 @@ pub async fn get_owned_capes_list(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    let token_to_use = match norisk_token {
+    let token_to_use = match opfer_token {
         Some(token) => token,
         None => active_account
-            .norisk_credentials
+            .opfer_credentials
             .get_token_for_mode(is_experimental)?,
     };
 
@@ -304,12 +304,12 @@ pub async fn get_owned_capes_list(
 ///
 /// Parameters:
 /// - cape_hash: Hash of the cape to equip
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 /// - player_uuid: Optional UUID of the player (defaults to active account)
 #[tauri::command]
 pub async fn equip_cape(
     cape_hash: String,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     player_uuid: Option<Uuid>,
 ) -> Result<(), CommandError> {
     debug!(
@@ -331,16 +331,16 @@ pub async fn equip_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    // Get the NoRisk token: prioritize passed token, otherwise get from active account
-    let token_to_use = match norisk_token {
+    // Get the Opfer token: prioritize passed token, otherwise get from active account
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -389,11 +389,11 @@ pub async fn equip_cape(
 ///
 /// Parameters:
 /// - cape_hash: Hash of the cape to favorite
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 #[tauri::command]
 pub async fn add_favorite_cape(
     cape_hash: String,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
 ) -> Result<Vec<String>, CommandError> {
     debug!(
         "Command called: add_favorite_cape for cape_hash: {}",
@@ -410,15 +410,15 @@ pub async fn add_favorite_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    let token_to_use = match norisk_token {
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -438,7 +438,7 @@ pub async fn add_favorite_cape(
 #[tauri::command]
 pub async fn get_capes_by_hashes(
     hashes: Vec<String>,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
 ) -> Result<Vec<CosmeticCape>, CommandError> {
     debug!(
         "Command called: get_capes_by_hashes (count={})",
@@ -455,15 +455,15 @@ pub async fn get_capes_by_hashes(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    let token_to_use = match norisk_token {
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -483,11 +483,11 @@ pub async fn get_capes_by_hashes(
 ///
 /// Parameters:
 /// - cape_hash: Hash of the cape to remove from favorites
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 #[tauri::command]
 pub async fn remove_favorite_cape(
     cape_hash: String,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
 ) -> Result<Vec<String>, CommandError> {
     debug!(
         "Command called: remove_favorite_cape for cape_hash: {}",
@@ -504,15 +504,15 @@ pub async fn remove_favorite_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    let token_to_use = match norisk_token {
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -543,7 +543,7 @@ pub async fn check_is_moderator() -> Result<bool, CommandError> {
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
     let token = active_account
-        .norisk_credentials
+        .opfer_credentials
         .get_token_for_mode(is_experimental)?;
 
     CapeApi::check_is_moderator(&token, is_experimental)
@@ -558,13 +558,13 @@ pub async fn check_is_moderator() -> Result<bool, CommandError> {
 ///
 /// Parameters:
 /// - cape_hash: Hash of the cape to delete
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 /// - player_uuid: Optional UUID of the player (defaults to active account)
 /// - reason: Optional reason for deletion (used by moderators)
 #[tauri::command]
 pub async fn delete_cape(
     cape_hash: String,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     player_uuid: Option<Uuid>,
     reason: Option<String>,
 ) -> Result<(), CommandError> {
@@ -587,16 +587,16 @@ pub async fn delete_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    // Get the NoRisk token: prioritize passed token, otherwise get from active account
-    let token_to_use = match norisk_token {
+    // Get the Opfer token: prioritize passed token, otherwise get from active account
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -639,12 +639,12 @@ pub async fn delete_cape(
 ///
 /// Parameters:
 /// - image_path: Path to the cape image file (PNG)
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 /// - player_uuid: Optional UUID of the player (defaults to active account)
 #[tauri::command]
 pub async fn upload_cape(
     image_path: String,
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     player_uuid: Option<Uuid>,
 ) -> Result<CapeUploadResponse, CommandError> {
     debug!(
@@ -666,16 +666,16 @@ pub async fn upload_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    // Get the NoRisk token: prioritize passed token, otherwise get from active account
-    let token_to_use = match norisk_token {
+    // Get the Opfer token: prioritize passed token, otherwise get from active account
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -721,11 +721,11 @@ pub async fn upload_cape(
 /// Unequip the currently equipped cape for the active player
 ///
 /// Parameters:
-/// - norisk_token: Optional NoRisk token
+/// - opfer_token: Optional Opfer token
 /// - player_uuid: Optional UUID of the player (defaults to active account)
 #[tauri::command]
 pub async fn unequip_cape(
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     player_uuid: Option<Uuid>,
 ) -> Result<(), CommandError> {
     debug!(
@@ -747,16 +747,16 @@ pub async fn unequip_cape(
         .await?
         .ok_or_else(|| CommandError::from(AppError::NoCredentialsError))?;
 
-    // Get the NoRisk token: prioritize passed token, otherwise get from active account
-    let token_to_use = match norisk_token {
+    // Get the Opfer token: prioritize passed token, otherwise get from active account
+    let token_to_use = match opfer_token {
         Some(token) => {
-            debug!("Using provided NoRisk token.");
+            debug!("Using provided Opfer token.");
             token
         }
         None => {
             debug!("No token provided, retrieving from active account.");
             active_account
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental)?
         }
     };
@@ -834,7 +834,7 @@ pub async fn download_template_and_open_explorer(
 
     debug!("Downloads directory: {:?}", downloads_dir);
 
-    let download_name = if with_elytra { "nrc_cape_template.png" } else { "nrc_cape_template_no_elytra.png" };
+    let download_name = if with_elytra { "opc_cape_template.png" } else { "opc_cape_template_no_elytra.png" };
     let file_path = downloads_dir.join(download_name);
     let file_path_str = file_path.to_string_lossy().to_string();
 

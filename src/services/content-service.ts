@@ -36,7 +36,7 @@ export async function uninstallContentFromProfile(
  */
 export interface BatchToggleResult {
   mods_changed: number;
-  norisk_changed: number;
+  opfer_changed: number;
   files_changed: number;
   failed: number;
 }

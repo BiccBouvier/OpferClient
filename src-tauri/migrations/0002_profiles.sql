@@ -9,7 +9,7 @@ CREATE TABLE profiles (
     created                     INTEGER NOT NULL,
     last_played                 INTEGER NULL,
     state                       TEXT    NOT NULL DEFAULT 'not_installed',
-    selected_norisk_pack_id     TEXT    NULL,
+    selected_opfer_pack_id     TEXT    NULL,
     source_standard_profile_id  TEXT    NULL,
     group_name                  TEXT    NULL,
     use_shared_minecraft_folder INTEGER NOT NULL DEFAULT 0,
@@ -21,7 +21,7 @@ CREATE TABLE profiles (
     settings                    TEXT    NOT NULL DEFAULT '{}',
     banner                      TEXT    NULL,
     background                  TEXT    NULL,
-    norisk_information          TEXT    NULL,
+    opfer_information          TEXT    NULL,
     modpack_info                TEXT    NULL,
 
     extra                       TEXT    NOT NULL DEFAULT '{}',
@@ -63,7 +63,7 @@ CREATE INDEX profile_mods_profile_idx ON profile_mods (profile_id, ordinal);
 CREATE INDEX profile_mods_project_idx
     ON profile_mods (source_type, project_id) WHERE project_id IS NOT NULL;
 
-CREATE TABLE profile_disabled_norisk_mods (
+CREATE TABLE profile_disabled_opfer_mods (
     profile_id   TEXT NOT NULL,
     pack_id      TEXT NOT NULL,
     mod_id       TEXT NOT NULL,

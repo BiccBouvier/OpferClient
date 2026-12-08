@@ -3,7 +3,7 @@ use crate::{
     minecraft::dto::afkpoints::{
         AfkShopCatalogResponse, AfkShopPurchaseRequest, AfkShopPurchaseResponse,
     },
-    utils::http_client::{nrc_delete, nrc_get, nrc_post, nrc_put},
+    utils::http_client::{opc_delete, opc_get, opc_post, opc_put},
 };
 use log::{debug, error};
 use serde::{Deserialize, Serialize};
@@ -150,7 +150,7 @@ impl CapeApi {
     #[deprecated(note = "pages through /cape/browse with skip; use browse_capes_page, which prefers /cape/browse/v2")]
     pub async fn browse_capes(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         page: Option<u32>,
         page_size: Option<u32>,
         sort_by: Option<&str>,
@@ -201,8 +201,8 @@ impl CapeApi {
             query_params
         );
 
-        nrc_get(url)
-            .bearer(norisk_token)
+        opc_get(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .json::<CapesBrowseResponse>("Cape browse")
             .await
@@ -210,7 +210,7 @@ impl CapeApi {
 
     pub async fn browse_capes_page(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         query: &CapeBrowseQuery<'_>,
         cursor: Option<&str>,
         limit: u32,
@@ -219,13 +219,13 @@ impl CapeApi {
     ) -> Result<CapeBrowsePage> {
         if let Some(page) = cursor.and_then(legacy_page) {
             return self
-                .browse_legacy(norisk_token, query, page, limit, request_uuid, is_experimental)
+                .browse_legacy(opfer_token, query, page, limit, request_uuid, is_experimental)
                 .await;
         }
-        match self.browse_v2(norisk_token, query, cursor, limit, is_experimental).await? {
+        match self.browse_v2(opfer_token, query, cursor, limit, is_experimental).await? {
             Some(page) => Ok(page),
             None if cursor.is_none() => {
-                self.browse_legacy(norisk_token, query, 0, limit, request_uuid, is_experimental)
+                self.browse_legacy(opfer_token, query, 0, limit, request_uuid, is_experimental)
                     .await
             }
             None => Ok(CapeBrowsePage { capes: Vec::new(), next_cursor: None }),
@@ -234,7 +234,7 @@ impl CapeApi {
 
     async fn browse_v2(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         query: &CapeBrowseQuery<'_>,
         cursor: Option<&str>,
         limit: u32,
@@ -259,8 +259,8 @@ impl CapeApi {
             params.insert("timeFrame", time_frame.to_string());
         }
 
-        let response = nrc_get(url)
-            .bearer(norisk_token)
+        let response = opc_get(url)
+            .bearer(opfer_token)
             .query(&params)
             .send("Cape browse v2")
             .await?;
@@ -276,7 +276,7 @@ impl CapeApi {
     #[allow(deprecated)]
     async fn browse_legacy(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         query: &CapeBrowseQuery<'_>,
         page: u32,
         limit: u32,
@@ -285,7 +285,7 @@ impl CapeApi {
     ) -> Result<CapeBrowsePage> {
         let response = self
             .browse_capes(
-                norisk_token,
+                opfer_token,
                 Some(page),
                 Some(limit),
                 query.sort_by,
@@ -305,13 +305,13 @@ impl CapeApi {
     /// Get capes for a specific player
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - player_uuid: UUID of the player to get capes for
     /// - request_uuid: UUID for tracking the request
     /// - is_experimental: Whether to use the experimental API endpoint
     pub async fn get_player_capes(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         player_uuid: &Uuid,
         request_uuid: &str,
         is_experimental: bool,
@@ -330,16 +330,16 @@ impl CapeApi {
 
         debug!(
             "[Cape API get_player_capes] Authorization token (first/last 8 chars): {}...{}",
-            &norisk_token[..std::cmp::min(8, norisk_token.len())],
-            &norisk_token[std::cmp::max(0, norisk_token.len().saturating_sub(8))..]
+            &opfer_token[..std::cmp::min(8, opfer_token.len())],
+            &opfer_token[std::cmp::max(0, opfer_token.len().saturating_sub(8))..]
         );
         debug!(
             "[Cape API get_player_capes] Sending GET request with query parameters: {:?}",
             query_params
         );
 
-        nrc_get(&url)
-            .bearer(norisk_token)
+        opc_get(&url)
+            .bearer(opfer_token)
             .query(&query_params)
             .json::<Vec<CosmeticCape>>("Cape get player")
             .await
@@ -348,7 +348,7 @@ impl CapeApi {
     /// Get owned capes grouped by review state
     pub async fn get_owned_capes_list(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         page: Option<u32>,
         limit: Option<u32>,
         is_experimental: bool,
@@ -368,8 +368,8 @@ impl CapeApi {
             query_params.insert("limit", l.to_string());
         }
 
-        nrc_get(url)
-            .bearer(norisk_token)
+        opc_get(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .json::<HashMap<String, Vec<CosmeticCape>>>("Cape owned list")
             .await
@@ -378,13 +378,13 @@ impl CapeApi {
     /// Equip a specific cape for a player
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - player_uuid: UUID of the player
     /// - cape_hash: Hash of the cape to equip
     /// - is_experimental: Whether to use the experimental API endpoint
     pub async fn equip_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         player_uuid: &Uuid,
         cape_hash: &str,
         is_experimental: bool,
@@ -407,8 +407,8 @@ impl CapeApi {
             query_params
         );
 
-        nrc_post(url)
-            .bearer(norisk_token)
+        opc_post(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .expect_success("Cape equip")
             .await
@@ -416,7 +416,7 @@ impl CapeApi {
 
     /// Check if the current user is a moderator (team member)
     pub async fn check_is_moderator(
-        norisk_token: &str,
+        opfer_token: &str,
         is_experimental: bool,
     ) -> Result<bool> {
         let base_url = if is_experimental {
@@ -428,7 +428,7 @@ impl CapeApi {
 
         debug!("[Cape API] Checking moderator status");
 
-        let response = nrc_get(&url).bearer(norisk_token).send("Moderator check").await?;
+        let response = opc_get(&url).bearer(opfer_token).send("Moderator check").await?;
 
         let status = response.status();
         debug!("[Cape API] Moderator check response status: {}", status);
@@ -443,14 +443,14 @@ impl CapeApi {
     /// Delete a specific cape owned by the player
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - player_uuid: UUID of the player who owns the cape
     /// - cape_hash: Hash of the cape to delete
     /// - reason: Optional reason for deletion (used by moderators)
     /// - is_experimental: Whether to use the experimental API endpoint
     pub async fn delete_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         player_uuid: &Uuid,
         cape_hash: &str,
         reason: Option<&str>,
@@ -477,8 +477,8 @@ impl CapeApi {
             query_params
         );
 
-        nrc_delete(url)
-            .bearer(norisk_token)
+        opc_delete(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .expect_success("Cape delete")
             .await
@@ -487,7 +487,7 @@ impl CapeApi {
     /// Upload a new cape image for a player
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - player_uuid: UUID of the player uploading the cape
     /// - image_path: Path to the cape image file (PNG)
     /// - is_experimental: Whether to use the experimental API endpoint
@@ -496,7 +496,7 @@ impl CapeApi {
     /// - Result containing the CapeUploadResponse with hash and resize info on success.
     pub async fn upload_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         player_uuid: &Uuid,
         image_path: &PathBuf,
         is_experimental: bool,
@@ -529,8 +529,8 @@ impl CapeApi {
             query_params
         );
 
-        let cape_hash = nrc_post(url)
-            .bearer(norisk_token)
+        let cape_hash = opc_post(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .body(image_data)
             .text("Cape upload")
@@ -541,7 +541,7 @@ impl CapeApi {
     /// Fetch multiple capes by hashes (max 100)
     pub async fn get_capes_by_hashes(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         hashes: &[String],
         is_experimental: bool,
     ) -> Result<Vec<CosmeticCape>> {
@@ -557,8 +557,8 @@ impl CapeApi {
         );
         debug!("[Cape API] Full URL: {}", url);
 
-        nrc_get(url)
-            .bearer(norisk_token)
+        opc_get(url)
+            .bearer(opfer_token)
             .query(&[("hash", joined)])
             .json::<Vec<CosmeticCape>>("Cape get by hashes")
             .await
@@ -567,14 +567,14 @@ impl CapeApi {
     /// Add a cape to user's favorites
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - cape_hash: Hash of the cape to favorite
     /// - is_experimental: Whether to use the experimental API endpoint
     ///
     /// Returns: Updated list of favorite cape hashes
     pub async fn add_favorite_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         cape_hash: &str,
         is_experimental: bool,
     ) -> Result<Vec<String>> {
@@ -588,8 +588,8 @@ impl CapeApi {
         );
         debug!("[Cape API] Full URL: {}", url);
 
-        nrc_put(url)
-            .bearer(norisk_token)
+        opc_put(url)
+            .bearer(opfer_token)
             .json::<Vec<String>>("Cape add favorite")
             .await
     }
@@ -597,14 +597,14 @@ impl CapeApi {
     /// Remove a cape from user's favorites
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - cape_hash: Hash of the cape to remove from favorites
     /// - is_experimental: Whether to use the experimental API endpoint
     ///
     /// Returns: Updated list of favorite cape hashes
     pub async fn remove_favorite_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         cape_hash: &str,
         is_experimental: bool,
     ) -> Result<Vec<String>> {
@@ -618,8 +618,8 @@ impl CapeApi {
         );
         debug!("[Cape API] Full URL: {}", url);
 
-        nrc_delete(url)
-            .bearer(norisk_token)
+        opc_delete(url)
+            .bearer(opfer_token)
             .json::<Vec<String>>("Cape remove favorite")
             .await
     }
@@ -627,12 +627,12 @@ impl CapeApi {
     /// Unequip the currently equipped cape for a player
     ///
     /// Parameters:
-    /// - norisk_token: Authentication token
+    /// - opfer_token: Authentication token
     /// - player_uuid: UUID of the player
     /// - is_experimental: Whether to use the experimental API endpoint
     pub async fn unequip_cape(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         player_uuid: &Uuid,
         is_experimental: bool,
     ) -> Result<()> {
@@ -655,8 +655,8 @@ impl CapeApi {
         );
 
         // Note: Using DELETE method as per the original code for the unequip endpoint
-        nrc_delete(url)
-            .bearer(norisk_token)
+        opc_delete(url)
+            .bearer(opfer_token)
             .query(&query_params)
             .expect_success("Cape unequip")
             .await
@@ -664,19 +664,19 @@ impl CapeApi {
 
     pub async fn get_afk_shop_catalog(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         is_experimental: bool,
     ) -> Result<AfkShopCatalogResponse> {
         let url = format!("{}/afk-shop", Self::get_api_base(is_experimental));
-        nrc_get(&url)
-            .bearer(norisk_token)
+        opc_get(&url)
+            .bearer(opfer_token)
             .json::<AfkShopCatalogResponse>("AFK shop catalog")
             .await
     }
 
     pub async fn purchase_afk_shop_item(
         &self,
-        norisk_token: &str,
+        opfer_token: &str,
         item_id: &str,
         purchase_id: &str,
         is_experimental: bool,
@@ -686,8 +686,8 @@ impl CapeApi {
             item_id: item_id.to_string(),
             purchase_id: purchase_id.to_string(),
         };
-        nrc_post(&url)
-            .bearer(norisk_token)
+        opc_post(&url)
+            .bearer(opfer_token)
             .json_body(&body)
             .json::<AfkShopPurchaseResponse>("AFK shop purchase")
             .await

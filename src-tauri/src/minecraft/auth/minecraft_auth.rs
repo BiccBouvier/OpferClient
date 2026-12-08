@@ -38,14 +38,14 @@ use axum::{
 use tokio::net::TcpListener;
 
 use crate::config::{ProjectDirsExt, HTTP_CLIENT, LAUNCHER_DIRECTORY};
-use crate::minecraft::api::NoRiskApi;
+use crate::minecraft::api::OpferApi;
 use crate::minecraft::auth::twitch_auth::{self, RefreshOutcome, TwitchToken};
 use crate::state::event_state::{EventPayload, EventType};
 use crate::state::state_manager::State;
 use crate::utils::file_utils::write_atomic;
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct NoRiskTokenClaims {
+pub struct OpferTokenClaims {
     exp: usize,
     username: String,
 }
@@ -67,7 +67,8 @@ pub struct Credentials {
     pub access_token: String,
     pub refresh_token: String,
     pub expires: DateTime<Utc>,
-    pub norisk_credentials: NoRiskCredentials,
+    #[serde(default, alias = "norisk_credentials")]
+    pub opfer_credentials: OpferCredentials,
     pub active: bool,
     /// If true, the launcher will not show the child-protection multiplayer warning modal for this account
     #[serde(default)]
@@ -83,19 +84,19 @@ pub struct Credentials {
     pub twitch_token: Option<TwitchToken>,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct NoRiskCredentials {
-    pub production: Option<NoRiskToken>,
-    pub experimental: Option<NoRiskToken>,
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+pub struct OpferCredentials {
+    pub production: Option<OpferToken>,
+    pub experimental: Option<OpferToken>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct NoRiskToken {
+pub struct OpferToken {
     pub value: String,
     //TODO habs nichts hinbekommen jetzt erstmal bei jedem restart, pub expires: DateTime<Utc>,
 }
 
-impl NoRiskCredentials {
+impl OpferCredentials {
     pub async fn get_token(&self) -> Result<String> {
         Ok(self
             .production
@@ -105,7 +106,7 @@ impl NoRiskCredentials {
             .clone())
     }
 
-    /// Gets the appropriate NoRisk token based on the experimental mode setting.
+    /// Gets the appropriate Opfer token based on the experimental mode setting.
     ///
     /// # Arguments
     /// * `is_experimental` - Whether to retrieve the experimental token.
@@ -124,7 +125,7 @@ impl NoRiskCredentials {
             .map(|token| token.value.clone())
             .ok_or_else(|| {
                 error!(
-                    "No NoRisk token found for {} mode.",
+                    "No Opfer token found for {} mode.",
                     if is_experimental {
                         "experimental"
                     } else {
@@ -672,9 +673,9 @@ impl MinecraftAuthStore {
             access_token: minecraft_token.access_token,
             refresh_token: oauth_token.value.refresh_token,
             expires: oauth_token.date + Duration::seconds(oauth_token.value.expires_in as i64),
-            norisk_credentials: match existing_account {
-                Some(ref account) => account.norisk_credentials.clone(),
-                None => NoRiskCredentials {
+            opfer_credentials: match existing_account {
+                Some(ref account) => account.opfer_credentials.clone(),
+                None => OpferCredentials {
                     production: None,
                     experimental: None,
                 },
@@ -747,9 +748,9 @@ impl MinecraftAuthStore {
             access_token: minecraft_token.access_token,
             refresh_token: oauth_token.value.refresh_token,
             expires: oauth_token.date + Duration::seconds(oauth_token.value.expires_in as i64),
-            norisk_credentials: match existing_account {
-                Some(ref account) => account.norisk_credentials.clone(),
-                None => NoRiskCredentials {
+            opfer_credentials: match existing_account {
+                Some(ref account) => account.opfer_credentials.clone(),
+                None => OpferCredentials {
                     production: None,
                     experimental: None,
                 },
@@ -772,19 +773,19 @@ impl MinecraftAuthStore {
 
     /// Returns the (possibly refreshed) credentials plus whether they actually changed,
     /// so callers can skip redundant persistence when nothing was updated.
-    pub(crate) async fn refresh_norisk_token_if_necessary(
+    pub(crate) async fn refresh_opfer_token_if_necessary(
         &self,
         creds: &Credentials,
         force_update: bool,
         experimental_mode: bool,
     ) -> Result<(Credentials, bool)> {
-        // Opferclient: Es gibt keinen NoRisk-Token. Das Minecraft-Zugangstoken wird NIE an Dritte geschickt.
+        // Opferclient: Es gibt keinen Opfer-Token. Das Minecraft-Zugangstoken wird NIE an Dritte geschickt.
         if true {
             let _ = (force_update, experimental_mode);
             return Ok((creds.clone(), false));
         }
         trace!(
-            "[Token Refresh] Starting NoRisk token refresh check for user: {}",
+            "[Token Refresh] Starting Opfer token refresh check for user: {}",
             creds.username
         );
         let mut maybe_update = false;
@@ -792,16 +793,16 @@ impl MinecraftAuthStore {
         if !force_update {
             // Choose token based on experimental mode
             let token_ref = if experimental_mode {
-                &creds.norisk_credentials.experimental
+                &creds.opfer_credentials.experimental
             } else {
-                &creds.norisk_credentials.production
+                &creds.opfer_credentials.production
             };
 
             if let Some(token) = token_ref {
                 let key = DecodingKey::from_secret(&[]);
                 let mut validation = Validation::new(Algorithm::HS256);
                 validation.insecure_disable_signature_validation();
-                match decode::<NoRiskTokenClaims>(&token.value, &key, &validation) {
+                match decode::<OpferTokenClaims>(&token.value, &key, &validation) {
                     Ok(data) => {
                         trace!(
                             "[Token Refresh] Token expiration check - Expires at: {}",
@@ -831,13 +832,13 @@ impl MinecraftAuthStore {
             // Hash a salt string with HWID for consistent but anonymous identification
             let hwid = IdBuilder::new(Encryption::SHA256)
                 .add_component(HWIDComponent::SystemID)
-                .build("NRC")
+                .build("OPC")
                 .map_err(|e| AppError::Other(format!("HWID Error {:?}", e)))?;
 
             // Create deterministic hash by combining salt with HWID
             use sha2::{Sha256, Digest};
             let mut hasher = Sha256::new();
-            hasher.update(b"norisk-device-salt");
+            hasher.update(b"opfer-device-salt");
             hasher.update(&hwid);
             let system_id = format!("{:x}", hasher.finalize());
 
@@ -846,12 +847,12 @@ impl MinecraftAuthStore {
                 force_update, maybe_update, system_id
             );
 
-            // Use NoRiskApi for token refresh with proper error handling
-            info!("[NoRisk Token] Starting token refresh using NoRiskApi");
+            // Use OpferApi for token refresh with proper error handling
+            info!("[Opfer Token] Starting token refresh using OpferApi");
 
             // Use the experimental_mode parameter instead of hardcoded value
             info!(
-                "[NoRisk Token] Mode: {}",
+                "[Opfer Token] Mode: {}",
                 if experimental_mode {
                     "Experimental"
                 } else {
@@ -859,9 +860,9 @@ impl MinecraftAuthStore {
                 }
             );
 
-            info!("[NoRisk Token] Account is known to have child protection enabled: {}", creds.ignore_child_protection_warning);
+            info!("[Opfer Token] Account is known to have child protection enabled: {}", creds.ignore_child_protection_warning);
 
-            match NoRiskApi::refresh_norisk_token_v3(
+            match OpferApi::refresh_opfer_token_v3(
                 &system_id,
                 &creds.username,
                 &creds.access_token,
@@ -871,36 +872,36 @@ impl MinecraftAuthStore {
             )
             .await
             {
-                Ok(norisk_token) => {
-                    info!("[NoRisk Token] Successfully refreshed token");
+                Ok(opfer_token) => {
+                    info!("[Opfer Token] Successfully refreshed token");
                     let mut copied_credentials = creds.clone();
 
                     if experimental_mode {
-                        info!("[NoRisk Token] Storing token in experimental credentials");
-                        copied_credentials.norisk_credentials.experimental = Some(norisk_token);
+                        info!("[Opfer Token] Storing token in experimental credentials");
+                        copied_credentials.opfer_credentials.experimental = Some(opfer_token);
                     } else {
-                        info!("[NoRisk Token] Storing token in production credentials");
-                        copied_credentials.norisk_credentials.production = Some(norisk_token);
+                        info!("[Opfer Token] Storing token in production credentials");
+                        copied_credentials.opfer_credentials.production = Some(opfer_token);
                     }
 
                     // reset child protection warning flag on successful token refresh
                     copied_credentials.ignore_child_protection_warning = false;
 
                     // Update the account in storage
-                    info!("[NoRisk Token] Updating account in storage");
+                    info!("[Opfer Token] Updating account in storage");
                     self.update_or_insert(copied_credentials.clone()).await?;
 
                     info!("[Token Refresh] Token refresh completed successfully");
                     Ok((copied_credentials, true))
                 }
                 Err(e) => {
-                    info!("[NoRisk Token] Token refresh failed: {:?}", e);
-                    info!("[NoRisk Token] Falling back to original credentials");
+                    info!("[Opfer Token] Token refresh failed: {:?}", e);
+                    info!("[Opfer Token] Falling back to original credentials");
                     // Return the original credentials if token refresh fails
                     let creds_mut =  &mut creds.clone();
                     let mut changed = false;
                     if e.to_string().contains("InsufficientPrivilegesException") && e.to_string().contains("/session/minecraft/join") {
-                        info!("[NoRisk Token] Detected child protection restriction, setting ignore_child_protection_warning to true");
+                        info!("[Opfer Token] Detected child protection restriction, setting ignore_child_protection_warning to true");
                         changed = !creds_mut.ignore_child_protection_warning;
                         creds_mut.ignore_child_protection_warning = true;
                     }
@@ -971,7 +972,7 @@ impl MinecraftAuthStore {
             access_token: minecraft_token.access_token,
             refresh_token: oauth_token.value.refresh_token,
             expires: oauth_token.date + Duration::seconds(oauth_token.value.expires_in as i64),
-            norisk_credentials: creds.norisk_credentials.clone(),
+            opfer_credentials: creds.opfer_credentials.clone(),
             active: creds.active,
             ignore_child_protection_warning: creds.ignore_child_protection_warning,
             auth_flow: Some(AuthFlow::Direct),
@@ -1025,7 +1026,7 @@ impl MinecraftAuthStore {
             access_token: minecraft_token.access_token,
             refresh_token: oauth_token.value.refresh_token,
             expires: oauth_token.date + Duration::seconds(oauth_token.value.expires_in as i64),
-            norisk_credentials: creds.norisk_credentials.clone(),
+            opfer_credentials: creds.opfer_credentials.clone(),
             active: creds.active,
             ignore_child_protection_warning: creds.ignore_child_protection_warning,
             auth_flow: Some(AuthFlow::Sisu),
@@ -1047,12 +1048,12 @@ impl MinecraftAuthStore {
 
     /// Gets an account by ID and refreshes its tokens if necessary.
     /// 
-    /// This method retrieves an account by its ID, refreshes Microsoft and NoRisk tokens
+    /// This method retrieves an account by its ID, refreshes Microsoft and Opfer tokens
     /// if needed, updates the account in storage, and returns the refreshed credentials.
     /// 
     /// # Arguments
     /// * `id` - The UUID of the account to retrieve
-    /// * `experimental_mode` - Whether to use experimental mode for NoRisk token refresh
+    /// * `experimental_mode` - Whether to use experimental mode for Opfer token refresh
     /// 
     /// # Returns
     /// * `Ok(Some(Credentials))` - The refreshed account credentials
@@ -1079,7 +1080,7 @@ impl MinecraftAuthStore {
 
             // Refresh tokens if needed
             let updated_account = self
-                .update_norisk_and_microsoft_token(&creds, experimental_mode)
+                .update_opfer_and_microsoft_token(&creds, experimental_mode)
                 .await?;
 
             if let Some(updated) = updated_account {
@@ -1209,7 +1210,7 @@ impl MinecraftAuthStore {
         Ok(true)
     }
 
-    pub async fn update_norisk_and_microsoft_token(
+    pub async fn update_opfer_and_microsoft_token(
         &self,
         creds: &Credentials,
         experimental_mode: bool,
@@ -1241,7 +1242,7 @@ impl MinecraftAuthStore {
                         info!("[Token Check] Successfully refreshed Microsoft token");
                         // Microsoft token was refreshed, so credentials changed either way
                         let (refreshed, _) = self
-                            .refresh_norisk_token_if_necessary(
+                            .refresh_opfer_token_if_necessary(
                                 &val.unwrap().clone(),
                                 false,
                                 experimental_mode,
@@ -1271,12 +1272,12 @@ impl MinecraftAuthStore {
         } else {
             debug!("[Token Check] Microsoft token valid until {}", creds.expires);
             if creds.ignore_child_protection_warning {
-                debug!("[Token Check] Skipping NoRisk token check due to child protection warning ignore flag");
+                debug!("[Token Check] Skipping Opfer token check due to child protection warning ignore flag");
                 Ok(None)
             } else {
-                trace!("[Token Check] Checking NoRisk token status");
+                trace!("[Token Check] Checking Opfer token status");
                 let (refreshed, changed) = self
-                    .refresh_norisk_token_if_necessary(&creds.clone(), false, experimental_mode)
+                    .refresh_opfer_token_if_necessary(&creds.clone(), false, experimental_mode)
                     .await?;
                 if changed {
                     Ok(Some(refreshed))
@@ -1319,7 +1320,7 @@ impl MinecraftAuthStore {
             );
             // Refresh credentials if needed
             let updated_account = self
-                .update_norisk_and_microsoft_token(&account, is_experimental)
+                .update_opfer_and_microsoft_token(&account, is_experimental)
                 .await?;
 
             if let Some(updated) = updated_account {

@@ -1,4 +1,4 @@
-use crate::{error::Result, utils::http_client::nrc_get};
+use crate::{error::Result, utils::http_client::opc_get};
 use serde::Deserialize;
 use std::time::Duration;
 
@@ -30,7 +30,7 @@ impl LegalApi {
 
     pub async fn get_updates(is_experimental: bool) -> Result<Vec<LegalDocumentUpdate>> {
         let url = format!("{}/updates", Self::get_api_base(is_experimental));
-        nrc_get(&url)
+        opc_get(&url)
             .timeout(LEGAL_REQUEST_TIMEOUT)
             .json::<Vec<LegalDocumentUpdate>>("Legal document updates")
             .await

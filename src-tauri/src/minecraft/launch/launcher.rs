@@ -1,6 +1,6 @@
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use crate::error::Result;
-use crate::minecraft::downloads::norisk_natives_download::NoriskNativesDownloadService as Natives;
+use crate::minecraft::downloads::opfer_natives_download::OpferNativesDownloadService as Natives;
 use crate::minecraft::downloads::mod_resolver::ModResolutionReport;
 use crate::minecraft::dto::piston_meta::PistonMeta;
 use crate::minecraft::minecraft_auth::Credentials;
@@ -227,8 +227,8 @@ impl MinecraftLauncher {
         while let Some(arg_os_str) = args_iter.next() {
             let arg_str = arg_os_str.to_string_lossy().into_owned();
 
-            if arg_str.starts_with("-Dnorisk.token=") {
-                parts.push("-Dnorisk.token=*****".to_string());
+            if arg_str.starts_with("-Dopfer.token=") {
+                parts.push("-Dopfer.token=*****".to_string());
             } else if arg_str == "--accessToken" {
                 parts.push(arg_str); // Push "--accessToken"
                 if args_iter.peek().is_some() {
@@ -299,7 +299,7 @@ impl MinecraftLauncher {
         // Create JVM arguments processor
         let jvm_args = JvmArguments::new(
             natives_path.clone(),
-            "noriskclient-launcher".to_string(),
+            "opferclient-launcher".to_string(),
             "3.0.0".to_string(),
             classpath.clone(),
         );
@@ -351,27 +351,27 @@ impl MinecraftLauncher {
             command.arg("-XX:G1HeapRegionSize=32M");
         }
 
-        // Add NoRisk client specific parameters
-        // Only add token if we have credentials AND a NoRisk pack is selected in the profile
-        let has_norisk_pack = profile.as_ref().and_then(|p| p.selected_norisk_pack_id.as_ref()).is_some();
+        // Add Opfer client specific parameters
+        // Only add token if we have credentials AND a Opfer pack is selected in the profile
+        let has_opfer_pack = profile.as_ref().and_then(|p| p.selected_opfer_pack_id.as_ref()).is_some();
 
         // Add profile name for ingame display
         if let Some(p) = &profile {
-            command.arg(format!("-Dnorisk.profile.name={}", p.name));
-            if let Some(pack_id) = p.selected_norisk_pack_id.as_ref() {
-                command.arg(format!("-Dnorisk.pack={}", pack_id));
+            command.arg(format!("-Dopfer.profile.name={}", p.name));
+            if let Some(pack_id) = p.selected_opfer_pack_id.as_ref() {
+                command.arg(format!("-Dopfer.pack={}", pack_id));
             }
         }
 
         // Pass meta dir to game client for shared Discord state file
-        command.arg(format!("-Dnorisk.meta.dir={}", crate::config::LAUNCHER_DIRECTORY.meta_dir().display()));
+        command.arg(format!("-Dopfer.meta.dir={}", crate::config::LAUNCHER_DIRECTORY.meta_dir().display()));
 
         // Hand off asset management to the in-game client only for packs whose
         // client owns asset management (see `client_managed_assets`). Every
         // other pack runs the legacy launcher-side asset pipeline — passing the
         // props there would double-write the cache alongside it.
         let effective_pack = match &profile {
-            Some(p) => p.effective_norisk_pack_id().await,
+            Some(p) => p.effective_opfer_pack_id().await,
             None => None,
         };
         if effective_pack
@@ -381,72 +381,72 @@ impl MinecraftLauncher {
         {
             let pack_id = effective_pack.as_deref().unwrap();
 
-            // Layout matches norisk_assets_download.rs
-            // (`<meta>/assets/noriskclient/<bucket>/objects/...`) so any blob
+            // Layout matches opfer_assets_download.rs
+            // (`<meta>/assets/opferclient/<bucket>/objects/...`) so any blob
             // we've already downloaded is reusable as-is.
             let assets_root = crate::config::LAUNCHER_DIRECTORY
                 .meta_dir()
                 .join("assets")
-                .join("noriskclient");
-            command.arg(format!("-Dnrc.assets.dir={}", assets_root.display()));
+                .join("opferclient");
+            command.arg(format!("-Dopc.assets.dir={}", assets_root.display()));
 
             // Bucket list comes from the resolved pack's `assets` field
-            // (norisk_modpacks.json). Order is base→priority — client overlays
+            // (opfer_modpacks.json). Order is base→priority — client overlays
             // the last entry on top, falling back per-asset.
-            let packs_config = state.norisk_pack_manager.get_config().await;
+            let packs_config = state.opfer_pack_manager.get_config().await;
             match packs_config.get_resolved_pack_definition(pack_id) {
                 Ok(pack_def) if !pack_def.assets.is_empty() => {
-                    command.arg(format!("-Dnrc.assets.bucket={}", pack_def.assets.join(",")));
+                    command.arg(format!("-Dopc.assets.bucket={}", pack_def.assets.join(",")));
                 }
                 Ok(_) => {}
-                Err(e) => log::warn!("[launcher] Resolving pack '{}' for nrc.assets.bucket failed: {}", pack_id, e),
+                Err(e) => log::warn!("[launcher] Resolving pack '{}' for opc.assets.bucket failed: {}", pack_id, e),
             }
         } else {
-            info!("[launcher] pack not client-managed — running legacy asset pipeline, omitting -Dnrc.assets.* JVM args");
+            info!("[launcher] pack not client-managed — running legacy asset pipeline, omitting -Dopc.assets.* JVM args");
         }
 
         if let Some(creds) = &self.credentials {
-            if has_norisk_pack {
-                // Get the appropriate NoRisk token based on experimental mode setting
-                if let Some(norisk_token) = if params.is_experimental_mode {
-                    info!("[NoRisk Launcher] Using experimental mode token");
+            if has_opfer_pack {
+                // Get the appropriate Opfer token based on experimental mode setting
+                if let Some(opfer_token) = if params.is_experimental_mode {
+                    info!("[Opfer Launcher] Using experimental mode token");
                     creds
-                        .norisk_credentials
+                        .opfer_credentials
                         .experimental
                         .as_ref()
                         .map(|t| &t.value)
                 } else {
-                    info!("[NoRisk Launcher] Using production mode token");
+                    info!("[Opfer Launcher] Using production mode token");
                     creds
-                        .norisk_credentials
+                        .opfer_credentials
                         .production
                         .as_ref()
                         .map(|t| &t.value)
                 } {
-                    info!("[NoRisk Launcher] Adding NoRisk token to launch parameters");
-                    command.arg(format!("-Dnorisk.token={}", norisk_token));
+                    info!("[Opfer Launcher] Adding Opfer token to launch parameters");
+                    command.arg(format!("-Dopfer.token={}", opfer_token));
                 } else {
-                    info!("[NoRisk Launcher] No NoRisk token available for the selected mode");
+                    info!("[Opfer Launcher] No Opfer token available for the selected mode");
                 }
 
                 // Add experimental mode parameter
                 info!(
-                    "[NoRisk Launcher] Setting experimental mode: {}",
+                    "[Opfer Launcher] Setting experimental mode: {}",
                     params.is_experimental_mode
                 );
                 command.arg(format!(
-                    "-Dnorisk.experimental={}",
+                    "-Dopfer.experimental={}",
                     params.is_experimental_mode
                 ));
 
                 // Forward the launcher's analytics opt-in (config flag) to the in-game client.
                 let enable_analytics = state.config_manager.get_config().await.enable_analytics;
-                command.arg(format!("-Dnorisk.analytics.enabled={}", enable_analytics));
+                command.arg(format!("-Dopfer.analytics.enabled={}", enable_analytics));
             } else {
-                info!("[NoRisk Launcher] No NoRisk pack selected, skipping NoRisk token and experimental mode parameters");
+                info!("[Opfer Launcher] No Opfer pack selected, skipping Opfer token and experimental mode parameters");
             }
         } else {
-            info!("[NoRisk Launcher] No credentials available, skipping NoRisk parameters");
+            info!("[Opfer Launcher] No credentials available, skipping Opfer parameters");
         }
 
         if let Some(creds) = &self.credentials {
@@ -456,19 +456,19 @@ impl MinecraftLauncher {
         }
 
         if let Some(dir) = Natives::ffmpeg_dir() {
-            info!("[NRC Natives] Passing ffmpeg natives directory to the game: {}", dir.display());
-            command.arg(format!("-Dnrc.ffmpeg.natives={}", dir.display()));
+            info!("[OPC Natives] Passing ffmpeg natives directory to the game: {}", dir.display());
+            command.arg(format!("-Dopc.ffmpeg.natives={}", dir.display()));
         }
 
         // Add per-loader mods-folder JVM argument so the loader picks up jars from the
         // launcher-managed per-version directory (analogous to fabric.modsFolder, mirrored
-        // for Forge/NeoForge via nrc-forgeloader's -Dnrc.modsFolder).
+        // for Forge/NeoForge via opc-forgeloader's -Dopc.modsFolder).
         // Note: complementary to addMods=@<meta>, both sources are merged by the loader.
         if let Some(p_ref) = &profile {
             let prop: Option<&str> = match p_ref.loader {
                 crate::state::profile_state::ModLoader::Fabric => Some("fabric.modsFolder"),
                 crate::state::profile_state::ModLoader::Forge
-                | crate::state::profile_state::ModLoader::NeoForge => Some("nrc.modsFolder"),
+                | crate::state::profile_state::ModLoader::NeoForge => Some("opc.modsFolder"),
                 _ => None,
             };
             if let Some(prop) = prop {
@@ -580,7 +580,7 @@ impl MinecraftLauncher {
 
         // Extract optional profile information for process metadata
         let effective_pack = match &profile {
-            Some(p) => p.effective_norisk_pack_id().await,
+            Some(p) => p.effective_opfer_pack_id().await,
             None => None,
         };
         // Snapshot mod manifest (incl. disabled) for crash analysis.
@@ -598,7 +598,7 @@ impl MinecraftLauncher {
         let crash_modpack = profile
             .as_ref()
             .and_then(crate::state::process_state::crash_modpack_info);
-        let (profile_loader, profile_loader_version, profile_norisk_pack, profile_name, profile_image_url) =
+        let (profile_loader, profile_loader_version, profile_opfer_pack, profile_name, profile_image_url) =
             match profile {
                 Some(p) => {
                     // Resolve profile banner image path
@@ -642,7 +642,7 @@ impl MinecraftLauncher {
                 Some(piston_meta.id.clone()),
                 profile_loader,
                 profile_loader_version,
-                profile_norisk_pack,
+                profile_opfer_pack,
                 profile_name,
                 profile_image_url,
                 post_exit_hook,

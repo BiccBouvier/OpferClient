@@ -21,7 +21,7 @@ import type {
   UnifiedVersion
 } from '../../../types/unified';
 import { ModPlatform, UnifiedSortType, UnifiedProjectType } from '../../../types/unified';
-import { getBlockedModsConfig, getModNoRiskStatus } from '../../../services/flagsmith-service';
+import { getBlockedModsConfig, getModOpferStatus } from '../../../services/flagsmith-service';
 import type {
   ModrinthProjectType,
   ModrinthSearchResponse,
@@ -309,7 +309,7 @@ export function ModrinthSearchV2({
       .catch((err) => console.error("Failed to load filter data:", err));
   }, []);
 
-  // Load blocked mods config on mount (cached from nrc-service if already loaded)
+  // Load blocked mods config on mount (cached from opc-service if already loaded)
   useEffect(() => {
     const loadBlockedModsConfig = async () => {
       try {
@@ -716,19 +716,19 @@ export function ModrinthSearchV2({
         project_id: projectId
       });
       
-      // Add NoRisk status to each version
-      const versionsWithNoRiskStatus = response.versions.map(version => {
+      // Add Opfer status to each version
+      const versionsWithOpferStatus = response.versions.map(version => {
         const primaryFile = version.files.find(file => file.primary) || version.files[0];
         const filename = primaryFile?.filename || '';
-        const noRiskStatus = getModNoRiskStatus(filename, projectId, version.id);
+        const opferStatus = getModOpferStatus(filename, projectId, version.id);
         
         return {
           ...version,
-          noRiskStatus // Add this property ('blocked' | 'warning' | null)
+          opferStatus // Add this property ('blocked' | 'warning' | null)
         };
       });
       
-      const sortedVersions = versionsWithNoRiskStatus.sort((a, b) => new Date(b.date_published).getTime() - new Date(a.date_published).getTime());
+      const sortedVersions = versionsWithOpferStatus.sort((a, b) => new Date(b.date_published).getTime() - new Date(a.date_published).getTime());
 
       setExpandedVersions(prev => ({ ...prev, [projectId]: sortedVersions }));
       // Initialize the number of displayed versions for this project
@@ -785,7 +785,7 @@ export function ModrinthSearchV2({
       // Create batch requests for all versions to check
       const requests: ContentCheckRequest[] = [];
       
-      // First request for just the project to check NoRisk pack status
+      // First request for just the project to check Opfer pack status
       requests.push({
         project_id: projectId,
         project_type: projectType,
@@ -829,19 +829,19 @@ export function ModrinthSearchV2({
       // Process the results
       const newInstalledState: Record<string, ContentInstallStatus | null> = 
         installedVersions[selectedProfile.id] || {};
-      let projectInNoRiskStatus: ContentInstallStatus | null = null;
+      let projectInOpferStatus: ContentInstallStatus | null = null;
       
       batchResults.results.forEach(result => {
         if (result.request_id === `project-${projectId}`) {
-          // This is the project-level check for NoRisk pack
-          projectInNoRiskStatus = result.status;
+          // This is the project-level check for Opfer pack
+          projectInOpferStatus = result.status;
         } else if (result.request_id) {
           // This is a version check
           newInstalledState[result.request_id] = {
             ...result.status,
-            // If project is in NoRisk pack, set is_included_in_norisk_pack based on version match
-            is_included_in_norisk_pack: 
-              projectInNoRiskStatus?.is_included_in_norisk_pack && result.status.is_specific_version_in_pack
+            // If project is in Opfer pack, set is_included_in_opfer_pack based on version match
+            is_included_in_opfer_pack: 
+              projectInOpferStatus?.is_included_in_opfer_pack && result.status.is_specific_version_in_pack
           };
         }
       });
@@ -874,7 +874,7 @@ export function ModrinthSearchV2({
       
       // Fallback to original method if batch fails
       try {
-        const projectInNoRiskStatus = await ProfileService.isContentInstalled({
+        const projectInOpferStatus = await ProfileService.isContentInstalled({
           profile_id: selectedProfile.id,
           project_id: projectId,
           project_type: projectType
@@ -894,11 +894,11 @@ export function ModrinthSearchV2({
             if (!primaryFile) {
               newInstalledState[version.id] = {
                 is_installed: false,
-                is_included_in_norisk_pack: false,
+                is_included_in_opfer_pack: false,
                 is_specific_version_in_pack: false,
                 is_enabled: null,
                 found_item_details: null,
-                norisk_pack_item_details: null,
+                opfer_pack_item_details: null,
               };
               continue;
             }
@@ -917,21 +917,21 @@ export function ModrinthSearchV2({
             
             newInstalledState[version.id] = {
               is_installed: statusFromService.is_installed,
-              is_included_in_norisk_pack: projectInNoRiskStatus.is_included_in_norisk_pack && statusFromService.is_specific_version_in_pack,
+              is_included_in_opfer_pack: projectInOpferStatus.is_included_in_opfer_pack && statusFromService.is_specific_version_in_pack,
               is_specific_version_in_pack: statusFromService.is_specific_version_in_pack,
               is_enabled: statusFromService.is_enabled !== undefined ? statusFromService.is_enabled : null,
               found_item_details: statusFromService.found_item_details || null,
-              norisk_pack_item_details: statusFromService.norisk_pack_item_details || null,
+              opfer_pack_item_details: statusFromService.opfer_pack_item_details || null,
             };
           } catch (error) {
             console.error(`Failed to check status for version ${version.version_number}:`, error);
             newInstalledState[version.id] = {
               is_installed: false,
-              is_included_in_norisk_pack: false,
+              is_included_in_opfer_pack: false,
               is_specific_version_in_pack: false,
               is_enabled: null,
               found_item_details: null,
-              norisk_pack_item_details: null,
+              opfer_pack_item_details: null,
             };
           }
         }
@@ -2703,11 +2703,11 @@ export function ModrinthSearchV2({
             
             newState[profileId][version.id] = { // Use profileId
               is_installed: false,
-              is_included_in_norisk_pack: newState[profileId]?.[version.id]?.is_included_in_norisk_pack || false, // Use profileId
+              is_included_in_opfer_pack: newState[profileId]?.[version.id]?.is_included_in_opfer_pack || false, // Use profileId
               is_specific_version_in_pack: newState[profileId]?.[version.id]?.is_specific_version_in_pack || false, // Use profileId
               is_enabled: null,
               found_item_details: null,
-              norisk_pack_item_details: newState[profileId]?.[version.id]?.norisk_pack_item_details || null, // Use profileId
+              opfer_pack_item_details: newState[profileId]?.[version.id]?.opfer_pack_item_details || null, // Use profileId
             };
             
             return newState;
@@ -2746,11 +2746,11 @@ export function ModrinthSearchV2({
               ...prev,
               [project.project_id]: {
                 is_installed: false,
-                is_included_in_norisk_pack: prev[project.project_id]?.is_included_in_norisk_pack || false,
+                is_included_in_opfer_pack: prev[project.project_id]?.is_included_in_opfer_pack || false,
                 is_specific_version_in_pack: prev[project.project_id]?.is_specific_version_in_pack || false,
                 is_enabled: null,
                 found_item_details: null,
-                norisk_pack_item_details: prev[project.project_id]?.norisk_pack_item_details || null,
+                opfer_pack_item_details: prev[project.project_id]?.opfer_pack_item_details || null,
               }
             }));
           }
@@ -2815,8 +2815,8 @@ export function ModrinthSearchV2({
     }
 
     // Check if this is a Opferclient-Pack-Mod
-    if (currentVersionStatus?.norisk_pack_item_details?.norisk_mod_identifier) {
-      const noriskIdentifier = currentVersionStatus.norisk_pack_item_details.norisk_mod_identifier;
+    if (currentVersionStatus?.opfer_pack_item_details?.opfer_mod_identifier) {
+      const opferIdentifier = currentVersionStatus.opfer_pack_item_details.opfer_mod_identifier;
       
       const toastMessage = newEnabledState ? "Enabling" : "Disabling";
       const successMessage = newEnabledState ? "enabled" : "disabled";
@@ -2826,9 +2826,9 @@ export function ModrinthSearchV2({
           const payload: ToggleContentPayload = {
             profile_id: profileId,
             enabled: newEnabledState,
-            norisk_mod_identifier: noriskIdentifier,
+            opfer_mod_identifier: opferIdentifier,
             content_type: nrContentType, // Pass content_type here as well
-            // sha1_hash is not strictly needed for norisk_mod_identifier-based toggling by current backend logic,
+            // sha1_hash is not strictly needed for opfer_mod_identifier-based toggling by current backend logic,
             // but can be included for consistency if desired or if backend logic changes.
             sha1_hash: sha1Hash, 
           };
@@ -2846,8 +2846,8 @@ export function ModrinthSearchV2({
               newState[selectedProfile.id][version.id] = {
                 ...newState[selectedProfile.id][version.id]!,
                 is_enabled: newEnabledState,
-                norisk_pack_item_details: {
-                  ...newState[selectedProfile.id][version.id]!.norisk_pack_item_details!,
+                opfer_pack_item_details: {
+                  ...newState[selectedProfile.id][version.id]!.opfer_pack_item_details!,
                   is_enabled: newEnabledState
                 }
               };
@@ -2866,10 +2866,10 @@ export function ModrinthSearchV2({
                 [project.project_id]: {
                   ...currentProjectStatus,
                   is_enabled: newEnabledState, // Update top-level is_enabled for the project
-                  norisk_pack_item_details: {
+                  opfer_pack_item_details: {
                     // Ensure we spread existing details if they exist, or initialize if not
-                    ...(currentProjectStatus.norisk_pack_item_details || {}),
-                    // We might not have a full norisk_mod_identifier here at project level,
+                    ...(currentProjectStatus.opfer_pack_item_details || {}),
+                    // We might not have a full opfer_mod_identifier here at project level,
                     // but the key is to update its is_enabled state if these details are what project card uses.
                     is_enabled: newEnabledState 
                   }
@@ -2890,10 +2890,10 @@ export function ModrinthSearchV2({
         console.error(`Error ${toastMessage.toLowerCase()} Opferclient-Pack-Mod:`, err);
       });
       
-      return; // Exit after handling NoRisk pack item
+      return; // Exit after handling Opfer pack item
     }
 
-    // Regular content toggle using SHA1 hash (for non-NoRisk pack items)
+    // Regular content toggle using SHA1 hash (for non-Opfer pack items)
     if (!sha1Hash) {
       toast.error(t('content.install.toggle_missing_hash'));
       return;
@@ -2909,7 +2909,7 @@ export function ModrinthSearchV2({
           sha1_hash: sha1Hash,
           enabled: newEnabledState,
           content_type: nrContentType, // Add mapped content_type
-          norisk_mod_identifier: undefined, // Explicitly undefined for non-NoRisk items
+          opfer_mod_identifier: undefined, // Explicitly undefined for non-Opfer items
         };
         
         await toggleContentFromProfile(payload);
@@ -2961,31 +2961,31 @@ export function ModrinthSearchV2({
   // Define helper objects/functions at the component scope
   const defaultErrorContentStatus: ContentInstallStatus = {
     is_installed: false,
-    is_included_in_norisk_pack: false,
+    is_included_in_opfer_pack: false,
     is_specific_version_in_pack: false,
     is_enabled: null,
     found_item_details: null,
-    norisk_pack_item_details: null,
+    opfer_pack_item_details: null,
   };
 
-  // Helper function to get NoRisk status for a project
-  const getProjectNoRiskStatus = (project: UnifiedModSearchResult): 'blocked' | 'warning' | null => {
-    console.log('[getProjectNoRiskStatus] Checking project:', project.title, 'ID:', project.project_id);
-    console.log('[getProjectNoRiskStatus] Config loaded:', blockedModsConfigLoaded);
+  // Helper function to get Opfer status for a project
+  const getProjectOpferStatus = (project: UnifiedModSearchResult): 'blocked' | 'warning' | null => {
+    console.log('[getProjectOpferStatus] Checking project:', project.title, 'ID:', project.project_id);
+    console.log('[getProjectOpferStatus] Config loaded:', blockedModsConfigLoaded);
     
     if (!blockedModsConfigLoaded) {
-      console.log('[getProjectNoRiskStatus] Config not loaded yet, returning null');
+      console.log('[getProjectOpferStatus] Config not loaded yet, returning null');
       return null;
     }
     
-    const result = getModNoRiskStatus('', project.project_id, null);
-    console.log('[getProjectNoRiskStatus] Result for', project.project_id, ':', result);
+    const result = getModOpferStatus('', project.project_id, null);
+    console.log('[getProjectOpferStatus] Result for', project.project_id, ':', result);
     return result;
   };
 
   // Helper function to check if a project is blocked (for backward compatibility)
   const isProjectBlocked = (project: UnifiedModSearchResult): boolean => {
-    return getProjectNoRiskStatus(project) === 'blocked';
+    return getProjectOpferStatus(project) === 'blocked';
   };
 
   return (
@@ -3053,7 +3053,7 @@ export function ModrinthSearchV2({
                   const currentVersionFilters = versionFilters[hit.project_id] || { gameVersions: [], loaders: [], versionType: 'all' };
                   const currentVersionDropdownUIState = versionDropdownUIState[hit.project_id] || { showAllGameVersions: false, gameVersionSearchTerm: '' };
                   const currentOpenVersionDropdowns = openVersionDropdowns[hit.project_id] || { type: false, gameVersion: false, loader: false };
-                  const projectNoRiskStatus = getProjectNoRiskStatus(hit);
+                  const projectOpferStatus = getProjectOpferStatus(hit);
 
                   return (
                     <ModrinthProjectCardV2
@@ -3098,7 +3098,7 @@ export function ModrinthSearchV2({
                           : handleToggleEnableVersion
                       }
                       isBlocked={isProjectBlocked(hit)}
-                      projectNoRiskStatus={projectNoRiskStatus}
+                      projectOpferStatus={projectOpferStatus}
                       onProjectClick={onProjectClick}
                     />
                   );
@@ -3150,7 +3150,7 @@ export function ModrinthSearchV2({
                   const currentVersionFilters = versionFilters[hit.project_id] || { gameVersions: [], loaders: [], versionType: 'all' };
                   const currentVersionDropdownUIState = versionDropdownUIState[hit.project_id] || { showAllGameVersions: false, gameVersionSearchTerm: '' };
                   const currentOpenVersionDropdowns = openVersionDropdowns[hit.project_id] || { type: false, gameVersion: false, loader: false };
-                  const projectNoRiskStatus = getProjectNoRiskStatus(hit);
+                  const projectOpferStatus = getProjectOpferStatus(hit);
 
                   return (
                     <ModrinthProjectCardV2
@@ -3195,7 +3195,7 @@ export function ModrinthSearchV2({
                           : handleToggleEnableVersion
                       }
                       isBlocked={isProjectBlocked(hit)}
-                      projectNoRiskStatus={projectNoRiskStatus}
+                      projectOpferStatus={projectOpferStatus}
                       onProjectClick={onProjectClick}
                     />
                   );

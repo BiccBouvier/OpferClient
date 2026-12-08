@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::state::db::*;
+use opferclient_launcher_v3_lib::state::db::*;
 use sqlx::Row;
 
 #[tokio::test]
@@ -295,7 +295,7 @@ async fn the_profile_schema_is_what_we_think() {
             "created",
             "last_played",
             "state",
-            "selected_norisk_pack_id",
+            "selected_opfer_pack_id",
             "source_standard_profile_id",
             "group_name",
             "use_shared_minecraft_folder",
@@ -306,7 +306,7 @@ async fn the_profile_schema_is_what_we_think() {
             "settings",
             "banner",
             "background",
-            "norisk_information",
+            "opfer_information",
             "modpack_info",
             "extra",
             "updated_at",
@@ -360,7 +360,7 @@ async fn several_profiles_may_share_a_path() {
     for id in ["a", "b", "c"] {
         sqlx::query(
             "INSERT INTO profiles (id, name, path, game_version, loader, created)
-             VALUES (?1, 'n', 'noriskclient/new', '1.21.1', 'fabric', 0)",
+             VALUES (?1, 'n', 'opferclient/new', '1.21.1', 'fabric', 0)",
         )
         .bind(id)
         .execute(&pool)
@@ -398,7 +398,7 @@ async fn deleting_a_profile_takes_its_children() {
     .await
     .unwrap();
     sqlx::query(
-        "INSERT INTO profile_disabled_norisk_mods
+        "INSERT INTO profile_disabled_opfer_mods
              (profile_id, pack_id, mod_id, game_version, loader)
          VALUES ('p', 'pack', 'mod', '1.21.1', 'fabric')",
     )
@@ -415,7 +415,7 @@ async fn deleting_a_profile_takes_its_children() {
         .fetch_one(&pool)
         .await
         .unwrap();
-    let disabled: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM profile_disabled_norisk_mods")
+    let disabled: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM profile_disabled_opfer_mods")
         .fetch_one(&pool)
         .await
         .unwrap();

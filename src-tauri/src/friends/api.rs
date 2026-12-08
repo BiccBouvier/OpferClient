@@ -1,11 +1,11 @@
 use crate::config::HTTP_CLIENT;
 use crate::error::{AppError, Result};
-use crate::utils::http_client::{nrc_delete, nrc_get, nrc_post, nrc_put};
+use crate::utils::http_client::{opc_delete, opc_get, opc_post, opc_put};
 use crate::friends::models::{
     ApiFriendsInformationDto, ApiFriendsUser, FriendRequestState, FriendRequestUser,
     FriendRequestWithUsers, FriendsFriendUser, FriendsUser, OnlineState,
 };
-use crate::minecraft::api::norisk_api::NoRiskApi;
+use crate::minecraft::api::opfer_api::OpferApi;
 use log::{debug, error, trace};
 use uuid::Uuid;
 
@@ -67,17 +67,17 @@ impl FriendsApi {
     }
 
     pub async fn get_friends(
-        norisk_token: &str,
+        opfer_token: &str,
         uuid: &Uuid,
         is_experimental: bool,
     ) -> Result<FriendsInformationDto> {
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}", base_url, uuid);
 
         trace!("[Friends API] Fetching friends for {}", uuid);
 
-        let api_response = nrc_get(&url)
-            .bearer(norisk_token)
+        let api_response = opc_get(&url)
+            .bearer(opfer_token)
             .json::<ApiFriendsInformationDto>("Friends get")
             .await?;
 
@@ -181,17 +181,17 @@ impl FriendsApi {
     }
 
     pub async fn get_current_user(
-        norisk_token: &str,
+        opfer_token: &str,
         username: &str,
         is_experimental: bool,
     ) -> Result<FriendsUser> {
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/user", base_url);
 
         trace!("[Friends API] Fetching current user data");
 
-        let api_response = nrc_get(&url)
-            .bearer(norisk_token)
+        let api_response = opc_get(&url)
+            .bearer(opfer_token)
             .json::<ApiFriendsUser>("Friends get user")
             .await?;
 
@@ -199,101 +199,101 @@ impl FriendsApi {
     }
 
     pub async fn send_friend_request(
-        norisk_token: &str,
+        opfer_token: &str,
         target_name: &str,
         is_experimental: bool,
     ) -> Result<()> {
         let target_uuid = Self::get_uuid_from_username(target_name).await?;
 
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}/add", base_url, target_uuid);
 
         debug!("[Friends API] Sending friend request to {} ({})", target_name, target_uuid);
 
-        nrc_post(&url)
-            .bearer(norisk_token)
+        opc_post(&url)
+            .bearer(opfer_token)
             .expect_success("Friends send request")
             .await
     }
 
     pub async fn accept_friend_request(
-        norisk_token: &str,
+        opfer_token: &str,
         target_name: &str,
         is_experimental: bool,
     ) -> Result<()> {
         let target_uuid = Self::get_uuid_from_username(target_name).await?;
 
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}/add", base_url, target_uuid);
 
         debug!("[Friends API] Accepting friend request from {} ({})", target_name, target_uuid);
 
-        nrc_post(&url)
-            .bearer(norisk_token)
+        opc_post(&url)
+            .bearer(opfer_token)
             .expect_success("Friends accept request")
             .await
     }
 
     pub async fn deny_friend_request(
-        norisk_token: &str,
+        opfer_token: &str,
         target_name: &str,
         is_experimental: bool,
     ) -> Result<()> {
         let target_uuid = Self::get_uuid_from_username(target_name).await?;
 
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}/remove", base_url, target_uuid);
 
         debug!("[Friends API] Denying friend request from {} ({})", target_name, target_uuid);
 
-        nrc_delete(&url)
-            .bearer(norisk_token)
+        opc_delete(&url)
+            .bearer(opfer_token)
             .expect_success("Friends deny request")
             .await
     }
 
     pub async fn remove_friend(
-        norisk_token: &str,
+        opfer_token: &str,
         target_name: &str,
         is_experimental: bool,
     ) -> Result<()> {
         let target_uuid = Self::get_uuid_from_username(target_name).await?;
 
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}/remove", base_url, target_uuid);
 
         debug!("[Friends API] Removing friend {} ({})", target_name, target_uuid);
 
-        nrc_delete(&url)
-            .bearer(norisk_token)
+        opc_delete(&url)
+            .bearer(opfer_token)
             .expect_success("Friends remove")
             .await
     }
 
     pub async fn update_status(
-        norisk_token: &str,
+        opfer_token: &str,
         new_status: OnlineState,
         is_experimental: bool,
     ) -> Result<OnlineState> {
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/status", base_url);
 
         debug!("[Friends API] Updating status to {:?}", new_status);
 
-        nrc_post(&url)
-            .bearer(norisk_token)
+        opc_post(&url)
+            .bearer(opfer_token)
             .json_body(&new_status)
             .json::<OnlineState>("Friends update status")
             .await
     }
 
     pub async fn update_privacy_setting(
-        norisk_token: &str,
+        opfer_token: &str,
         setting: &str,
         value: bool,
         is_experimental: bool,
     ) -> Result<()> {
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
 
         let endpoint = match setting {
             "showServer" => "show-server",
@@ -306,27 +306,27 @@ impl FriendsApi {
 
         debug!("[Friends API] Updating privacy {} to {}", endpoint, value);
 
-        nrc_put(&url)
-            .bearer(norisk_token)
+        opc_put(&url)
+            .bearer(opfer_token)
             .json_body(&value)
             .expect_success("Friends update privacy")
             .await
     }
 
     pub async fn toggle_ping(
-        norisk_token: &str,
+        opfer_token: &str,
         friend_name: &str,
         is_experimental: bool,
     ) -> Result<bool> {
         let target_uuid = Self::get_uuid_from_username(friend_name).await?;
 
-        let base_url = NoRiskApi::get_api_base(is_experimental);
+        let base_url = OpferApi::get_api_base(is_experimental);
         let url = format!("{}/friends/{}/toggle-ping", base_url, target_uuid);
 
         debug!("[Friends API] Toggling ping for {} ({})", friend_name, target_uuid);
 
-        nrc_post(&url)
-            .bearer(norisk_token)
+        opc_post(&url)
+            .bearer(opfer_token)
             .json::<bool>("Friends toggle ping")
             .await
     }

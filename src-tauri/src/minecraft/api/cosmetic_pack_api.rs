@@ -1,6 +1,6 @@
 use crate::config::{ProjectDirsExt, HTTP_CLIENT, LAUNCHER_DIRECTORY};
 use crate::error::Result;
-use crate::utils::http_client::nrc_get;
+use crate::utils::http_client::opc_get;
 use crate::minecraft::dto::cosmetic_outfit::{CosmeticFeature, CosmeticSettings, CosmeticTransform};
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -23,15 +23,15 @@ fn versioned_cdn_url(pack: &str, parsed: &ParsedPack, object_path: &str) -> Stri
     }
 }
 
-fn noriskclient_dir() -> PathBuf {
+fn opferclient_dir() -> PathBuf {
     LAUNCHER_DIRECTORY
         .meta_dir()
         .join("assets")
-        .join("noriskclient")
+        .join("opferclient")
 }
 
 fn local_index_path(pack: &str) -> PathBuf {
-    noriskclient_dir()
+    opferclient_dir()
         .join("indexes")
         .join(format!("{}.json", pack))
 }
@@ -41,7 +41,7 @@ pub fn local_object_path(pack: &str, hash: &str) -> Option<PathBuf> {
         return None;
     }
     Some(
-        noriskclient_dir()
+        opferclient_dir()
             .join(pack)
             .join("objects")
             .join(&hash[..2])
@@ -88,7 +88,7 @@ pub async fn load_pack_index(pack: &str) -> Result<ParsedPack> {
     }
 
     let url = format!("https://api.norisk.gg/api/v1/launcher/pack/{}", pack);
-    let index: Value = nrc_get(url).json::<Value>("Cosmetic pack index").await?;
+    let index: Value = opc_get(url).json::<Value>("Cosmetic pack index").await?;
     Ok(parse_index(&index))
 }
 
@@ -235,7 +235,7 @@ pub async fn resolve_pack_cosmetic(
     let meta_path = parsed.by_uuid.get(cosmetic_id)?.clone();
 
     let dir = &meta_path[..meta_path.rfind('/').map(|i| i + 1).unwrap_or(0)];
-    let base = &meta_path[dir.len()..meta_path.len().saturating_sub(".norisk.json".len())];
+    let base = &meta_path[dir.len()..meta_path.len().saturating_sub(".opfer.json".len())];
 
     let geo_path = format!("{}{}.geo.json", dir, base);
     let anim_path = format!("{}{}.animation.json", dir, base);

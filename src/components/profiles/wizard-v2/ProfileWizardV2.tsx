@@ -19,8 +19,8 @@ import type { ChosenIcon } from "../IconPicker";
 import { uploadProfileImages } from "../../../services/profile-service";
 import { toast } from "react-hot-toast";
 import { Tooltip } from "../../ui/Tooltip";
-import type { NoriskModpacksConfig } from "../../../types/noriskPacks";
-import { extractNrcCompatibility, type NrcCompatibilityData } from "../../../utils/nrc-compatibility";
+import type { OpferModpacksConfig } from "../../../types/opferPacks";
+import { extractOpcCompatibility, type OpcCompatibilityData } from "../../../utils/opc-compatibility";
 import { useTranslation } from "react-i18next";
 import { parseErrorMessage } from "../../../utils/error-utils";
 import { loadPacks } from "../../../hooks/usePacks";
@@ -36,15 +36,15 @@ import {
 import { DEFAULT_IMPORT_SELECTION, type ExternalInstanceRef } from "../../../types/launcherImport";
 import { useNavigate } from "react-router-dom";
 
-function NrcCompatibleTooltipContent() {
+function OpcCompatibleTooltipContent() {
   const { t } = useTranslation();
   return (
     <div className="space-y-2">
-      <div className="text-sm text-white">{t('profiles.wizard.nrcCompatible')}</div>
+      <div className="text-sm text-white">{t('profiles.wizard.opcCompatible')}</div>
       <div className="flex items-start gap-2">
         <Icon icon="solar:lightbulb-bold" className="text-yellow-400 text-base flex-shrink-0" />
         <div className="text-gray-300 text-xs italic">
-          {t('profiles.wizard.nrcFeaturesAvailable')}
+          {t('profiles.wizard.opcFeaturesAvailable')}
         </div>
       </div>
     </div>
@@ -90,8 +90,8 @@ export function ProfileWizardV2({
   const [selectedLoader, setSelectedLoader] = useState<ModLoader>("fabric");
   const [selectedLoaderVersion, setSelectedLoaderVersion] = useState<string | null>(null);
 
-  // NRC compatibility data
-  const [nrcCompatibility, setNrcCompatibility] = useState<NrcCompatibilityData | null>(null);
+  // OPC compatibility data
+  const [opcCompatibility, setOpcCompatibility] = useState<OpcCompatibilityData | null>(null);
 
   useEffect(() => {
     const loadMinecraftVersions = async () => {
@@ -127,17 +127,17 @@ export function ProfileWizardV2({
     loadMinecraftVersions();
   }, []);
 
-  // Load NRC compatibility data in parallel
+  // Load OPC compatibility data in parallel
   useEffect(() => {
-    const loadNrcCompatibility = async () => {
+    const loadOpcCompatibility = async () => {
       try {
-        const packsConfig: NoriskModpacksConfig = { packs: await loadPacks(), repositories: {} };
-        setNrcCompatibility(extractNrcCompatibility(packsConfig));
+        const packsConfig: OpferModpacksConfig = { packs: await loadPacks(), repositories: {} };
+        setOpcCompatibility(extractOpcCompatibility(packsConfig));
       } catch (err) {
-        logError(`Failed to load NRC compatibility: ${err}`);
+        logError(`Failed to load OPC compatibility: ${err}`);
       }
     };
-    loadNrcCompatibility();
+    loadOpcCompatibility();
   }, []);
 
   const filteredVersions = minecraftVersions
@@ -175,7 +175,7 @@ export function ProfileWizardV2({
     loader: ModLoader;
     loaderVersion: string | null;
     memoryMaxMb: number;
-    selectedNoriskPackId: string | null;
+    selectedOpferPackId: string | null;
     use_shared_minecraft_folder?: boolean;
     chosenIcon: ChosenIcon;
   }) => {
@@ -186,7 +186,7 @@ export function ProfileWizardV2({
       game_version: profileData.minecraftVersion,
       loader: profileData.loader,
       loader_version: profileData.loaderVersion || undefined,
-      selected_norisk_pack_id: profileData.selectedNoriskPackId || undefined,
+      selected_opfer_pack_id: profileData.selectedOpferPackId || undefined,
       use_shared_minecraft_folder: profileData.use_shared_minecraft_folder,
     };
 
@@ -292,7 +292,7 @@ export function ProfileWizardV2({
         {/* Version List */}
         <div className="max-h-96 overflow-y-auto overflow-x-hidden scrollbar-hide grid grid-cols-3 gap-3">
           {filteredVersions.map(version => {
-            const isNrcCompatible = nrcCompatibility?.compatibleVersions.has(version.id);
+            const isOpcCompatible = opcCompatibility?.compatibleVersions.has(version.id);
 
             return (
               <div
@@ -308,10 +308,10 @@ export function ProfileWizardV2({
                 } : {}}
                 onClick={() => setSelectedVersion(version.id)}
               >
-                {/* NRC Compatibility Star */}
-                {isNrcCompatible && (
+                {/* OPC Compatibility Star */}
+                {isOpcCompatible && (
                   <div className="absolute top-2 right-2 z-10">
-                    <Tooltip content={<NrcCompatibleTooltipContent />}>
+                    <Tooltip content={<OpcCompatibleTooltipContent />}>
                       <div className="flex items-center justify-center w-6 h-6 rounded-full">
                         <Icon icon="solar:star-bold" className="w-4 h-4 text-yellow-400" />
                       </div>
@@ -445,7 +445,7 @@ export function ProfileWizardV2({
         onNext={handleStep2Next}
         onBack={handleBackToStep1}
         selectedMinecraftVersion={selectedVersion}
-        nrcCompatibility={nrcCompatibility}
+        opcCompatibility={opcCompatibility}
       />
     );
   }

@@ -5,14 +5,14 @@ use crate::minecraft::api::cosmetic_icons::{
     creator_code_icon_url, icon_url_for_uuid, CREATOR_CODE_ICON_UUID,
 };
 use crate::minecraft::api::mc_api::MinecraftApiService;
-use crate::minecraft::dto::norisk_user::NoRiskUserMinimal;
+use crate::minecraft::dto::opfer_user::OpferUserMinimal;
 use crate::state::state_manager::State;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 const CREATOR_CODE_VALID_MS: u64 = 14 * 24 * 60 * 60 * 1000;
 
-async fn minimal_user(target: &Uuid) -> Result<NoRiskUserMinimal, CommandError> {
+async fn minimal_user(target: &Uuid) -> Result<OpferUserMinimal, CommandError> {
     let ctx = account_ctx(None).await?;
     let requester = ctx
         .account_uuid
@@ -70,7 +70,7 @@ pub async fn get_selected_player_icon_cached(
         .await)
 }
 
-fn selected_icon_from_user(user: &NoRiskUserMinimal) -> SelectedIconDto {
+fn selected_icon_from_user(user: &OpferUserMinimal) -> SelectedIconDto {
     let current_icon = user.custom_icon_info.current_icon.as_deref();
     let mut url = current_icon.and_then(|i| icon_url_for_uuid(Some(i)));
 
@@ -86,7 +86,7 @@ fn selected_icon_from_user(user: &NoRiskUserMinimal) -> SelectedIconDto {
 
     SelectedIconDto {
         url,
-        plus: user.is_norisk_plus(),
+        plus: user.is_opfer_plus(),
     }
 }
 

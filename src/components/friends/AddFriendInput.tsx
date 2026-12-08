@@ -4,7 +4,7 @@ import { Icon } from "@iconify/react";
 import { useFriendsStore } from "../../store/friends-store";
 import { useThemeStore } from "../../store/useThemeStore";
 import { cn } from "../../lib/utils";
-import { translateApiError } from "../../utils/nrc-error-translations";
+import { translateApiError } from "../../utils/opc-error-translations";
 
 export function AddFriendInput() {
   const { t } = useTranslation();

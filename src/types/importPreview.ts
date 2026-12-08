@@ -15,7 +15,7 @@ export interface ImportSecurityReport {
   strippedProfileFlags: string[];
 }
 
-export type ImportPackType = "noriskpack" | "mrpack" | "curseforge";
+export type ImportPackType = "opferpack" | "mrpack" | "curseforge";
 
 export type UnknownContentReason =
   | "no_hash"
@@ -42,7 +42,7 @@ export interface ExecutableContentReport {
   truncated: boolean;
 }
 
-export interface NoriskPackOffer {
+export interface OpferPackOffer {
   packId: string;
   preselected: boolean;
 }
@@ -61,6 +61,6 @@ export interface ImportPackPreview {
   overrideFileCount: number;
   security: ImportSecurityReport;
   provenance: ProvenanceReport;
-  noriskPack: NoriskPackOffer;
+  opferPack: OpferPackOffer;
   executableContent: ExecutableContentReport;
 }

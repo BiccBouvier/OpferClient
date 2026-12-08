@@ -1,7 +1,7 @@
 use chrono::DateTime;
-use noriskclient_launcher_v3_lib::state::db;
-use noriskclient_launcher_v3_lib::state::profile_state::{ModLoader, NoriskModIdentifier, Profile};
-use noriskclient_launcher_v3_lib::state::profile_store::*;
+use opferclient_launcher_v3_lib::state::db;
+use opferclient_launcher_v3_lib::state::profile_state::{ModLoader, OpferModIdentifier, Profile};
+use opferclient_launcher_v3_lib::state::profile_store::*;
 use sqlx::Row;
 use std::collections::{HashMap, HashSet};
 use uuid::Uuid;
@@ -169,8 +169,8 @@ async fn two_profiles_may_share_a_path() {
     let mut b = a.clone();
     a.id = Uuid::new_v4();
     b.id = Uuid::new_v4();
-    a.path = "noriskclient/new".to_string();
-    b.path = "noriskclient/new".to_string();
+    a.path = "opferclient/new".to_string();
+    b.path = "opferclient/new".to_string();
 
     store
         .upsert_many(&[a, b])
@@ -307,7 +307,7 @@ async fn the_lookup_columns_agree_with_the_stored_source() {
 
     assert!(!rows.is_empty(), "the corpus must contribute mods");
     for row in rows {
-        let source: noriskclient_launcher_v3_lib::state::profile_state::ModSource =
+        let source: opferclient_launcher_v3_lib::state::profile_state::ModSource =
             serde_json::from_str(&row.get::<String, _>("source")).unwrap();
         let (expected_type, expected_project, _, _) = source_lookup(&source);
         assert_eq!(row.get::<String, _>("source_type"), expected_type);
@@ -601,13 +601,13 @@ async fn a_targeted_write_never_reaches_another_profile() {
 }
 
 #[tokio::test]
-async fn norisk_statuses_are_written_one_row_at_a_time() {
+async fn opfer_statuses_are_written_one_row_at_a_time() {
     let store = store().await;
     let mut profile = corpus().into_iter().next().unwrap();
-    profile.disabled_norisk_mods_detailed.clear();
+    profile.disabled_opfer_mods_detailed.clear();
     store.upsert_many(&[profile.clone()]).await.unwrap();
 
-    let identifier = NoriskModIdentifier {
+    let identifier = OpferModIdentifier {
         pack_id: "pack-1".to_string(),
         mod_id: "some-mod".to_string(),
         game_version: "1.21.1".to_string(),
@@ -615,19 +615,19 @@ async fn norisk_statuses_are_written_one_row_at_a_time() {
     };
 
     store
-        .set_norisk_mod_statuses(profile.id, &[(identifier.clone(), false)])
+        .set_opfer_mod_statuses(profile.id, &[(identifier.clone(), false)])
         .await
         .unwrap();
     assert!(store.load_all().await.unwrap()[&profile.id]
-        .disabled_norisk_mods_detailed
+        .disabled_opfer_mods_detailed
         .contains(&identifier));
 
     store
-        .set_norisk_mod_statuses(profile.id, &[(identifier.clone(), true)])
+        .set_opfer_mod_statuses(profile.id, &[(identifier.clone(), true)])
         .await
         .unwrap();
     assert!(store.load_all().await.unwrap()[&profile.id]
-        .disabled_norisk_mods_detailed
+        .disabled_opfer_mods_detailed
         .is_empty());
 }
 
@@ -796,7 +796,7 @@ async fn a_targeted_mod_write_never_reaches_another_profile() {
     );
 }
 
-const FIXTURE_ENV: &str = "NRC_PROFILES_FIXTURE";
+const FIXTURE_ENV: &str = "OPC_PROFILES_FIXTURE";
 
 fn is_profiles_json(name: &str) -> bool {
     name == "profiles.json" || name == "profiles.json.migrated"
@@ -1163,14 +1163,14 @@ async fn real_profiles_read_through_cost() {
         {
             profile.mods.push(row_to_mod(&row).unwrap().1);
         }
-        for row in sqlx::query("SELECT * FROM profile_disabled_norisk_mods WHERE profile_id = ?1")
+        for row in sqlx::query("SELECT * FROM profile_disabled_opfer_mods WHERE profile_id = ?1")
             .bind(id.to_string())
             .fetch_all(pool)
             .await
             .unwrap()
         {
             profile
-                .disabled_norisk_mods_detailed
+                .disabled_opfer_mods_detailed
                 .insert(row_to_disabled(&row).unwrap().1);
         }
         profile
@@ -1237,13 +1237,13 @@ async fn real_profiles_read_through_cost() {
                     loader_version: p.loader_version.clone(),
                     settings: p.settings.clone(),
                     state: p.state.clone(),
-                    selected_norisk_pack_id: p.selected_norisk_pack_id.clone(),
-                    disabled_norisk_mods_detailed: p.disabled_norisk_mods_detailed.clone(),
+                    selected_opfer_pack_id: p.selected_opfer_pack_id.clone(),
+                    disabled_opfer_mods_detailed: p.disabled_opfer_mods_detailed.clone(),
                     group: p.group.clone(),
                     description: p.description.clone(),
                     banner: p.banner.clone(),
                     background: p.background.clone(),
-                    norisk_information: p.norisk_information.clone(),
+                    opfer_information: p.opfer_information.clone(),
                     modpack_info: p.modpack_info.clone(),
                     extra: p.extra.clone(),
                     ..*p
@@ -1351,10 +1351,10 @@ async fn real_profiles_read_through_cost() {
 #[ignore]
 async fn export_profiles_to_json() {
     let (Ok(source), Ok(out)) = (
-        std::env::var("NRC_EXPORT_DB"),
-        std::env::var("NRC_EXPORT_OUT"),
+        std::env::var("OPC_EXPORT_DB"),
+        std::env::var("OPC_EXPORT_OUT"),
     ) else {
-        eprintln!("set NRC_EXPORT_DB and NRC_EXPORT_OUT to run this");
+        eprintln!("set OPC_EXPORT_DB and OPC_EXPORT_OUT to run this");
         return;
     };
 
@@ -1386,7 +1386,7 @@ async fn a_profiles_file_from_before_sync_packs_upgrades_without_losing_anything
       {
         "id": "6f1d5b0a-4f1a-4c9e-9a8e-2f0f6a3b1c22",
         "name": "Old Prod Profile",
-        "path": "noriskclient/old",
+        "path": "opferclient/old",
         "game_version": "1.20.1",
         "loader": "forge",
         "loader_version": "47.4.0",

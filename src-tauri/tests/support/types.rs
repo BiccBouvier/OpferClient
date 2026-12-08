@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::support::types::*;
+use opferclient_launcher_v3_lib::support::types::*;
 
 #[test]
 fn parses_backend_request_and_tolerates_unknown_types() {

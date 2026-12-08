@@ -17,12 +17,12 @@ function getCapeErrorTranslation(key: string): string | null {
     "Incomplete": i18n.t('capes.errors.incomplete'),
     "In Review": i18n.t('capes.errors.in_review'),
     "Image does not fit the required resolution": i18n.t('capes.errors.resolution'),
-    "nrc.cosmetics.custom_cape.error.no_hash_provided": i18n.t('capes.errors.no_hash'),
-    "nrc.cosmetics.custom_cape.error.cape_not_found": i18n.t('capes.errors.not_found'),
-    "nrc.cosmetics.custom_cape.error.deletion_not_allowed": i18n.t('capes.errors.deletion_not_allowed'),
-    "nrc.cosmetics.custom_cape.error.max_cape_limit_reached": i18n.t('capes.errors.max_limit'),
-    "nrc.cosmetics.custom_cape.error.not_a_favorite": i18n.t('capes.errors.not_favorite'),
-    "nrc.core.error.user_not_found": i18n.t('capes.errors.user_not_found'),
+    "opc.cosmetics.custom_cape.error.no_hash_provided": i18n.t('capes.errors.no_hash'),
+    "opc.cosmetics.custom_cape.error.cape_not_found": i18n.t('capes.errors.not_found'),
+    "opc.cosmetics.custom_cape.error.deletion_not_allowed": i18n.t('capes.errors.deletion_not_allowed'),
+    "opc.cosmetics.custom_cape.error.max_cape_limit_reached": i18n.t('capes.errors.max_limit'),
+    "opc.cosmetics.custom_cape.error.not_a_favorite": i18n.t('capes.errors.not_favorite'),
+    "opc.core.error.user_not_found": i18n.t('capes.errors.user_not_found'),
   };
   return translations[key] || null;
 }

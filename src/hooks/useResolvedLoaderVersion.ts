@@ -10,7 +10,7 @@ export function useResolvedLoaderVersion(
     | "loader"
     | "loader_version"
     | "settings"
-    | "selected_norisk_pack_id"
+    | "selected_opfer_pack_id"
   > | null | undefined,
   refreshKey?: unknown,
 ): ResolvedLoaderVersion | null {
@@ -44,7 +44,7 @@ export function useResolvedLoaderVersion(
     profile?.settings?.overwrite_loader_versions
       ? JSON.stringify(profile.settings.overwrite_loader_versions)
       : "",
-    profile?.selected_norisk_pack_id,
+    profile?.selected_opfer_pack_id,
     refreshKey,
   ]);
 

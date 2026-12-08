@@ -4,8 +4,8 @@ import { runTrackedImport } from "./tracked-import";
 export interface PackImportOverrides {
   name?: string;
   group?: string;
-  noriskPackId?: string;
-  clearNoriskPack?: boolean;
+  opferPackId?: string;
+  clearOpferPack?: boolean;
 }
 
 export async function runPackImport(
@@ -23,8 +23,8 @@ export async function runPackImport(
         eventId,
         overrides.name,
         overrides.group,
-        overrides.noriskPackId,
-        overrides.clearNoriskPack,
+        overrides.opferPackId,
+        overrides.clearOpferPack,
       ),
   });
 }

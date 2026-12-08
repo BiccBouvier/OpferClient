@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::minecraft::downloads::mod_resolver::*;
-use noriskclient_launcher_v3_lib::state::profile_state::{Mod, ModLoader, ModSource};
+use opferclient_launcher_v3_lib::minecraft::downloads::mod_resolver::*;
+use opferclient_launcher_v3_lib::state::profile_state::{Mod, ModLoader, ModSource};
 use std::collections::HashMap;
 use std::io::Write;
 use std::path::{Path, PathBuf};

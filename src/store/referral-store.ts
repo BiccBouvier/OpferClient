@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { ReferralInfo } from "../types/launcherConfig";
 import { getReferralInfo } from "../services/referral-service";
-import { translateApiError } from "../utils/nrc-error-translations";
+import { translateApiError } from "../utils/opc-error-translations";
 
 const DISMISSED_KEY = "referral_banner_dismissed_code";
 

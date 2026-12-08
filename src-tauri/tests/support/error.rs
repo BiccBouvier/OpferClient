@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::support::error::*;
+use opferclient_launcher_v3_lib::support::error::*;
 
 #[test]
 fn maps_discord_not_linked_body() {

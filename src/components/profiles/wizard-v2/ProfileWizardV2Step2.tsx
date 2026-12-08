@@ -10,19 +10,19 @@ import { StatusMessage } from "../../ui/StatusMessage";
 import { useThemeStore } from "../../../store/useThemeStore";
 import { Select } from "../../ui/Select";
 import { Tooltip } from "../../ui/Tooltip";
-import type { NrcCompatibilityData } from "../../../utils/nrc-compatibility";
+import type { OpcCompatibilityData } from "../../../utils/opc-compatibility";
 import { useTranslation } from "react-i18next";
 import { parseErrorMessage } from "../../../utils/error-utils";
 
-function NrcLoaderCompatibleTooltipContent() {
+function OpcLoaderCompatibleTooltipContent() {
   const { t } = useTranslation();
   return (
     <div className="space-y-2">
-      <div className="text-sm text-white">{t('profiles.wizard.nrcLoaderCompatible')}</div>
+      <div className="text-sm text-white">{t('profiles.wizard.opcLoaderCompatible')}</div>
       <div className="flex items-start gap-2">
         <Icon icon="solar:lightbulb-bold" className="text-yellow-400 text-base flex-shrink-0" />
         <div className="text-gray-300 text-xs italic">
-          {t('profiles.wizard.nrcLoaderFeatures')}
+          {t('profiles.wizard.opcLoaderFeatures')}
         </div>
       </div>
     </div>
@@ -41,7 +41,7 @@ interface ProfileWizardV2Step2Props {
   onNext: (selectedLoader: ModLoader, selectedLoaderVersion: string | null) => void;
   onBack: () => void;
   selectedMinecraftVersion: string;
-  nrcCompatibility: NrcCompatibilityData | null;
+  opcCompatibility: OpcCompatibilityData | null;
 }
 
 export function ProfileWizardV2Step2({
@@ -49,7 +49,7 @@ export function ProfileWizardV2Step2({
   onNext,
   onBack,
   selectedMinecraftVersion,
-  nrcCompatibility
+  opcCompatibility
 }: ProfileWizardV2Step2Props) {
   const { t } = useTranslation();
   const accentColor = useThemeStore((state) => state.accentColor);
@@ -315,7 +315,7 @@ export function ProfileWizardV2Step2({
           {modLoaders.map(loader => {
             const isUnavailable = unavailableLoaders.has(loader.key);
             const isDisabled = isUnavailable && loader.key !== "vanilla";
-            const isNrcCompatible = nrcCompatibility
+            const isOpcCompatible = opcCompatibility
               ?.compatibleLoadersByVersion
               .get(selectedMinecraftVersion)
               ?.has(loader.key) ?? false;
@@ -343,10 +343,10 @@ export function ProfileWizardV2Step2({
                 }}
                 onClick={() => !isDisabled && setSelectedLoader(loader.key)}
               >
-                {/* NRC Compatibility Star */}
-                {isNrcCompatible && !isDisabled && (
+                {/* OPC Compatibility Star */}
+                {isOpcCompatible && !isDisabled && (
                   <div className="absolute top-2 right-2 z-20">
-                    <Tooltip content={<NrcLoaderCompatibleTooltipContent />}>
+                    <Tooltip content={<OpcLoaderCompatibleTooltipContent />}>
                       <div className="flex items-center justify-center w-6 h-6 rounded-full">
                         <Icon icon="solar:star-bold" className="w-4 h-4 text-yellow-400 drop-shadow-lg" />
                       </div>

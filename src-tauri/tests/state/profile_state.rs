@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::state::profile_state::*;
-use noriskclient_launcher_v3_lib::utils::profile_utils::{
+use opferclient_launcher_v3_lib::state::profile_state::*;
+use opferclient_launcher_v3_lib::utils::profile_utils::{
     ContentType, GenericModrinthInfo, LocalContentItem,
 };
 use std::collections::{HashMap, HashSet};
@@ -50,7 +50,7 @@ fn item_for(id: Option<String>, project_id: Option<&str>) -> LocalContentItem {
         curseforge_info: None,
         platform: None,
         source_type: None,
-        norisk_info: None,
+        opfer_info: None,
         fallback_version: None,
         id,
         associated_loader: None,
@@ -159,7 +159,7 @@ fn replacing_keeps_the_entry_identity_and_user_choices() {
     existing.modpack_origin = Some("modrinth:abc".to_string());
     let original_id = existing.id;
 
-    let payload = noriskclient_launcher_v3_lib::commands::content_command::InstallContentPayload {
+    let payload = opferclient_launcher_v3_lib::commands::content_command::InstallContentPayload {
         profile_id: Uuid::new_v4(),
         project_id: "7P86n6Vg".to_string(),
         version_id: "MtfON55Y".to_string(),
@@ -172,7 +172,7 @@ fn replacing_keeps_the_entry_identity_and_user_choices() {
         content_type: ContentType::Mod,
         loaders: Some(vec!["fabric".to_string()]),
         game_versions: Some(vec!["26.1".to_string()]),
-        source: noriskclient_launcher_v3_lib::integrations::unified_mod::ModPlatform::Modrinth,
+        source: opferclient_launcher_v3_lib::integrations::unified_mod::ModPlatform::Modrinth,
     };
 
     let new_source = ModSource::Modrinth {
@@ -273,7 +273,7 @@ const REAL_CORPUS: &str = include_str!("../../fixtures/profile_corpus_real.json"
 fn canonical(profile: &Profile) -> serde_json::Value {
     let mut value = serde_json::to_value(profile).expect("profile must serialize");
     if let Some(set) = value
-        .get_mut("disabled_norisk_mods_detailed")
+        .get_mut("disabled_opfer_mods_detailed")
         .and_then(|v| v.as_array_mut())
     {
         set.sort_by_key(|entry| entry.to_string());
@@ -312,7 +312,7 @@ fn the_corpus_round_trips_through_serde_without_loss() {
 
         let mut expected = raw.clone();
         if let Some(set) = expected
-            .get_mut("disabled_norisk_mods_detailed")
+            .get_mut("disabled_opfer_mods_detailed")
             .and_then(|v| v.as_array_mut())
         {
             set.sort_by_key(|entry| entry.to_string());
@@ -391,8 +391,8 @@ fn adding_a_field_to_profile_must_break_this_test() {
         settings: _,
         state: _,
         mods: _,
-        selected_norisk_pack_id: _,
-        disabled_norisk_mods_detailed: _,
+        selected_opfer_pack_id: _,
+        disabled_opfer_mods_detailed: _,
         source_standard_profile_id: _,
         group: _,
         use_shared_minecraft_folder: _,
@@ -400,7 +400,7 @@ fn adding_a_field_to_profile_must_break_this_test() {
         description: _,
         banner: _,
         background: _,
-        norisk_information: _,
+        opfer_information: _,
         modpack_info: _,
         preferred_account_id: _,
         playtime_seconds: _,
@@ -544,7 +544,7 @@ fn a_transient_profile_is_never_persisted() {
 
 #[test]
 fn a_temp_path_profile_is_never_persisted() {
-    let profile = persistence_fixture("noriskclient/temp/whatever");
+    let profile = persistence_fixture("opferclient/temp/whatever");
     assert!(
         !should_persist(&profile, &HashSet::new()),
         "the temp path alone must keep a profile out of the database"

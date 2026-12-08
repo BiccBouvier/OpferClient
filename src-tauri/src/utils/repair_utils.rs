@@ -179,17 +179,17 @@ pub async fn repair_profile_mods(profile_id: Uuid) -> Result<()> {
             }
         }
 
-        // 3. Delete NoRisk pack mod files from cache
-        if let Some(pack_id) = profile.effective_norisk_pack_id().await {
-            info!("Cleaning NoRisk pack mod cache for pack: {}", pack_id);
+        // 3. Delete Opfer pack mod files from cache
+        if let Some(pack_id) = profile.effective_opfer_pack_id().await {
+            info!("Cleaning Opfer pack mod cache for pack: {}", pack_id);
 
-            let norisk_config = state.norisk_pack_manager.get_config().await;
-            match norisk_config.get_resolved_pack_definition(&pack_id) {
+            let opfer_config = state.opfer_pack_manager.get_config().await;
+            match opfer_config.get_resolved_pack_definition(&pack_id) {
                 Ok(resolved_pack) => {
-                    for norisk_mod in &resolved_pack.mods {
-                        // Get the cache path for this NoRisk mod
-                        match path_utils::get_norisk_mod_cache_path(
-                            norisk_mod,
+                    for opfer_mod in &resolved_pack.mods {
+                        // Get the cache path for this Opfer mod
+                        match path_utils::get_opfer_mod_cache_path(
+                            opfer_mod,
                             &profile.game_version,
                             profile.loader.as_str(),
                         ) {
@@ -197,33 +197,33 @@ pub async fn repair_profile_mods(profile_id: Uuid) -> Result<()> {
                                 if cache_path.exists() {
                                     match fs::remove_file(&cache_path).await {
                                         Ok(_) => {
-                                            debug!("Removed NoRisk pack mod cache file: {:?}", cache_path);
+                                            debug!("Removed Opfer pack mod cache file: {:?}", cache_path);
                                             cache_files_removed += 1;
                                         }
                                         Err(e) => {
-                                            warn!("Failed to remove NoRisk pack mod cache file {:?}: {}", cache_path, e);
+                                            warn!("Failed to remove Opfer pack mod cache file {:?}: {}", cache_path, e);
                                             cache_errors += 1;
                                         }
                                     }
                                 } else {
-                                    debug!("NoRisk pack mod cache file does not exist: {:?}", cache_path);
+                                    debug!("Opfer pack mod cache file does not exist: {:?}", cache_path);
                                 }
                             }
                             Err(e) => {
-                                warn!("Could not determine cache path for NoRisk pack mod {}: {}", 
-                                      norisk_mod.display_name.as_deref().unwrap_or(&norisk_mod.id), e);
+                                warn!("Could not determine cache path for Opfer pack mod {}: {}", 
+                                      opfer_mod.display_name.as_deref().unwrap_or(&opfer_mod.id), e);
                                 cache_errors += 1;
                             }
                         }
                     }
                 }
                 Err(e) => {
-                    warn!("Failed to get NoRisk pack definition for {}: {}", pack_id, e);
+                    warn!("Failed to get Opfer pack definition for {}: {}", pack_id, e);
                     cache_errors += 1;
                 }
             }
         } else {
-            debug!("Profile has no selected NoRisk pack, skipping NoRisk mod cache cleanup");
+            debug!("Profile has no selected Opfer pack, skipping Opfer mod cache cleanup");
         }
         
         info!("Cache cleanup completed: {} files removed, {} errors", cache_files_removed, cache_errors);

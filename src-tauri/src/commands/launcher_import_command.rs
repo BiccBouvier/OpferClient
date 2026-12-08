@@ -81,9 +81,9 @@ pub struct ImportExternalInstanceParams {
     pub selection: ImportSelection,
     pub name_override: Option<String>,
     pub group_override: Option<String>,
-    pub norisk_pack_id: Option<String>,
+    pub opfer_pack_id: Option<String>,
     #[serde(default)]
-    pub clear_norisk_pack: bool,
+    pub clear_opfer_pack: bool,
     pub event_id: Option<String>,
 }
 
@@ -109,12 +109,12 @@ pub async fn import_external_instance(
 
     let state = State::get().await?;
 
-    if params.norisk_pack_id.is_some() || params.clear_norisk_pack {
+    if params.opfer_pack_id.is_some() || params.clear_opfer_pack {
         if let Ok(mut profile) = state.profile_manager.get_profile(profile_id).await {
-            profile.selected_norisk_pack_id = if params.clear_norisk_pack {
+            profile.selected_opfer_pack_id = if params.clear_opfer_pack {
                 None
             } else {
-                params.norisk_pack_id
+                params.opfer_pack_id
             };
             if let Err(e) = state
                 .profile_manager
@@ -122,7 +122,7 @@ pub async fn import_external_instance(
                 .await
             {
                 log::error!(
-                    "Failed to apply the NoRisk pack choice to imported profile {}: {}",
+                    "Failed to apply the Opfer pack choice to imported profile {}: {}",
                     profile_id,
                     e
                 );

@@ -5,7 +5,7 @@ import { useProfileStore } from "../store/profile-store";
 import { parseErrorMessage } from "../utils/error-utils";
 import { useConfirmDialog } from "./useConfirmDialog";
 
-function isNoRiskProfile(profile: Profile): boolean {
+function isOpferProfile(profile: Profile): boolean {
   return profile.is_standard_version || !!profile.source_standard_profile_id;
 }
 
@@ -15,11 +15,11 @@ export function useDeleteProfile() {
 
   const requestDelete = async (profile: Profile): Promise<boolean> => {
     const name = profile.name;
-    const noRisk = isNoRiskProfile(profile);
+    const opfer = isOpferProfile(profile);
     const confirmed = await confirm({
       title: t("profiles.deleteProfileTitle"),
-      message: noRisk
-        ? t("profiles.deleteNoRiskProfileMessage", { name })
+      message: opfer
+        ? t("profiles.deleteOpferProfileMessage", { name })
         : t("profiles.deleteConfirmMessage", { name }),
       confirmText: t("profiles.deleteConfirm"),
       cancelText: t("profiles.cancelAction"),

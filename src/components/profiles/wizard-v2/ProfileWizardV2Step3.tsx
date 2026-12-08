@@ -12,7 +12,7 @@ import { RangeSlider } from "../../ui/RangeSlider";
 import { Card } from "../../ui/Card";
 import { Checkbox } from "../../ui/Checkbox";
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
-import { NoriskModEntryDefinition, NoriskModpacksConfig, NoriskPackDefinition } from "../../../types/noriskPacks";
+import { OpferModEntryDefinition, OpferModpacksConfig, OpferPackDefinition } from "../../../types/opferPacks";
 import { loadPacks, usePacks } from "../../../hooks/usePacks";
 import { useTranslation } from "react-i18next";
 import { useGlobalModal } from "../../../hooks/useGlobalModal";
@@ -35,7 +35,7 @@ interface ProfileWizardV2Step3Props {
         loader: ModLoader;
         loaderVersion: string | null;
         memoryMaxMb: number;
-        selectedNoriskPackId: string | null;
+        selectedOpferPackId: string | null;
         use_shared_minecraft_folder?: boolean;
         chosenIcon: ChosenIcon;
     }) => void;
@@ -63,8 +63,8 @@ export function ProfileWizardV2Step3({
     const [memoryMaxMb, setMemoryMaxMb] = useState<number>(0);
     const [systemRamMb, setSystemRamMb] = useState<number>(16384);
     const [recommendedRam, setRecommendedRam] = useState<number>(0);
-    const [selectedNoriskPackId, setSelectedNoriskPackId] = useState<string | null>(null);
-    const { packs: noriskPacks, loading: packsLoading } = usePacks();
+    const [selectedOpferPackId, setSelectedOpferPackId] = useState<string | null>(null);
+    const { packs: opferPacks, loading: packsLoading } = usePacks();
     const [packCompatibilityWarning, setPackCompatibilityWarning] = useState<string | null>(null);
     const [showYellowWarning, setShowYellowWarning] = useState(false);
     const [showAdvancedSettings, setShowAdvancedSettings] = useState(false);
@@ -116,13 +116,13 @@ export function ProfileWizardV2Step3({
     const [creating, setCreating] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const defaultNoriskPackId = noriskPacks["norisk-prod"]
-        ? "norisk-prod"
-        : Object.keys(noriskPacks)[0] ?? null;
+    const defaultOpferPackId = opferPacks["opfer-prod"]
+        ? "opfer-prod"
+        : Object.keys(opferPacks)[0] ?? null;
 
     useEffect(() => {
-        if (defaultNoriskPackId) setSelectedNoriskPackId(defaultNoriskPackId);
-    }, [defaultNoriskPackId]);
+        if (defaultOpferPackId) setSelectedOpferPackId(defaultOpferPackId);
+    }, [defaultOpferPackId]);
 
     const getLoaderDisplayName = (loader: ModLoader) => {
         const names = {
@@ -143,7 +143,7 @@ export function ProfileWizardV2Step3({
     // Check pack compatibility when selection changes
     useEffect(() => {
         const checkPackCompatibility = async () => {
-            if (!selectedNoriskPackId || selectedNoriskPackId === "") {
+            if (!selectedOpferPackId || selectedOpferPackId === "") {
                 setPackCompatibilityWarning(null);
                 setShowYellowWarning(false);
                 return;
@@ -158,7 +158,7 @@ export function ProfileWizardV2Step3({
                 const resolvedPacks = { packs: await loadPacks() };
 
                 // Check if the selected pack has Opferclient mods for this version/loader
-                const selectedPack = resolvedPacks.packs[selectedNoriskPackId];
+                const selectedPack = resolvedPacks.packs[selectedOpferPackId];
 
                 if (!selectedPack) {
                     setShowYellowWarning(true);
@@ -169,9 +169,9 @@ export function ProfileWizardV2Step3({
                 const mods = selectedPack.mods || [];
 
                 // Check if any Opferclient mod exists and is compatible with the selected version/loader
-                const hasCompatibleNoRiskClient = mods.some((mod: NoriskModEntryDefinition) => {
+                const hasCompatibleOpferclient = mods.some((mod: OpferModEntryDefinition) => {
                     // Check if this is a Opferclient mod
-                    if (mod.id === "noriskclient-client" || mod.id === "nrc-client") {
+                    if (mod.id === "opferclient-client" || mod.id === "opc-client") {
                         // Check if it has compatibility for the selected version and loader
                         const versionCompat = mod.compatibility?.[selectedMinecraftVersion];
                         const loaderCompat = versionCompat?.[selectedLoader];
@@ -187,10 +187,10 @@ export function ProfileWizardV2Step3({
                     return false;
                 });
 
-                console.log("Pack mods for", selectedNoriskPackId, selectedMinecraftVersion, selectedLoader, ":", mods);
-                console.log("Has compatible Opferclient:", hasCompatibleNoRiskClient);
+                console.log("Pack mods for", selectedOpferPackId, selectedMinecraftVersion, selectedLoader, ":", mods);
+                console.log("Has compatible Opferclient:", hasCompatibleOpferclient);
 
-                if (!hasCompatibleNoRiskClient) {
+                if (!hasCompatibleOpferclient) {
                     setShowYellowWarning(true);
                 }
             } catch (err) {
@@ -202,7 +202,7 @@ export function ProfileWizardV2Step3({
         };
 
         checkPackCompatibility();
-    }, [selectedNoriskPackId, selectedMinecraftVersion, selectedLoader]);
+    }, [selectedOpferPackId, selectedMinecraftVersion, selectedLoader]);
 
     // Auto-generate profile name based on loader and minecraft version
     useEffect(() => {
@@ -241,7 +241,7 @@ export function ProfileWizardV2Step3({
                 loader: selectedLoader,
                 loaderVersion: selectedLoaderVersion,
                 memoryMaxMb: effectiveMemoryMaxMb,
-                selectedNoriskPackId: selectedNoriskPackId,
+                selectedOpferPackId: selectedOpferPackId,
                 use_shared_minecraft_folder: useSharedMinecraftFolder,
                 chosenIcon: chosenIcon
             });
@@ -372,24 +372,24 @@ export function ProfileWizardV2Step3({
                 {/* Opferclient features */}
                 <div className="space-y-2">
                     <Checkbox
-                        label={t('profiles.wizard.useNrcFeatures')}
-                        checked={Boolean(selectedNoriskPackId)}
+                        label={t('profiles.wizard.useOpcFeatures')}
+                        checked={Boolean(selectedOpferPackId)}
                         onChange={(event) =>
-                            setSelectedNoriskPackId(
-                                event.target.checked ? defaultNoriskPackId : null,
+                            setSelectedOpferPackId(
+                                event.target.checked ? defaultOpferPackId : null,
                             )
                         }
                         size="lg"
-                        disabled={packsLoading || !defaultNoriskPackId}
+                        disabled={packsLoading || !defaultOpferPackId}
                     />
 
                     {showYellowWarning ? (
                         <p className="text-sm text-yellow-400 font-minecraft">
-                            {t('profiles.wizard.nrcIncompatibleWarning')}
+                            {t('profiles.wizard.opcIncompatibleWarning')}
                         </p>
                     ) : (
                         <p className="text-sm text-white/50 font-minecraft">
-                            {t('profiles.wizard.noriskPackDescription')}
+                            {t('profiles.wizard.opferPackDescription')}
                         </p>
                     )}
 

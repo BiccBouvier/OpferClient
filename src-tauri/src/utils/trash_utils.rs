@@ -194,16 +194,16 @@ pub async fn purge_expired(max_age_seconds: u64) -> Result<u64> {
     Ok(removed)
 }
 
-/// Sweeps every entry under `<profiles>/noriskclient/temp/` into the trash
+/// Sweeps every entry under `<profiles>/opferclient/temp/` into the trash
 /// (category `temp-profiles`). Called once at launcher startup.
 ///
-/// Throwaway CLI instances (`nrc-launcher temp …`) write their game dir there
+/// Throwaway CLI instances (`opc-launcher temp …`) write their game dir there
 /// and — by design — have no immediate cleanup on MC exit. This sweep clears
 /// last session's leftovers; the trash's own [`purge_expired`] retention then
 /// deletes them for good. Best-effort: every failure is logged, never escalated.
 pub async fn reap_temp_profiles() {
     let temp_root = crate::state::profile_state::default_profile_path()
-        .join("noriskclient")
+        .join("opferclient")
         .join("temp");
 
     let mut entries = match fs::read_dir(&temp_root).await {

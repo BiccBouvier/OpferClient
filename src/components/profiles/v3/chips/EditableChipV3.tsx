@@ -3,7 +3,7 @@
 /**
  * EditableChipV3 — Inline-edit chip built on top of `ThemedDropdown` so it
  * inherits the V3 accent-tinted popover recipe used everywhere else
- * (Filter/Sort/NoriskPack/Version dropdowns in LocalContentTabV3).
+ * (Filter/Sort/OpferPack/Version dropdowns in LocalContentTabV3).
  *
  * Visually identical to the local `Chip` atom in ProfileDetailViewV3 plus:
  *  · hover pen-icon + subtle white/10 bg when active

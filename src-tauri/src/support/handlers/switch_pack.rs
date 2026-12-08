@@ -1,6 +1,6 @@
 use super::{check_editable, editable_profile, from_to_data, save_profile, state};
 use crate::commands::permission_commands::has_permission_internal;
-use crate::integrations::norisk_packs::NoriskModpacksConfig;
+use crate::integrations::opfer_packs::OpferModpacksConfig;
 use crate::state::profile_state::Profile;
 use crate::support::handler::{ActionOutcome, PreparedItem, SupportContext, SupportItemHandler};
 use crate::support::types::{ActionPlanView, ItemCategory, ItemParams};
@@ -11,9 +11,9 @@ use serde_json::json;
 pub struct SwitchPackHandler;
 
 const DEV_PACK_PREFIX: &str = "dev-";
-const STAFF_PERMISSION: &str = "norisk.staff";
-const DEV_PACK_PERMISSION_PREFIX: &str = "norisk.pack.dev.";
-const VANILLA_REASON: &str = "profile_locked: vanilla profiles cannot use a NoRisk pack";
+const STAFF_PERMISSION: &str = "opfer.staff";
+const DEV_PACK_PERMISSION_PREFIX: &str = "opfer.pack.dev.";
+const VANILLA_REASON: &str = "profile_locked: vanilla profiles cannot use a Opfer pack";
 
 fn is_valid_pack_id(id: &str) -> bool {
     let mut chars = id.chars();
@@ -32,7 +32,7 @@ async fn may_view_pack(id: &str) -> bool {
     }
 }
 
-fn display_name(config: &NoriskModpacksConfig, id: &str) -> Option<String> {
+fn display_name(config: &OpferModpacksConfig, id: &str) -> Option<String> {
     config
         .packs
         .get(id)
@@ -42,13 +42,13 @@ fn display_name(config: &NoriskModpacksConfig, id: &str) -> Option<String> {
 
 fn current_pack(profile: &Profile) -> Option<String> {
     profile
-        .selected_norisk_pack_id
+        .selected_opfer_pack_id
         .clone()
         .filter(|p| !p.is_empty())
 }
 
 async fn validate_target(
-    config: &NoriskModpacksConfig,
+    config: &OpferModpacksConfig,
     profile: &Profile,
     pack: &str,
 ) -> Result<(), String> {
@@ -86,7 +86,7 @@ async fn plan(ctx: &SupportContext, params: &ItemParams) -> Result<PreparedItem,
         .and_then(|v| v.as_str())
         .map(|s| s.trim().to_string())
         .ok_or("unknown_pack: no pack given")?;
-    let config = state().await?.norisk_pack_manager.get_config().await;
+    let config = state().await?.opfer_pack_manager.get_config().await;
     validate_target(&config, profile, &pack).await?;
 
     let from = current_pack(profile);
@@ -100,7 +100,7 @@ async fn plan(ctx: &SupportContext, params: &ItemParams) -> Result<PreparedItem,
         format!("Profile is already on {}", label(&pack, &to_name))
     } else {
         format!(
-            "NoRisk pack {} -> {} for profile \"{}\"",
+            "Opfer pack {} -> {} for profile \"{}\"",
             from.as_deref()
                 .map_or_else(|| "none".into(), |f| label(f, &from_name)),
             label(&pack, &to_name),
@@ -122,7 +122,7 @@ async fn plan(ctx: &SupportContext, params: &ItemParams) -> Result<PreparedItem,
 async fn apply(ctx: &SupportContext, prepared: &PreparedItem) -> Result<ActionOutcome, String> {
     let pack = prepared.plan_str("pack").ok_or("not_prepared")?.to_string();
     let (state, mut profile) = editable_profile(ctx, VANILLA_REASON).await?;
-    let config = state.norisk_pack_manager.get_config().await;
+    let config = state.opfer_pack_manager.get_config().await;
     validate_target(&config, &profile, &pack).await?;
 
     let from = current_pack(&profile);
@@ -131,7 +131,7 @@ async fn apply(ctx: &SupportContext, prepared: &PreparedItem) -> Result<ActionOu
         return Ok(ActionOutcome::done(format!("already on {}", pack), Some(data)));
     }
 
-    profile.selected_norisk_pack_id = Some(pack.clone());
+    profile.selected_opfer_pack_id = Some(pack.clone());
     save_profile(&state, &profile).await?;
     info!(
         "[Support] SWITCH_PACK: profile {} pack {:?} -> {}",
@@ -139,7 +139,7 @@ async fn apply(ctx: &SupportContext, prepared: &PreparedItem) -> Result<ActionOu
     );
     Ok(ActionOutcome::done(
         format!(
-            "NoRisk pack {} -> {} for profile \"{}\" (applied on next launch)",
+            "Opfer pack {} -> {} for profile \"{}\" (applied on next launch)",
             from.as_deref().unwrap_or("none"),
             pack,
             profile.name

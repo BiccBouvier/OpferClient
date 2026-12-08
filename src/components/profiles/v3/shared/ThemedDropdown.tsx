@@ -4,7 +4,7 @@
  * ThemedDropdown — Accent-getoentes Dropdown-Primitive fuer V3.
  *
  * Konsolidiert die bis dato 4x duplizierte Dropdown-Shell (Filter, Sort,
- * NoRisk-Pack-Selector, Version-Switcher). Wiederverwendbar auch in kommenden
+ * Opfer-Pack-Selector, Version-Switcher). Wiederverwendbar auch in kommenden
  * V3-Tabs (Worlds/Screenshots/Logs).
  *
  * Der Trigger-Button bleibt beim Caller, weil seine Optik pro Dropdown

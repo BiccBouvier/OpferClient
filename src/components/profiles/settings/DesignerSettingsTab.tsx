@@ -18,9 +18,9 @@ export function DesignerSettingsTab({
 
   const handleKeepLocalAssetsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     updateProfile({
-      norisk_information: {
-        ...(editedProfile.norisk_information || { 
-          is_experimental: editedProfile.norisk_information?.is_experimental || false 
+      opfer_information: {
+        ...(editedProfile.opfer_information || { 
+          is_experimental: editedProfile.opfer_information?.is_experimental || false 
         }), 
         keep_local_assets: event.target.checked,
       },
@@ -39,7 +39,7 @@ export function DesignerSettingsTab({
               id="keepLocalAssetsDesigner"
               label={t('designer.keep_local_assets')}
               checked={
-                editedProfile.norisk_information?.keep_local_assets || false
+                editedProfile.opfer_information?.keep_local_assets || false
               }
               onChange={handleKeepLocalAssetsChange}
               variant="flat"

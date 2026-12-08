@@ -8,12 +8,12 @@ pub struct AccountCtx {
     pub account_uuid: Option<Uuid>,
 }
 
-pub async fn account_ctx(norisk_token: Option<String>) -> Result<AccountCtx, CommandError> {
-    account_ctx_mode(norisk_token, None, false).await
+pub async fn account_ctx(opfer_token: Option<String>) -> Result<AccountCtx, CommandError> {
+    account_ctx_mode(opfer_token, None, false).await
 }
 
 pub async fn account_ctx_mode(
-    norisk_token: Option<String>,
+    opfer_token: Option<String>,
     experimental_override: Option<bool>,
     refresh: bool,
 ) -> Result<AccountCtx, CommandError> {
@@ -23,7 +23,7 @@ pub async fn account_ctx_mode(
         None => state.config_manager.is_experimental_mode().await,
     };
 
-    let (token, account_uuid) = match norisk_token {
+    let (token, account_uuid) = match opfer_token {
         Some(t) => (t, None),
         None => {
             let mgr = &state.minecraft_account_manager_v2;
@@ -39,7 +39,7 @@ pub async fn account_ctx_mode(
             } else {
                 acc
             };
-            let token = acc.norisk_credentials.get_token_for_mode(is_experimental)?;
+            let token = acc.opfer_credentials.get_token_for_mode(is_experimental)?;
             (token, Some(acc.id))
         }
     };

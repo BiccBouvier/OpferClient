@@ -66,7 +66,7 @@ export function ProfileWizardV2ReviewStep({
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState(target.name);
   const [group, setGroup] = useState("");
-  const [useNoriskPack, setUseNoriskPack] = useState(false);
+  const [useOpferPack, setUseOpferPack] = useState(false);
   const [selection, setSelection] = useState<ImportSelection>(DEFAULT_IMPORT_SELECTION);
 
   useEffect(() => {
@@ -86,7 +86,7 @@ export function ProfileWizardV2ReviewStep({
         setName(loaded.suggestedName);
         setGroup(loaded.suggestedGroup ?? "");
         setSelection(selectionFromBuckets(loaded.buckets));
-        setUseNoriskPack(loaded.noriskPack.preselected);
+        setUseOpferPack(loaded.opferPack.preselected);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -123,8 +123,8 @@ export function ProfileWizardV2ReviewStep({
             name: trimmedName,
             group: group.trim(),
             selection,
-            noriskPackId: useNoriskPack ? preview?.noriskPack.packId : undefined,
-            clearNoriskPack: !useNoriskPack,
+            opferPackId: useOpferPack ? preview?.opferPack.packId : undefined,
+            clearOpferPack: !useOpferPack,
           })
         }
         disabled={busy || !preview || !trimmedName}
@@ -200,9 +200,9 @@ export function ProfileWizardV2ReviewStep({
             />
 
             <Checkbox
-              label={t("profiles.import.norisk_toggle_title")}
-              checked={useNoriskPack}
-              onChange={(event) => setUseNoriskPack(event.target.checked)}
+              label={t("profiles.import.opfer_toggle_title")}
+              checked={useOpferPack}
+              onChange={(event) => setUseOpferPack(event.target.checked)}
               size="lg"
             />
 

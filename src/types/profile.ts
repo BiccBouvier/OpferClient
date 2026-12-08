@@ -11,7 +11,7 @@ export type ProfileState =
 
 export type LoaderVersionReason = 
   | "profile_default"
-  | "norisk_pack"
+  | "opfer_pack"
   | "user_overwrite"
   | "not_resolved";
 
@@ -181,14 +181,14 @@ export interface Mod {
   force_include_versions: string[];
 }
 
-export interface NoriskModIdentifier {
+export interface OpferModIdentifier {
   pack_id: string;
   mod_id: string;
   game_version: string;
   loader: ModLoader;
 }
 
-export interface NoriskInformation {
+export interface OpferInformation {
   keep_local_assets: boolean;
   is_experimental: boolean;
   is_main_version?: boolean;
@@ -221,8 +221,8 @@ export interface Profile {
   // get_profile returns the full mods list and no mod_count.
   mods: Mod[];
   mod_count?: number;
-  selected_norisk_pack_id: string | null;
-  disabled_norisk_mods_detailed: NoriskModIdentifier[];
+  selected_opfer_pack_id: string | null;
+  disabled_opfer_mods_detailed: OpferModIdentifier[];
   source_standard_profile_id: string | null;
   group: string | null;
   use_shared_minecraft_folder: boolean;
@@ -230,7 +230,7 @@ export interface Profile {
   description: string | null;
   banner: ProfileBanner | null;
   background: ProfileBanner | null;
-  norisk_information: NoriskInformation | null;
+  opfer_information: OpferInformation | null;
   modpack_info?: ModPackInfo | null;
   preferred_account_id: string | null;
   playtime_seconds?: number;
@@ -259,7 +259,7 @@ export interface CreateProfileParams {
   game_version: string;
   loader: string;
   loader_version?: string;
-  selected_norisk_pack_id?: string;
+  selected_opfer_pack_id?: string;
   use_shared_minecraft_folder?: boolean;
 }
 
@@ -269,15 +269,15 @@ export interface UpdateProfileParams {
   loader?: string;
   loader_version?: string;
   settings?: ProfileSettings;
-  selected_norisk_pack_id?: string;
+  selected_opfer_pack_id?: string;
   group?: string | null;
   clear_group?: boolean;
   use_shared_minecraft_folder?: boolean;
   description?: string | null;
-  clear_selected_norisk_pack?: boolean;
+  clear_selected_opfer_pack?: boolean;
   banner?: ProfileBanner | null;
   background?: ProfileBanner | null;
-  norisk_information?: NoriskInformation | null;
+  opfer_information?: OpferInformation | null;
   preferred_account_id?: string | null;
   clear_preferred_account?: boolean;
 }
@@ -290,7 +290,7 @@ export interface CopyProfileParams {
   copy_all_files?: boolean;
 }
 
-export type ExportPackFormat = "noriskpack" | "mrpack" | "curseforge";
+export type ExportPackFormat = "opferpack" | "mrpack" | "curseforge";
 
 export interface ExportProfileParams {
   profile_id: string;
@@ -348,20 +348,20 @@ export interface FoundItemDetails {
 }
 
 /**
- * Details about an item when it comes from a NoRisk Pack
+ * Details about an item when it comes from a Opfer Pack
  */
-export interface NoRiskPackItemDetails {
+export interface OpferPackItemDetails {
   is_enabled: boolean;
-  norisk_mod_identifier?: NoriskModIdentifier;
+  opfer_mod_identifier?: OpferModIdentifier;
 }
 
 export interface ContentInstallStatus {
-  is_included_in_norisk_pack: boolean;
+  is_included_in_opfer_pack: boolean;
   is_installed: boolean;
   is_specific_version_in_pack: boolean;
   is_enabled?: boolean;
   found_item_details?: FoundItemDetails;
-  norisk_pack_item_details?: NoRiskPackItemDetails;
+  opfer_pack_item_details?: OpferPackItemDetails;
 }
 
 /**
@@ -456,7 +456,7 @@ export interface LocalContentItem {
   curseforge_info?: GenericCurseForgeInfo | null;
   platform?: ModPlatform | null; // Platform this mod came from
   source_type?: string | null; // For identifying "custom" mods
-  norisk_info?: NoriskModIdentifier | null; // Identifier for NoRiskMods
+  opfer_info?: OpferModIdentifier | null; // Identifier for OpferMods
   fallback_version?: string | null; // Fallback version from compatibility target
   id?: string | null; // Added optional ID field from ModProfileEntry.id
   associated_loader?: ModLoader | null; // Added associated_loader from ModProfileEntry

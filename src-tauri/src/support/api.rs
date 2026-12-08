@@ -1,7 +1,7 @@
-use crate::minecraft::api::norisk_api::NoRiskApi;
+use crate::minecraft::api::opfer_api::OpferApi;
 use crate::support::error::{SupportError, SupportResult};
 use crate::support::types::{RemoteSupportRequest, SubmitResponse, SubmitResults};
-use crate::utils::http_client::{nrc_get, nrc_post, NrcRequest};
+use crate::utils::http_client::{opc_get, opc_post, OpcRequest};
 use crate::utils::security_utils::mask_sensitive_data;
 use crate::utils::string_utils::safe_truncate;
 use log::{debug, warn};
@@ -20,13 +20,13 @@ pub struct UploadFile {
 fn endpoint(is_experimental: bool, code: &str, suffix: &str) -> String {
     format!(
         "{}/support/user/support-requests/{}{}",
-        NoRiskApi::get_api_base(is_experimental),
+        OpferApi::get_api_base(is_experimental),
         code,
         suffix
     )
 }
 
-async fn send(request: NrcRequest, token: &str, ctx: &str) -> SupportResult<reqwest::Response> {
+async fn send(request: OpcRequest, token: &str, ctx: &str) -> SupportResult<reqwest::Response> {
     let response = request.bearer(token).log_as(ctx).send(ctx).await?;
     if response.status().is_success() {
         return Ok(response);
@@ -65,7 +65,7 @@ pub async fn fetch(
     code: &str,
     is_experimental: bool,
 ) -> SupportResult<RemoteSupportRequest> {
-    let request = nrc_get(endpoint(is_experimental, code, ""));
+    let request = opc_get(endpoint(is_experimental, code, ""));
     read_json(send(request, token, "Support request fetch").await?).await
 }
 
@@ -90,14 +90,14 @@ pub async fn submit(
         form = form.part(file.part_name.clone(), gz);
     }
 
-    let request = nrc_post(endpoint(is_experimental, code, "/submit"))
+    let request = opc_post(endpoint(is_experimental, code, "/submit"))
         .timeout(UPLOAD_TIMEOUT)
         .multipart(form);
     read_json(send(request, token, "Support request submit").await?).await
 }
 
 pub async fn decline(token: &str, code: &str, is_experimental: bool) -> SupportResult<()> {
-    let request = nrc_post(endpoint(is_experimental, code, "/decline"));
+    let request = opc_post(endpoint(is_experimental, code, "/decline"));
     send(request, token, "Support request decline").await?;
     Ok(())
 }

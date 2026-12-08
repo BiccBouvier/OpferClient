@@ -99,8 +99,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": null,
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": null,
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": "s8194",
     "use_shared_minecraft_folder": false,
@@ -113,7 +113,7 @@
       }
     },
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": {
       "source": {
         "source": "curse_forge",
@@ -200,8 +200,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": "pack-13",
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": "pack-13",
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": "215a34d3-07ea-1ba8-a0dc-caac3266e948",
     "group": "s9411",
     "use_shared_minecraft_folder": false,
@@ -214,7 +214,7 @@
       }
     },
     "background": null,
-    "norisk_information": {
+    "opfer_information": {
       "keep_local_assets": false,
       "is_experimental": false,
       "copy_initial_mc_data": true,
@@ -275,8 +275,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": null,
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": null,
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": null,
     "use_shared_minecraft_folder": false,
@@ -284,7 +284,7 @@
     "description": null,
     "banner": null,
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": null,
     "playtime_seconds": 0,
@@ -316,8 +316,8 @@
     },
     "state": "not_installed",
     "mods": [],
-    "selected_norisk_pack_id": "pack-53",
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": "pack-53",
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": "s4673",
     "use_shared_minecraft_folder": true,
@@ -325,7 +325,7 @@
     "description": null,
     "banner": null,
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": "2539d91c-f7a6-5a22-dd5f-0dac70f43268",
     "playtime_seconds": 34536,
@@ -425,8 +425,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": "pack-21",
-    "disabled_norisk_mods_detailed": [
+    "selected_opfer_pack_id": "pack-21",
+    "disabled_opfer_mods_detailed": [
       {
         "pack_id": "pack-21",
         "mod_id": "85d93149b96b3",
@@ -446,7 +446,7 @@
       }
     },
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": null,
     "playtime_seconds": 169,
@@ -550,8 +550,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": null,
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": null,
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": "s8194",
     "use_shared_minecraft_folder": false,
@@ -564,7 +564,7 @@
       }
     },
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": {
       "source": {
         "source": "modrinth",
@@ -603,8 +603,8 @@
     },
     "state": "not_installed",
     "mods": [],
-    "selected_norisk_pack_id": "pack-32",
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": "pack-32",
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": "s7178",
     "use_shared_minecraft_folder": false,
@@ -612,7 +612,7 @@
     "description": null,
     "banner": null,
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": "2539d91c-f7a6-5a22-dd5f-0dac70f43268",
     "playtime_seconds": 0,
@@ -644,8 +644,8 @@
     },
     "state": "not_installed",
     "mods": [],
-    "selected_norisk_pack_id": "pack-13",
-    "disabled_norisk_mods_detailed": [],
+    "selected_opfer_pack_id": "pack-13",
+    "disabled_opfer_mods_detailed": [],
     "source_standard_profile_id": null,
     "group": "s4003",
     "use_shared_minecraft_folder": true,
@@ -653,7 +653,7 @@
     "description": null,
     "banner": null,
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": null,
     "playtime_seconds": 0,
@@ -799,8 +799,8 @@
         "force_include_versions": []
       }
     ],
-    "selected_norisk_pack_id": "pack-59",
-    "disabled_norisk_mods_detailed": [
+    "selected_opfer_pack_id": "pack-59",
+    "disabled_opfer_mods_detailed": [
       {
         "pack_id": "pack-42",
         "mod_id": "6f07dc",
@@ -820,7 +820,7 @@
       }
     },
     "background": null,
-    "norisk_information": null,
+    "opfer_information": null,
     "modpack_info": null,
     "preferred_account_id": "3b4705d3-82bd-3a3a-83c9-149d2f812e24",
     "playtime_seconds": 89222,

@@ -1,6 +1,6 @@
 use crate::support::handler::SupportItemHandler;
 use crate::support::handlers::{
-    logs, mc_settings, mod_list, nrc_profile, profile_summary, switch_pack, system_info,
+    logs, mc_settings, mod_list, opc_profile, profile_summary, switch_pack, system_info,
     update_loader,
 };
 use once_cell::sync::Lazy;
@@ -34,7 +34,7 @@ impl Registry {
 pub static REGISTRY: Lazy<Registry> = Lazy::new(|| {
     let file_handlers = logs::handlers()
         .into_iter()
-        .chain([mc_settings::HANDLER, nrc_profile::HANDLER])
+        .chain([mc_settings::HANDLER, opc_profile::HANDLER])
         .map(|h| Box::new(h) as Box<dyn SupportItemHandler>);
     let other_handlers: [Box<dyn SupportItemHandler>; 5] = [
         Box::new(mod_list::ModListHandler),

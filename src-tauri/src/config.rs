@@ -30,7 +30,7 @@ pub static HTTP_CLIENT: Lazy<Client> = Lazy::new(|| {
         .expect("HTTP-Client konnte nicht erstellt werden")
 });
 
-/// Server, zu denen der Opferclient NIE eine Verbindung aufbaut (Reste aus dem NoRisk-Code).
+/// Server, zu denen der Opferclient NIE eine Verbindung aufbaut (Reste aus dem Opfer-Code).
 pub fn is_blocked_host(host: &str) -> bool {
     let h = host.trim_end_matches('.').to_ascii_lowercase();
     h == "norisk.gg" || h.ends_with(".norisk.gg")

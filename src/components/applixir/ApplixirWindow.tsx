@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useThemeStore } from "../../store/useThemeStore";
 import { useFontStore } from "../../store/font-store";
-import { claimAfkDaily, getAfkDailyState, getAfkPointsBalance, mintApplixirSession } from "../../services/nrc-service";
+import { claimAfkDaily, getAfkDailyState, getAfkPointsBalance, mintApplixirSession } from "../../services/opc-service";
 import type { DailyClaimState } from "../../types/afkpoints";
 import { Button } from "../ui/buttons/Button";
 import { Tooltip } from "../ui/Tooltip";
@@ -628,17 +628,17 @@ export function ApplixirWindow() {
       const type = e.data?.type;
       const detail = e.data?.detail;
       log("info", `[ApplixirWindow] message received: type=${type}${detail ? ` detail=${detail}` : ""}`);
-      if (type === "nrc-ad-status" && (detail === "loaded" || detail === "start")) {
+      if (type === "opc-ad-status" && (detail === "loaded" || detail === "start")) {
         adStartedRef.current = true;
       }
-      if (type === "nrc-ad-complete") {
+      if (type === "opc-ad-complete") {
         setState("completed");
       }
-      if (type === "nrc-ad-error") setState("error");
-      if (type === "nrc-ad-done" || type === "nrc-ad-idle") {
+      if (type === "opc-ad-error") setState("error");
+      if (type === "opc-ad-done" || type === "opc-ad-idle") {
         setState((prev) => (prev === "completed" ? "completed" : "finished"));
       }
-      if (type === "nrc-reward") {
+      if (type === "opc-reward") {
         const parsed = runCatchingJson(detail);
         if (parsed) {
           log("info", `[ApplixirWindow] reward received: +${parsed.points} → ${parsed.balance} (streak ${parsed.streakDays})`);

@@ -100,7 +100,7 @@ pub async fn handle_deep_link(app_handle: &AppHandle, urls: Vec<Url>) {
             url.path()
         );
 
-        if url.scheme() != "norisk" {
+        if url.scheme() != "opfer" {
             warn!("[DeepLink] Ignoring URL with unknown scheme: {}", url.scheme());
             continue;
         }
@@ -175,7 +175,7 @@ async fn handle_twitch_deep_link(app_handle: &AppHandle, url: &Url) {
 pub fn is_deep_link_launch(argv: &[String]) -> bool {
     argv.iter()
         .skip(1)
-        .any(|arg| url::Url::parse(arg).is_ok_and(|u| u.scheme() == "norisk"))
+        .any(|arg| url::Url::parse(arg).is_ok_and(|u| u.scheme() == "opfer"))
 }
 
 pub fn is_main_window(window: &WebviewWindow) -> bool {
@@ -191,7 +191,7 @@ fn focus_main_window(app_handle: &AppHandle) {
     }
 }
 
-/// Handles `norisk://auth/bridge?sessionId=xxx` deep links.
+/// Handles `opfer://auth/bridge?sessionId=xxx` deep links.
 /// Emits a confirmation request to the frontend before proceeding.
 async fn handle_auth_bridge(app_handle: &AppHandle, url: &Url) {
     focus_main_window(app_handle);

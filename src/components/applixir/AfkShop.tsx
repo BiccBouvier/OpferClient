@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 import { useTranslation } from "react-i18next";
 import { useThemeStore } from "../../store/useThemeStore";
 import { Button } from "../ui/buttons/Button";
-import { getAfkShopCatalog, purchaseAfkShopItem } from "../../services/nrc-service";
+import { getAfkShopCatalog, purchaseAfkShopItem } from "../../services/opc-service";
 import { log } from "../../utils/logging-utils";
 import type { AfkShopCatalogResponse, AfkShopItemDto } from "../../types/afkpoints";
 

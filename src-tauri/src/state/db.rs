@@ -128,7 +128,7 @@ pub async fn quarantine_database() -> Result<PathBuf> {
                     e.to_string(),
                     String::new(),
                     concat!(
-                        "This almost always means another NoRisk Launcher is still ",
+                        "This almost always means another Opfer Launcher is still ",
                         "running. Close it and try again."
                     )
                     .to_string(),
@@ -260,7 +260,7 @@ async fn init_at(path: &Path) -> Result<SqlitePool> {
                     String::new(),
                     "First try this:".to_string(),
                     concat!(
-                        "Close any other NoRisk Launcher, and pause OneDrive if it ",
+                        "Close any other Opfer Launcher, and pause OneDrive if it ",
                         "syncs this folder. Then start again."
                     )
                     .to_string(),

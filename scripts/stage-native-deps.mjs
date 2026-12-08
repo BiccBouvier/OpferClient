@@ -31,7 +31,7 @@ if (process.platform === "darwin") {
     [
       "build",
       "-p",
-      "norisk-capture",
+      "opfer-capture",
       ...(profile === "release" ? ["--release"] : []),
       ...(target ? ["--target", target] : []),
     ],
@@ -43,12 +43,12 @@ if (process.platform === "darwin") {
     "target",
     ...(target ? [target] : []),
     profile,
-    "norisk-capture",
+    "opfer-capture",
   );
-  const destination = path.join(staging, `norisk-capture-${triple}`);
+  const destination = path.join(staging, `opfer-capture-${triple}`);
   fs.copyFileSync(source, destination);
   fs.chmodSync(destination, 0o755);
-  ok(`norisk-capture-${triple}`);
+  ok(`opfer-capture-${triple}`);
   process.exit(0);
 }
 
@@ -59,16 +59,16 @@ if (process.platform !== "win32") {
 
 console.log(`\nStaging capture binaries (${profile})`);
 
-step("building norisk-capture");
+step("building opfer-capture");
 execFileSync(
   "cargo",
   [
     "build",
     ...(profile === "release" ? ["--release"] : []),
     "-p",
-    "norisk-capture",
+    "opfer-capture",
     "--bin",
-    "norisk-capture",
+    "opfer-capture",
   ],
   { cwd: srcTauri, stdio: "inherit" },
 );
@@ -78,15 +78,15 @@ freeLockedHooks();
 const triple = readHostTriple();
 fs.mkdirSync(staging, { recursive: true });
 
-const daemon = path.join(fromDir, "norisk-capture.exe");
+const daemon = path.join(fromDir, "opfer-capture.exe");
 if (!fs.existsSync(daemon)) {
   throw new Error(
-    `norisk-capture.exe is not in ${fromDir} even after building.`,
+    `opfer-capture.exe is not in ${fromDir} even after building.`,
   );
 }
-const daemonTarget = path.join(staging, `norisk-capture-${triple}.exe`);
+const daemonTarget = path.join(staging, `opfer-capture-${triple}.exe`);
 fs.copyFileSync(daemon, daemonTarget);
-ok(`norisk-capture-${triple}.exe  (${mb(fs.statSync(daemonTarget).size)} MB)`);
+ok(`opfer-capture-${triple}.exe  (${mb(fs.statSync(daemonTarget).size)} MB)`);
 
 const ffmpegBin = path.join(srcTauri, "third-party", "ffmpeg", "bin");
 const hookDir = path.join(srcTauri, "third-party", "graphics-hook");

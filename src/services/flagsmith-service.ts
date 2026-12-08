@@ -23,7 +23,7 @@ let cachedBlockedModsConfig: BlockedModsConfig | null = null;
 let configFetchPromise: Promise<BlockedModsConfig> | null = null;
 
 const initializeFlagsmith = async () => {
-  // Opferclient: keine Verbindung zu NoRisk-Feature-Flags (die hätten eine Installations-ID gesendet).
+  // Opferclient: keine Verbindung zu Opfer-Feature-Flags (die hätten eine Installations-ID gesendet).
   // Alle Abfragen bekommen einfach keinen Wert und nehmen ihre Standardwerte.
   if (true) {
     flagsmithInitialized = true;
@@ -118,7 +118,7 @@ export const getPackFallbackConfig = async (): Promise<PackFallbackConfig | null
       if (!flagsmithInitialized) await initPromise;
 
       const flagValue = flagsmith.getValue('pack_fallback_id');
-      // Flag unset → leave the backend default ("norisk-stable") untouched.
+      // Flag unset → leave the backend default ("opfer-stable") untouched.
       if (!flagValue || typeof flagValue !== 'string' || !flagValue.trim()) {
         log('info', 'No pack_fallback_id flag set; keeping backend default');
         return null;
@@ -285,7 +285,7 @@ export const getBlockedModsConfig = async (): Promise<BlockedModsConfig> => {
 };
 
 /**
- * Returns the NoRisk status of a mod based on the cached config.
+ * Returns the Opfer status of a mod based on the cached config.
  * Assumes getBlockedModsConfig() has been called at least once.
  *
  * @param filename The filename of the mod.
@@ -293,37 +293,37 @@ export const getBlockedModsConfig = async (): Promise<BlockedModsConfig> => {
  * @param versionId The version ID (mod_id), if available.
  * @returns `'blocked'` if the mod is blocked, `'warning'` if it should trigger a warning, or `null` if neither.
  */
-export const getModNoRiskStatus = (
+export const getModOpferStatus = (
   filename: string,
   modrinthProjectId?: string | null,
   versionId?: string | null,
 ): 'blocked' | 'warning' | null => {
-  console.log('[getModNoRiskStatus] Called with filename:', filename, 'projectId:', modrinthProjectId, 'versionId:', versionId, 'cachedConfig:', cachedBlockedModsConfig);
+  console.log('[getModOpferStatus] Called with filename:', filename, 'projectId:', modrinthProjectId, 'versionId:', versionId, 'cachedConfig:', cachedBlockedModsConfig);
 
   if (!cachedBlockedModsConfig) {
-    console.log('[getModNoRiskStatus] Config not cached, returning null');
+    console.log('[getModOpferStatus] Config not cached, returning null');
     // Silently return null if config is not loaded. The UI should trigger the load.
     return null;
   }
 
   const config = cachedBlockedModsConfig;
-  console.log('[getModNoRiskStatus] Checking against config:', config);
+  console.log('[getModOpferStatus] Checking against config:', config);
 
   // 1. Check exact filename match (blocked)
   if (config.exact_filenames?.includes(filename)) {
-    console.log('[getModNoRiskStatus] MATCHED exact filename - BLOCKED!');
+    console.log('[getModOpferStatus] MATCHED exact filename - BLOCKED!');
     return 'blocked';
   }
 
   // 2. Check Modrinth project ID for blocking
   if (modrinthProjectId && config.modrinth_project_ids?.includes(modrinthProjectId)) {
-    console.log('[getModNoRiskStatus] MATCHED Modrinth project ID - BLOCKED!');
+    console.log('[getModOpferStatus] MATCHED Modrinth project ID - BLOCKED!');
     return 'blocked';
   }
 
   // 3. Check version ID (mod_ids) (blocked)
   if (versionId && config.mod_ids?.includes(versionId)) {
-    console.log('[getModNoRiskStatus] MATCHED version ID (mod_id) - BLOCKED!');
+    console.log('[getModOpferStatus] MATCHED version ID (mod_id) - BLOCKED!');
     return 'blocked';
   }
 
@@ -334,7 +334,7 @@ export const getModNoRiskStatus = (
         // The pattern from Flagsmith is already a complete regex.
         const regex = new RegExp(pattern);
         if (regex.test(filename)) {
-          console.log('[getModNoRiskStatus] MATCHED filename pattern - BLOCKED!', pattern);
+          console.log('[getModOpferStatus] MATCHED filename pattern - BLOCKED!', pattern);
           return 'blocked';
         }
       } catch (e) {
@@ -345,10 +345,10 @@ export const getModNoRiskStatus = (
 
   // 5. Check Modrinth project ID for warnings (only if not blocked)
   if (modrinthProjectId && config.warning_project_ids?.includes(modrinthProjectId)) {
-    console.log('[getModNoRiskStatus] MATCHED Modrinth project ID - WARNING!');
+    console.log('[getModOpferStatus] MATCHED Modrinth project ID - WARNING!');
     return 'warning';
   }
 
-  console.log('[getModNoRiskStatus] No match found, returning null');
+  console.log('[getModOpferStatus] No match found, returning null');
   return null;
 };

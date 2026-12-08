@@ -116,7 +116,7 @@ pub enum AppError {
     InvalidModLoader(String),
 
     #[error("Opferclient-Pack not found: {0}")]
-    NoriskPackNotFound(String),
+    OpferPackNotFound(String),
 
     #[error("Failed to resolve mod: {0}")]
     ModResolutionFailed(String),

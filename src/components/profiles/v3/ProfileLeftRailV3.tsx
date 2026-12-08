@@ -13,7 +13,7 @@ import type { Profile } from "../../../types/profile";
 import type { LocalContentType } from "../../../hooks/useLocalContentManager";
 
 export type NavKey =
-  | "mods" | "resourcepacks" | "shaderpacks" | "datapacks" | "nrc"
+  | "mods" | "resourcepacks" | "shaderpacks" | "datapacks" | "opc"
   | "worlds" | "screenshots" | "logs";
 
 export interface ContentTab {
@@ -31,7 +31,7 @@ export const CONTENT_TABS: ContentTab[] = [
   { key: "resourcepacks", contentType: "ResourcePack", icon: "solar:gallery-bold-duotone", labelKey: "profiles.content.resourcePacks", nameKey: "profiles.content.resourcePack", pluralKey: "profiles.content.resourcePacks", addKey: "profiles.content.addResourcePacks" },
   { key: "shaderpacks", contentType: "ShaderPack", icon: "solar:sun-bold-duotone", labelKey: "profiles.content.shaderPacks", nameKey: "profiles.content.shaderPack", pluralKey: "profiles.content.shaderPacks", addKey: "profiles.content.addShaderPacks" },
   { key: "datapacks", contentType: "DataPack", icon: "solar:database-bold-duotone", labelKey: "profiles.content.dataPacks", nameKey: "profiles.content.dataPack", pluralKey: "profiles.content.dataPacks", addKey: "profiles.content.addDataPacks" },
-  { key: "nrc", contentType: "NoRiskMod", icon: "solar:shield-check-bold-duotone", labelKey: "profiles.content.noriskClient", nameKey: "profiles.content.noriskMod", pluralKey: "profiles.content.noriskMods", addKey: "profiles.content.addNoriskMods" },
+  { key: "opc", contentType: "OpferMod", icon: "solar:shield-check-bold-duotone", labelKey: "profiles.content.opferClient", nameKey: "profiles.content.opferMod", pluralKey: "profiles.content.opferMods", addKey: "profiles.content.addOpferMods" },
 ];
 
 export const contentTabOf = (key: NavKey) => CONTENT_TABS.find((tab) => tab.key === key);

@@ -39,7 +39,7 @@ async function applyModStates(profile: Profile, states: Record<string, boolean>)
   for (const mod of OPFER_MODS) {
     const on = (states[mod.id] ?? mod.defaultOn) && modAvailable(mod, profile.game_version);
     try {
-      await ProfileService.setNoriskModStatus(profile.id, OPFER_PACK_ID, mod.id, profile.game_version, "fabric", !on);
+      await ProfileService.setOpferModStatus(profile.id, OPFER_PACK_ID, mod.id, profile.game_version, "fabric", !on);
     } catch (e) {
       console.warn("[Opferclient] Mod-Schalter konnte nicht gesetzt werden:", mod.id, e);
     }
@@ -82,7 +82,7 @@ export function useOpferProfiles() {
     const saved = loadStandardId();
     const found =
       own.find((p) => p.id === saved) ||
-      own.find((p) => p.selected_norisk_pack_id === OPFER_PACK_ID && (p.name === OPFER_STANDARD_NAME || p.name === OPFER_LEGACY_NAME));
+      own.find((p) => p.selected_opfer_pack_id === OPFER_PACK_ID && (p.name === OPFER_STANDARD_NAME || p.name === OPFER_LEGACY_NAME));
 
     ensuring = (async () => {
       try {
@@ -94,14 +94,14 @@ export function useOpferProfiles() {
             found.game_version !== OPFER_DEFAULT_VERSION ||
             found.loader !== "fabric" ||
             found.name !== OPFER_STANDARD_NAME ||
-            found.selected_norisk_pack_id !== OPFER_PACK_ID
+            found.selected_opfer_pack_id !== OPFER_PACK_ID
           ) {
             const before = currentStates(found);
             await ProfileService.updateProfile(found.id, {
               name: OPFER_STANDARD_NAME,
               game_version: OPFER_DEFAULT_VERSION,
               loader: "fabric",
-              selected_norisk_pack_id: OPFER_PACK_ID,
+              selected_opfer_pack_id: OPFER_PACK_ID,
             } as any);
             const updated = await ProfileService.getProfile(found.id);
             await applyModStates(updated, before);
@@ -113,7 +113,7 @@ export function useOpferProfiles() {
           name: OPFER_STANDARD_NAME,
           game_version: OPFER_DEFAULT_VERSION,
           loader: "fabric",
-          selected_norisk_pack_id: OPFER_PACK_ID,
+          selected_opfer_pack_id: OPFER_PACK_ID,
         });
         saveStandardId(id);
         setStandardId(id);
@@ -140,7 +140,7 @@ export function useOpferProfiles() {
 
   const active = list.all.find((p) => p.id === activeId) || list.standard || list.all[0] || null;
 
-  // Sync mit dem alten Profil-Store (manche NoRisk-Teile lesen "selectedProfile")
+  // Sync mit dem alten Profil-Store (manche Opfer-Teile lesen "selectedProfile")
   useEffect(() => {
     if (active) useProfileStore.getState().setSelectedProfile(active);
   }, [active?.id]);
@@ -159,7 +159,7 @@ export function useOpferProfiles() {
           name: name.trim() || `Minecraft ${version}`,
           game_version: version,
           loader,
-          ...(loader === "fabric" ? { selected_norisk_pack_id: OPFER_PACK_ID } : {}),
+          ...(loader === "fabric" ? { selected_opfer_pack_id: OPFER_PACK_ID } : {}),
         });
         if (loader === "fabric") {
           const created = await ProfileService.getProfile(id);
@@ -234,7 +234,7 @@ export function useOpferProfiles() {
     async (profile: Profile, modId: string, enabled: boolean) => {
       if (!hasOpferMods(profile)) return;
       try {
-        await ProfileService.setNoriskModStatus(profile.id, OPFER_PACK_ID, modId, profile.game_version, "fabric", !enabled);
+        await ProfileService.setOpferModStatus(profile.id, OPFER_PACK_ID, modId, profile.game_version, "fabric", !enabled);
         const updated = await ProfileService.getProfile(profile.id);
         useProfileStore.getState().refreshSingleProfileInStore(updated);
       } catch (e) {

@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::state::config_state::LauncherConfig;
+use opferclient_launcher_v3_lib::state::config_state::LauncherConfig;
 
 #[test]
 fn closing_quits_the_launcher_unless_someone_chose_the_tray() {

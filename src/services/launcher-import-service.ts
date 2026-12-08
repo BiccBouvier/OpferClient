@@ -53,8 +53,8 @@ export interface ImportExternalInstanceArgs {
   selection: ImportSelection;
   nameOverride?: string;
   groupOverride?: string;
-  noriskPackId?: string;
-  clearNoriskPack?: boolean;
+  opferPackId?: string;
+  clearOpferPack?: boolean;
   eventId?: string;
 }
 

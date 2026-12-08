@@ -62,11 +62,11 @@ impl Default for FriendsPrivacySettings {
     }
 }
 
-pub use crate::minecraft::dto::norisk_user::NoRiskUserMinimal;
+pub use crate::minecraft::dto::opfer_user::OpferUserMinimal;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct OtherNoRiskUser {
+pub struct OtherOpferUser {
     pub uuid: Uuid,
     #[serde(default = "default_true")]
     pub has_ping_notification: bool,
@@ -75,8 +75,8 @@ pub struct OtherNoRiskUser {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ApiFriendsFriendUser {
-    pub norisk_user: NoRiskUserMinimal,
-    pub other_user: OtherNoRiskUser,
+    pub opfer_user: OpferUserMinimal,
+    pub other_user: OtherOpferUser,
     pub online_state: OnlineState,
     pub server: Option<String>,
 }
@@ -112,7 +112,7 @@ pub struct ApiFriendsFriendRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ApiFriendsFriendRequestResponse {
     pub friend_request: ApiFriendsFriendRequest,
-    pub users: Vec<NoRiskUserMinimal>,
+    pub users: Vec<OpferUserMinimal>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -158,8 +158,8 @@ pub struct FriendsFriendUser {
 impl From<ApiFriendsFriendUser> for FriendsFriendUser {
     fn from(api: ApiFriendsFriendUser) -> Self {
         Self {
-            uuid: api.norisk_user.uuid,
-            username: api.norisk_user.ign,
+            uuid: api.opfer_user.uuid,
+            username: api.opfer_user.ign,
             state: api.online_state,
             server: api.server,
             ping_enabled: api.other_user.has_ping_notification,

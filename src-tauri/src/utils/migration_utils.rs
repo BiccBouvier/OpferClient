@@ -22,9 +22,9 @@ struct Migration {
 
 const MIGRATIONS: &[Migration] = &[
     Migration {
-        id: "norisk_dev_to_prod",
+        id: "opfer_dev_to_prod",
         mode: RunMode::Always,
-        run: move_norisk_dev_to_prod,
+        run: move_opfer_dev_to_prod,
     },
     Migration {
         id: "memory_default_2gb",
@@ -74,24 +74,24 @@ pub fn migrate_profiles_with_ledger(
     touched.into_iter().collect()
 }
 
-fn move_norisk_dev_to_prod(profiles: &mut HashMap<Uuid, Profile>) -> Vec<Uuid> {
+fn move_opfer_dev_to_prod(profiles: &mut HashMap<Uuid, Profile>) -> Vec<Uuid> {
     let mut touched = Vec::new();
 
     for (_, profile) in profiles.iter_mut() {
-        if profile.selected_norisk_pack_id.as_deref() == Some("norisk-dev") {
+        if profile.selected_opfer_pack_id.as_deref() == Some("opfer-dev") {
             info!(
-                "Migrating profile '{}' (ID: {}) from norisk-dev to norisk-prod",
+                "Migrating profile '{}' (ID: {}) from opfer-dev to opfer-prod",
                 profile.name, profile.id
             );
 
-            profile.selected_norisk_pack_id = Some("norisk-prod".to_string());
+            profile.selected_opfer_pack_id = Some("opfer-prod".to_string());
             touched.push(profile.id);
         }
     }
 
     if !touched.is_empty() {
         info!(
-            "Migration: Updated {} profiles from norisk-dev to norisk-prod",
+            "Migration: Updated {} profiles from opfer-dev to opfer-prod",
             touched.len()
         );
     }

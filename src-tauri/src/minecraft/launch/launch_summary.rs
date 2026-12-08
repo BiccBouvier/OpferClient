@@ -71,7 +71,7 @@ pub struct LaunchSummary {
     pub libraries: Arc<DownloadStats>,
     pub client: Arc<DownloadStats>,
     pub assets: Arc<DownloadStats>,
-    pub nrc_assets: Arc<DownloadStats>,
+    pub opc_assets: Arc<DownloadStats>,
     pub loader_libraries: Arc<DownloadStats>,
     pub mods: Arc<DownloadStats>,
     phases: Mutex<Vec<(String, u128)>>,
@@ -97,7 +97,7 @@ impl LaunchSummary {
             ("libraries", &self.libraries),
             ("client", &self.client),
             ("assets", &self.assets),
-            ("nrc assets", &self.nrc_assets),
+            ("opc assets", &self.opc_assets),
             ("loader libs", &self.loader_libraries),
             ("mods", &self.mods),
         ];

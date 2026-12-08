@@ -8,7 +8,7 @@ import { GeneralSettingsTab } from "./settings/GeneralSettingsTab";
 import { InstallationSettingsTab } from "./settings/InstallationSettingsTab";
 import { JavaSettingsTab } from "./settings/JavaSettingsTab";
 import { WindowSettingsTab } from "./settings/WindowSettingsTab";
-import { NRCTab } from "./settings/NRCTab";
+import { OPCTab } from "./settings/OPCTab";
 import { SymlinkSettingsTab } from "./settings/SymlinkSettingsTab";
 
 import { useProfileStore } from "../../store/profile-store";
@@ -35,7 +35,7 @@ type SettingsTab =
   | "installation"
   | "java"
   | "window"
-  | "nrc"
+  | "opc"
   | "designer"
   | "symlinks";
 
@@ -141,12 +141,12 @@ export function ProfileSettings({ profile, onClose }: ProfileSettingsProps) {
             },
           }),
         },
-        selected_norisk_pack_id: editedProfile.selected_norisk_pack_id,
-        clear_selected_norisk_pack: !editedProfile.selected_norisk_pack_id,
+        selected_opfer_pack_id: editedProfile.selected_opfer_pack_id,
+        clear_selected_opfer_pack: !editedProfile.selected_opfer_pack_id,
         group: editedProfile.group,
         clear_group: !editedProfile.group,
         description: editedProfile.description,
-        norisk_information: editedProfile.norisk_information,
+        opfer_information: editedProfile.opfer_information,
         use_shared_minecraft_folder: editedProfile.use_shared_minecraft_folder,
         preferred_account_id: editedProfile.preferred_account_id,
         clear_preferred_account: !editedProfile.preferred_account_id,
@@ -196,7 +196,7 @@ export function ProfileSettings({ profile, onClose }: ProfileSettingsProps) {
     { id: "installation", label: t('profiles.settings.installation'), icon: "solar:download-bold" },
     { id: "java", label: t('profiles.settings.javaMemory'), icon: "solar:code-bold" },
     { id: "window", label: t('profiles.settings.window'), icon: "solar:widget-bold" },
-    { id: "nrc", label: t('profiles.settings.nrc'), icon: "solar:gamepad-bold" },
+    { id: "opc", label: t('profiles.settings.opc'), icon: "solar:gamepad-bold" },
     { id: "symlinks", label: t('profiles.settings.symlinks'), icon: "solar:link-bold" },
   ];
 
@@ -253,9 +253,9 @@ export function ProfileSettings({ profile, onClose }: ProfileSettingsProps) {
             updateProfile={updateProfileData}
           />
         );
-      case "nrc":
+      case "opc":
         return (
-          <NRCTab
+          <OPCTab
             profile={profile}
             editedProfile={editedProfile}
             updateProfile={updateProfileData}

@@ -14,8 +14,8 @@ export interface LauncherImportOverrides {
   name?: string;
   group?: string;
   selection: ImportSelection;
-  noriskPackId?: string;
-  clearNoriskPack?: boolean;
+  opferPackId?: string;
+  clearOpferPack?: boolean;
 }
 
 export async function runLauncherInstanceImport(
@@ -54,8 +54,8 @@ export async function runLauncherInstanceImport(
         selection: overrides.selection,
         nameOverride: overrides.name,
         groupOverride: overrides.group,
-        noriskPackId: overrides.noriskPackId,
-        clearNoriskPack: overrides.clearNoriskPack,
+        opferPackId: overrides.opferPackId,
+        clearOpferPack: overrides.clearOpferPack,
         eventId,
       }),
   });

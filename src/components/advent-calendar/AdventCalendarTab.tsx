@@ -7,11 +7,11 @@ import { useThemeStore } from "../../store/useThemeStore";
 import { useGlobalModal } from "../../hooks/useGlobalModal";
 import { useLauncherTheme } from "../../hooks/useLauncherTheme";
 import { AdventRewardModal } from "./AdventRewardModal";
-import { getAdventCalendar, claimAdventCalendarDay } from "../../services/nrc-service";
+import { getAdventCalendar, claimAdventCalendarDay } from "../../services/opc-service";
 import type { Reward, AdventCalendarDay, AdventCalendarDayStatus } from "../../types/advent";
 import { toast } from "react-hot-toast";
 import { getLauncherConfig } from "../../services/launcher-config-service";
-import { translateApiError } from "../../utils/nrc-error-translations";
+import { translateApiError } from "../../utils/opc-error-translations";
 
 interface AdventDoorProps {
   day: number;
@@ -33,7 +33,7 @@ function getRewardShortLabel(reward: Reward | null, shopItemName?: string | null
       return `Random ${reward.itemType}`;
     case "Discount":
       return `${reward.percentage}% Off`;
-    case "NrcPlus":
+    case "OpcPlus":
       return `${Math.floor(reward.duration / (1000 * 60 * 60 * 24))}d Plus`;
     case "Theme":
       return "Theme";

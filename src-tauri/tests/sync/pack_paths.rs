@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::sync::model::{AdoptStrategy, SyncTargetKind};
-use noriskclient_launcher_v3_lib::sync::paths;
+use opferclient_launcher_v3_lib::sync::model::{AdoptStrategy, SyncTargetKind};
+use opferclient_launcher_v3_lib::sync::paths;
 use std::path::Path;
 use uuid::Uuid;
 
@@ -152,7 +152,7 @@ fn two_packs_never_share_a_folder_on_disk() {
 
 #[test]
 fn a_throwaway_profile_is_recognised_so_it_is_left_out_of_syncing() {
-    assert!(paths::is_temp_profile_path("noriskclient/temp/abc"));
-    assert!(!paths::is_temp_profile_path("noriskclient/new"));
+    assert!(paths::is_temp_profile_path("opferclient/temp/abc"));
+    assert!(!paths::is_temp_profile_path("opferclient/new"));
     assert!(!paths::is_temp_profile_path("my-temp-favourites"));
 }

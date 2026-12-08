@@ -1,18 +1,18 @@
 [package]
-name = "noriskclient-launcher-v3"
+name = "opferclient-launcher-v3"
 version = "0.6.31"
 description = "A Tauri App"
-authors = ["NoRiskk"]
+authors = ["Opferk"]
 edition = "2021"
-default-run = "noriskclient-launcher-v3"
+default-run = "opferclient-launcher-v3"
 
 [workspace]
-members = ["crates/norisk-ipc", "crates/norisk-logging", "crates/norisk-capture"]
+members = ["crates/opfer-ipc", "crates/opfer-logging", "crates/opfer-capture"]
 
-[profile.release.package.norisk-capture]
+[profile.release.package.opfer-capture]
 opt-level = 3
 
-[profile.dev.package.norisk-capture]
+[profile.dev.package.opfer-capture]
 opt-level = 3
 
 [profile.dev.package.ab_glyph]
@@ -27,19 +27,19 @@ opt-level = 3
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "noriskclient_launcher_v3_lib"
+name = "opferclient_launcher_v3_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [[bin]]
-name = "noriskclient-launcher-v3"
+name = "opferclient-launcher-v3"
 path = "src/main.rs"
 
 [dependencies]
-norisk-ipc = { path = "crates/norisk-ipc" }
-norisk-logging = { path = "crates/norisk-logging" }
+opfer-ipc = { path = "crates/opfer-ipc" }
+opfer-logging = { path = "crates/opfer-logging" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream", "multipart"] }
@@ -148,4 +148,4 @@ tauri-plugin-cli = "2"
 tauri = { version = "2.9.5", features = [ "tray-icon" ] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-norisk-capture = { path = "crates/norisk-capture" }
+opfer-capture = { path = "crates/opfer-capture" }

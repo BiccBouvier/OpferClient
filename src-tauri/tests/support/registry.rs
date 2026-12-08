@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::support::registry::*;
+use opferclient_launcher_v3_lib::support::registry::*;
 
 #[test]
 fn offers_every_contract_type_and_ignores_unknown_ones() {
@@ -14,7 +14,7 @@ fn offers_every_contract_type_and_ignores_unknown_ones() {
         "PROFILE_SUMMARY",
         "SYSTEM_INFO",
         "MC_SETTINGS",
-        "NRC_PROFILE",
+        "OPC_PROFILE",
         "UPDATE_LOADER",
         "SWITCH_PACK",
     ] {

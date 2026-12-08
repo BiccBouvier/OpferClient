@@ -2,16 +2,16 @@ use std::time::Instant;
 
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use crate::error::{AppError, Result};
-use crate::integrations::norisk_packs::NoriskModpacksConfig;
+use crate::integrations::opfer_packs::OpferModpacksConfig;
 use crate::minecraft::api::mc_api::MinecraftApiService;
 use crate::minecraft::downloads::java_download::JavaDownloadService;
 use crate::minecraft::downloads::mc_assets_download::MinecraftAssetsDownloadService;
 use crate::minecraft::downloads::mc_client_download::MinecraftClientDownloadService;
 use crate::minecraft::downloads::mc_libraries_download::MinecraftLibrariesDownloadService;
 use crate::minecraft::downloads::mc_natives_download::MinecraftNativesDownloadService;
-use crate::minecraft::downloads::norisk_natives_download::{NoriskNativesDownloadService, FFMPEG};
-use crate::minecraft::downloads::NoriskPackDownloadService;
-use crate::minecraft::downloads::{ModDownloadService, NoriskClientAssetsDownloadService};
+use crate::minecraft::downloads::opfer_natives_download::{OpferNativesDownloadService, FFMPEG};
+use crate::minecraft::downloads::OpferPackDownloadService;
+use crate::minecraft::downloads::{ModDownloadService, OpferClientAssetsDownloadService};
 use crate::minecraft::dto::JavaDistribution;
 use crate::minecraft::launch::launch_summary::LaunchSummary;
 use crate::minecraft::{base64_intrinsics_mitigation, MinecraftLaunchParameters, MinecraftLauncher};
@@ -370,15 +370,15 @@ pub async fn install_minecraft_version(
     // --- NEW: Copy StartUpHelper data FIRST ---
     info!("Checking for StartUpHelper data to import...");
 
-    // Load NoriskPackDefinition if a pack is selected
-    let norisk_pack = if let Some(pack_id) = profile.effective_norisk_pack_id().await {
-        let config = state.norisk_pack_manager.get_config().await;
+    // Load OpferPackDefinition if a pack is selected
+    let opfer_pack = if let Some(pack_id) = profile.effective_opfer_pack_id().await {
+        let config = state.opfer_pack_manager.get_config().await;
         config.get_resolved_pack_definition(&pack_id).ok()
     } else {
         None
     };
 
-    if let Err(e) = mc_utils::copy_startup_helper_data(profile, &game_directory, norisk_pack.as_ref()).await {
+    if let Err(e) = mc_utils::copy_startup_helper_data(profile, &game_directory, opfer_pack.as_ref()).await {
         // We will only log a warning because this is not a critical step for launching the game.
         // The installation can proceed even if this fails.
         warn!("Failed to import StartUpHelper data (non-critical error): {}", e);
@@ -452,17 +452,17 @@ pub async fn install_minecraft_version(
             .await?
     });
 
-    // Download NoRiskClient assets (handles progress events internally)
-    let norisk_assets_service = NoriskClientAssetsDownloadService::new()
+    // Download Opferclient assets (handles progress events internally)
+    let opfer_assets_service = OpferClientAssetsDownloadService::new()
         .with_concurrent_downloads(launcher_config.concurrent_downloads)
-        .with_stats(summary.nrc_assets.clone());
-    summary_phase!(summary, "nrc assets", {
-        norisk_assets_service
-            .download_nrc_assets_for_profile(&profile, credentials.as_ref(), is_experimental_mode)
+        .with_stats(summary.opc_assets.clone());
+    summary_phase!(summary, "opc assets", {
+        opfer_assets_service
+            .download_opc_assets_for_profile(&profile, credentials.as_ref(), is_experimental_mode)
             .await?
     });
 
-    NoriskNativesDownloadService::install_in_background(&FFMPEG);
+    OpferNativesDownloadService::install_in_background(&FFMPEG);
 
     // Download Minecraft client
     let client_service = MinecraftClientDownloadService::new().with_stats(summary.client.clone());
@@ -504,7 +504,7 @@ pub async fn install_minecraft_version(
     if modloader_enum != ModLoader::Vanilla {
         // Resolve loader version using the new modloader factory method
         let mut install_profile = profile.clone();
-        let config_now: NoriskModpacksConfig = state.norisk_pack_manager.get_config().await;
+        let config_now: OpferModpacksConfig = state.opfer_pack_manager.get_config().await;
         let resolved_loader = crate::minecraft::modloader::ModloaderFactory::resolve_loader_version(
             profile,
             version_id,
@@ -513,7 +513,7 @@ pub async fn install_minecraft_version(
 
         if let Some(version) = resolved_loader.version {
             let reason_str = match resolved_loader.reason {
-                crate::minecraft::modloader::LoaderVersionReason::NoriskPack => "Opferclient-Pack policy",
+                crate::minecraft::modloader::LoaderVersionReason::OpferPack => "Opferclient-Pack policy",
                 crate::minecraft::modloader::LoaderVersionReason::UserOverwrite => "user overwrite",
                 crate::minecraft::modloader::LoaderVersionReason::ProfileDefault => "profile default",
                 crate::minecraft::modloader::LoaderVersionReason::NotResolved => "not resolved",
@@ -606,9 +606,9 @@ pub async fn install_minecraft_version(
     final_game_args.extend(profile.settings.extra_game_args.clone());
     launch_params = launch_params.with_additional_game_args(final_game_args);
 
-    // --- Fetch Norisk Config Once if a pack is selected ---
-    let loaded_norisk_config: Option<NoriskModpacksConfig> = if let Some(pack_id) =
-        &profile.selected_norisk_pack_id
+    // --- Fetch Opfer Config Once if a pack is selected ---
+    let loaded_opfer_config: Option<OpferModpacksConfig> = if let Some(pack_id) =
+        &profile.selected_opfer_pack_id
     {
         info!(
             "Fetching Opferclient-Pack-Konfiguration because pack '{}' is selected. Attempting to refresh first.",
@@ -616,14 +616,14 @@ pub async fn install_minecraft_version(
         );
         if let Some(creds) = credentials.as_ref() {
             match creds
-                .norisk_credentials
+                .opfer_credentials
                 .get_token_for_mode(is_experimental_mode)
             {
-                Ok(norisk_token_value) => {
+                Ok(opfer_token_value) => {
                     info!("Attempting to update Opferclient-Pack configuration using obtained token for pack '{}'...", pack_id);
                     if let Err(update_err) = state
-                        .norisk_pack_manager
-                        .fetch_and_update_config(&norisk_token_value, is_experimental_mode)
+                        .opfer_pack_manager
+                        .fetch_and_update_config(&opfer_token_value, is_experimental_mode)
                         .await
                     {
                         warn!(
@@ -639,7 +639,7 @@ pub async fn install_minecraft_version(
                 }
                 Err(token_err) => {
                     warn!(
-                            "Could not obtain Norisk token for pack '{}' to update configuration: {}. Will proceed with cached version.",
+                            "Could not obtain Opfer token for pack '{}' to update configuration: {}. Will proceed with cached version.",
                             pack_id, token_err
                         );
                 }
@@ -652,10 +652,10 @@ pub async fn install_minecraft_version(
         }
         // Opferclient: passende Modrinth-Versionen für diese Minecraft-Version nachschlagen
         state
-            .norisk_pack_manager
+            .opfer_pack_manager
             .ensure_modrinth_compat(version_id, modloader_enum.as_str())
             .await;
-        Some(state.norisk_pack_manager.get_config().await)
+        Some(state.opfer_pack_manager.get_config().await)
     } else {
         None
     };
@@ -678,10 +678,10 @@ pub async fn install_minecraft_version(
     }
 
     // --- Step: Download mods from selected Opferclient-Pack (if any) ---
-    if let Some(selected_pack_id) = profile.effective_norisk_pack_id().await {
+    if let Some(selected_pack_id) = profile.effective_opfer_pack_id().await {
         // Use the already loaded config
-        if let Some(config) = loaded_norisk_config.as_ref() {
-            let _norisk_mods_event_id = emit_progress_event(
+        if let Some(config) = loaded_opfer_config.as_ref() {
+            let _opfer_mods_event_id = emit_progress_event(
                 &state,
                 EventType::DownloadingMods,
                 profile.id,
@@ -699,13 +699,13 @@ pub async fn install_minecraft_version(
                 selected_pack_id
             );
 
-            let norisk_downloader_service =
-                NoriskPackDownloadService::with_concurrency(launcher_config.concurrent_downloads)
+            let opfer_downloader_service =
+                OpferPackDownloadService::with_concurrency(launcher_config.concurrent_downloads)
                     .with_stats(summary.mods.clone());
             let loader_str = modloader_enum.as_str();
             let pack_download_start = Instant::now();
             match summary_phase!(summary, format!("pack mods '{}'", selected_pack_id), {
-                norisk_downloader_service
+                opfer_downloader_service
                     .download_pack_mods_to_cache(
                         config,
                         &selected_pack_id,
@@ -830,7 +830,7 @@ pub async fn install_minecraft_version(
     let (target_mods, mut mod_resolution) = summary_phase!(summary, "resolve", {
         crate::minecraft::downloads::mod_resolver::resolve_target_mods(
             profile,
-            loaded_norisk_config.as_ref(),
+            loaded_opfer_config.as_ref(),
             Some(&custom_mod_infos),
             &sync_result.extra_mods,
             version_id,
@@ -866,7 +866,7 @@ pub async fn install_minecraft_version(
     )
     .await?;
 
-    // --- Provide managed mods via meta file (Fabric: addMods, Forge: NrcCoreMod) ---
+    // --- Provide managed mods via meta file (Fabric: addMods, Forge: OpcCoreMod) ---
     if modloader_enum == ModLoader::Fabric {
         // Loose jars in <instance>/mods are invisible to Fabric, because fabric.modsFolder
         // replaces that directory rather than adding to it. Pass them through addMods so
@@ -917,10 +917,10 @@ pub async fn install_minecraft_version(
 
         let mut current_jvm_args = launch_params.additional_jvm_args.clone();
         let meta_path_str = meta_path.to_string_lossy().replace("\\", "/");
-        current_jvm_args.push(format!("-Dnrc.addMods=@{}", meta_path_str));
+        current_jvm_args.push(format!("-Dopc.addMods=@{}", meta_path_str));
 
         if is_legacy_forge {
-            current_jvm_args.push("-Dfml.coreMods.load=gg.norisk.forgeloader.forge.ForgeModLoader".to_string());
+            current_jvm_args.push("-Dfml.coreMods.load=gg.opfer.forgeloader.forge.ForgeModLoader".to_string());
         }
         launch_params = launch_params.with_additional_jvm_args(current_jvm_args);
 

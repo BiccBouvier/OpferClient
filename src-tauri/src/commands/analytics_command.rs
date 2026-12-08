@@ -32,7 +32,7 @@ pub struct TrackEventResponse {
 
 fn analytics_url(is_experimental: bool) -> String {
     if cfg!(debug_assertions) {
-        if let Ok(url) = std::env::var("NRC_ANALYTICS_URL") {
+        if let Ok(url) = std::env::var("OPC_ANALYTICS_URL") {
             return url;
         }
     }

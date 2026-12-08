@@ -1,8 +1,8 @@
-use noriskclient_launcher_v3_lib::state::profile_state::{Mod, ModLoader, ModSource};
-use noriskclient_launcher_v3_lib::sync::model::{
+use opferclient_launcher_v3_lib::state::profile_state::{Mod, ModLoader, ModSource};
+use opferclient_launcher_v3_lib::sync::model::{
     jar_exclusion_key, mod_exclusion_key, SyncPack, SyncPackModEntry,
 };
-use noriskclient_launcher_v3_lib::sync::profile_mods::{
+use opferclient_launcher_v3_lib::sync::profile_mods::{
     profile_pack_mods, ProfilePackInput, ProfileSyncModStatus, ProfileSyncPackMod,
 };
 use std::collections::HashSet;

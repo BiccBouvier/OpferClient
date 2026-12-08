@@ -4,7 +4,7 @@
       "Assets.car"
     ],
     "externalBin": [
-      "binaries/norisk-capture"
+      "binaries/opfer-capture"
     ],
     "macOS": {
       "minimumSystemVersion": "11.0"

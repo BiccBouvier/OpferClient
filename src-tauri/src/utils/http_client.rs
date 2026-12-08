@@ -7,38 +7,38 @@ use crate::config::HTTP_CLIENT;
 use crate::error::{AppError, Result};
 use crate::utils::api_utils;
 
-const NRC_REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
+const OPC_REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
-/// Fluent wrapper over [`reqwest::RequestBuilder`] for the NoRisk backend lane:
+/// Fluent wrapper over [`reqwest::RequestBuilder`] for the Opfer backend lane:
 /// build → header/query/body → send → uniform `AppError::RequestError` mapping →
 /// one of the shared response terminals in [`api_utils`]. Request-side only; the
 /// terminals delegate verbatim to `api_utils` (status-check, structured-error
 /// translation, sensitive-data masking live there).
-pub struct NrcRequest {
+pub struct OpcRequest {
     builder: RequestBuilder,
     log_target: Option<String>,
 }
 
-pub fn nrc_get(url: impl IntoUrl) -> NrcRequest {
-    NrcRequest::new(HTTP_CLIENT.get(url))
+pub fn opc_get(url: impl IntoUrl) -> OpcRequest {
+    OpcRequest::new(HTTP_CLIENT.get(url))
 }
 
-pub fn nrc_post(url: impl IntoUrl) -> NrcRequest {
-    NrcRequest::new(HTTP_CLIENT.post(url))
+pub fn opc_post(url: impl IntoUrl) -> OpcRequest {
+    OpcRequest::new(HTTP_CLIENT.post(url))
 }
 
-pub fn nrc_put(url: impl IntoUrl) -> NrcRequest {
-    NrcRequest::new(HTTP_CLIENT.put(url))
+pub fn opc_put(url: impl IntoUrl) -> OpcRequest {
+    OpcRequest::new(HTTP_CLIENT.put(url))
 }
 
-pub fn nrc_delete(url: impl IntoUrl) -> NrcRequest {
-    NrcRequest::new(HTTP_CLIENT.delete(url))
+pub fn opc_delete(url: impl IntoUrl) -> OpcRequest {
+    OpcRequest::new(HTTP_CLIENT.delete(url))
 }
 
-impl NrcRequest {
+impl OpcRequest {
     fn new(builder: RequestBuilder) -> Self {
         Self {
-            builder: builder.timeout(NRC_REQUEST_TIMEOUT),
+            builder: builder.timeout(OPC_REQUEST_TIMEOUT),
             log_target: None,
         }
     }

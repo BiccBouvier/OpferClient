@@ -20,7 +20,7 @@ import {
   githubAuthUnlink,
   getMobileAppToken,
   resetMobileAppToken,
-} from "../../services/nrc-service";
+} from "../../services/opc-service";
 import { useThemeStore } from "../../store/useThemeStore";
 import { useConfirmDialog } from "../../hooks/useConfirmDialog";
 import { AccountLinkRow } from "../account/AccountLinkRow";
@@ -106,7 +106,7 @@ export function SocialsModal() {
               `https://api-staging.norisk.gg/api/v1/launcher/referral/download?code=${activeAccount.username}&beta=${betaFlag}`
             );
           } else {
-            setReferralLink(`https://nrc.gg/invite/${activeAccount.username}`);
+            setReferralLink(`https://opc.gg/invite/${activeAccount.username}`);
           }
         } catch (error) {
           console.error("Failed to generate referral link:", error);
@@ -251,7 +251,7 @@ export function SocialsModal() {
             {t('socials.referral_text')}{" "}
             <span
               className="text-accent underline cursor-pointer hover:text-accent/80"
-              onClick={() => openExternalUrl(navigator.language.startsWith("de") ? "https://nrc.gg/freunde-werben" : "https://nrc.gg/invite-friends")}
+              onClick={() => openExternalUrl(navigator.language.startsWith("de") ? "https://opc.gg/freunde-werben" : "https://opc.gg/invite-friends")}
             >
               {t('socials.referral_more')}
             </span>

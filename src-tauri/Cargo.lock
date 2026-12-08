@@ -3982,7 +3982,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0676bb32a98c1a483ce53e500a81ad9c3d5b3f7c920c28c24e9cb0980d0b5bc8"
 
 [[package]]
-name = "norisk-capture"
+name = "opfer-capture"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
@@ -3991,15 +3991,15 @@ dependencies = [
  "gif",
  "log",
  "nnnoiseless",
- "norisk-ipc",
- "norisk-logging",
+ "opfer-ipc",
+ "opfer-logging",
  "tokio",
  "windows 0.58.0",
  "windows-core 0.58.0",
 ]
 
 [[package]]
-name = "norisk-ipc"
+name = "opfer-ipc"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -4007,7 +4007,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "norisk-logging"
+name = "opfer-logging"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -4019,7 +4019,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "noriskclient-launcher-v3"
+name = "opferclient-launcher-v3"
 version = "0.6.31"
 dependencies = [
  "anyhow",
@@ -4055,9 +4055,9 @@ dependencies = [
  "log",
  "log4rs",
  "machineid-rs",
- "norisk-capture",
- "norisk-ipc",
- "norisk-logging",
+ "opfer-capture",
+ "opfer-ipc",
+ "opfer-logging",
  "notify",
  "once_cell",
  "p256",

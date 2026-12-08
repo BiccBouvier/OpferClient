@@ -11,13 +11,13 @@ let inFlight: Promise<Packs> | null = null;
 export function loadPacks(): Promise<Packs> {
   if (cache) return Promise.resolve(cache);
   if (!inFlight) {
-    inFlight = ProfileService.getNoriskPacksResolved()
+    inFlight = ProfileService.getOpferPacksResolved()
       .then((config) => {
         cache = config?.packs ?? {};
         return cache;
       })
       .catch((err) => {
-        logError(`Failed to load NoRisk packs: ${err}`);
+        logError(`Failed to load Opfer packs: ${err}`);
         return {} as Packs;
       })
       .finally(() => {

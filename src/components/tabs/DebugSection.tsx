@@ -244,7 +244,7 @@ export function DebugSection() {
 
       <SettingsSection id="settings-section-removed-profiles" title={t("debug.removed_profiles.title")} icon="solar:restart-bold">
         <div className="py-2">
-          <RemovedNoRiskProfiles />
+          <RemovedOpferProfiles />
         </div>
       </SettingsSection>
 
@@ -257,7 +257,7 @@ export function DebugSection() {
   );
 }
 
-function RemovedNoRiskProfiles() {
+function RemovedOpferProfiles() {
   const { t } = useTranslation();
   const [removed, setRemoved] = useState<Profile[] | null>(null);
   const [restoringId, setRestoringId] = useState<string | null>(null);
@@ -267,7 +267,7 @@ function RemovedNoRiskProfiles() {
     try {
       setRemoved(await listRemovedStandardProfiles());
     } catch (e) {
-      logError(`Failed to list removed NoRisk profiles: ${e}`);
+      logError(`Failed to list removed Opfer profiles: ${e}`);
       toast.error(t("debug.removed_profiles.load_failed", { error: getErrorMessage(e) }));
       setRemoved([]);
     }
@@ -285,7 +285,7 @@ function RemovedNoRiskProfiles() {
       await load();
       toast.success(t("debug.removed_profiles.restored", { name: profile.name }));
     } catch (e) {
-      logError(`Failed to restore NoRisk profile ${profile.id}: ${e}`);
+      logError(`Failed to restore Opfer profile ${profile.id}: ${e}`);
       toast.error(t("debug.removed_profiles.restore_failed", { error: getErrorMessage(e) }));
     }
     setRestoringId(null);

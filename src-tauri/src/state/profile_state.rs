@@ -138,9 +138,9 @@ impl Mod {
     }
 }
 
-// New struct to uniquely identify a Norisk Pack mod within a specific context
+// New struct to uniquely identify a Opfer Pack mod within a specific context
 #[derive(Serialize, Deserialize, Clone, Debug, Eq, PartialEq, Hash)]
-pub struct NoriskModIdentifier {
+pub struct OpferModIdentifier {
     pub pack_id: String,
     pub mod_id: String,
     pub game_version: String,
@@ -193,10 +193,10 @@ pub struct Profile {
     pub state: ProfileState, // Aktueller Status
     #[serde(default)] // Add default for backward compatibility when loading old profiles
     pub mods: Vec<Mod>, // List of mods for this profile
-    #[serde(default)] // Add default for backward compatibility
-    pub selected_norisk_pack_id: Option<String>, // ID of the selected Norisk Pack (e.g., "norisk-prod")
-    #[serde(default)] // Keep track of disabled mods per pack/version/loader context
-    pub disabled_norisk_mods_detailed: HashSet<NoriskModIdentifier>, // Changed field
+    #[serde(default, alias = "selected_norisk_pack_id")] // alter Name aus dem NoRisk-Launcher
+    pub selected_opfer_pack_id: Option<String>, // ID of the selected Opfer Pack (e.g., "opfer-prod")
+    #[serde(default, alias = "disabled_norisk_mods_detailed")] // alter Name, sonst wären alle Mod-Schalter wieder an
+    pub disabled_opfer_mods_detailed: HashSet<OpferModIdentifier>, // Changed field
     /// Optional: If this profile was created from a standard profile, store its original ID
     #[serde(default)]
     pub source_standard_profile_id: Option<Uuid>,
@@ -215,8 +215,8 @@ pub struct Profile {
     pub banner: Option<ProfileBanner>, // Banner/background image for the profile
     #[serde(default)]
     pub background: Option<ProfileBanner>,
-    #[serde(default)]
-    pub norisk_information: Option<NoriskInformation>,
+    #[serde(default, alias = "norisk_information")]
+    pub opfer_information: Option<OpferInformation>,
     /// Information about this profile's modpack origin (if it was created from a modpack)
     #[serde(default)]
     pub modpack_info: Option<ModPackInfo>,
@@ -235,8 +235,8 @@ pub struct Profile {
 }
 
 impl Profile {
-    pub async fn effective_norisk_pack_id(&self) -> Option<String> {
-        let original = self.selected_norisk_pack_id.as_deref()?;
+    pub async fn effective_opfer_pack_id(&self) -> Option<String> {
+        let original = self.selected_opfer_pack_id.as_deref()?;
         Some(
             crate::commands::pack_rollout_commands::resolve_effective_pack_id(original).await,
         )
@@ -248,7 +248,7 @@ fn default_true() -> bool {
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct NoriskInformation {
+pub struct OpferInformation {
     #[serde(default)]
     pub keep_local_assets: bool,
     #[serde(default)]
@@ -885,12 +885,12 @@ impl ProfileManager {
         } else {
             // Profile not found in local manager, try standard versions
             //info!( "Profile with ID {} not found in ProfileManager, checking standard versions via global State.", id);
-            // Access global state to get NoriskVersionManager
-            // This assumes State::get() is available and NoriskVersionManager has get_profile_by_id
+            // Access global state to get OpferVersionManager
+            // This assumes State::get() is available and OpferVersionManager has get_profile_by_id
             match crate::state::state_manager::State::get().await {
                 Ok(state) => {
                     if let Some(standard_profile) =
-                        state.norisk_version_manager.get_profile_by_id(id).await
+                        state.opfer_version_manager.get_profile_by_id(id).await
                     {
                         //info!("Found standard profile '{}' for ID {}", standard_profile.name, id);
                         Ok(standard_profile)
@@ -921,7 +921,7 @@ impl ProfileManager {
         let mut profile = self.get_profile(profile_id).await?;
         // Empty string is the "no pack / vanilla" sentinel — never migrate it.
         let Some(original) = profile
-            .selected_norisk_pack_id
+            .selected_opfer_pack_id
             .clone()
             .filter(|s| !s.trim().is_empty())
         else {
@@ -932,7 +932,7 @@ impl ProfileManager {
             crate::commands::pack_rollout_commands::resolve_effective_pack_id(&original).await;
 
         let state = crate::state::state_manager::State::get().await?;
-        let config = state.norisk_pack_manager.get_config().await;
+        let config = state.opfer_pack_manager.get_config().await;
 
         // Skip migration before pack config has loaded — would otherwise nuke every profile on first boot.
         if config.packs.is_empty() {
@@ -954,12 +954,12 @@ impl ProfileManager {
                 "[PackFallback] Fallback pack '{}' also missing. Clearing selection for profile '{}'.",
                 fallback, profile.name
             );
-            profile.selected_norisk_pack_id = None;
+            profile.selected_opfer_pack_id = None;
             self.update_profile(profile_id, profile).await?;
             return Ok(None);
         }
 
-        profile.selected_norisk_pack_id = Some(fallback.clone());
+        profile.selected_opfer_pack_id = Some(fallback.clone());
         self.update_profile(profile_id, profile).await?;
         Ok(Some(fallback))
     }
@@ -1633,7 +1633,7 @@ impl ProfileManager {
            //     tokio::fs::create_dir_all(&mods_dir).await?;
            //
            //     let target_path = mods_dir.join(&file_name);
-           //     let tmp_path = target_path.with_extension("jar.nrc_tmp");
+           //     let tmp_path = target_path.with_extension("jar.opc_tmp");
            //
            //     let mut config = crate::utils::download_utils::DownloadConfig::new().with_streaming(true);
            //     if let Some(sha1) = &file_hash_sha1 { config = config.with_sha1(sha1); }
@@ -1655,7 +1655,7 @@ impl ProfileManager {
            //                     if let Ok(dep_versions) = modrinth::get_mod_versions(dep_project_id.clone(), Some(vec![profile.loader.as_str().to_string()]), Some(vec![profile.game_version.clone()])).await {
            //                         if let Some(best) = dep_versions.iter().max_by_key(|v| &v.date_published) {
            //                             if let Some(primary) = best.files.iter().find(|f| f.primary) {
-           //                                 let dep_tmp = mods_dir.join(&primary.filename).with_extension("jar.nrc_tmp");
+           //                                 let dep_tmp = mods_dir.join(&primary.filename).with_extension("jar.opc_tmp");
            //                                 let dep_target = mods_dir.join(&primary.filename);
            //                                 let mut cfg = crate::utils::download_utils::DownloadConfig::new().with_streaming(true);
            //                                 if let Some(s) = &primary.hashes.sha1 { cfg = cfg.with_sha1(s); }
@@ -1919,10 +1919,10 @@ impl ProfileManager {
         Ok(touched.len())
     }
 
-    pub async fn set_norisk_mod_statuses(
+    pub async fn set_opfer_mod_statuses(
         &self,
         profile_id: Uuid,
-        entries: &[(NoriskModIdentifier, bool)],
+        entries: &[(OpferModIdentifier, bool)],
     ) -> Result<usize> {
         if entries.is_empty() {
             return Ok(0);
@@ -1933,10 +1933,10 @@ impl ProfileManager {
                 let mut applied = Vec::new();
                 for (identifier, enabled) in entries {
                     let touched = if *enabled {
-                        profile.disabled_norisk_mods_detailed.remove(identifier)
+                        profile.disabled_opfer_mods_detailed.remove(identifier)
                     } else {
                         profile
-                            .disabled_norisk_mods_detailed
+                            .disabled_opfer_mods_detailed
                             .insert(identifier.clone())
                     };
                     if touched {
@@ -1949,7 +1949,7 @@ impl ProfileManager {
 
         if !applied.is_empty() && persistable {
             self.store
-                .set_norisk_mod_statuses(profile_id, &applied)
+                .set_opfer_mod_statuses(profile_id, &applied)
                 .await?;
             self.forget_persisted(profile_id).await;
         }
@@ -1973,7 +1973,7 @@ impl ProfileManager {
         Ok(())
     }
 
-    pub async fn set_norisk_mod_status(
+    pub async fn set_opfer_mod_status(
         &self,
         profile_id: Uuid,
         pack_id: String,
@@ -1982,13 +1982,13 @@ impl ProfileManager {
         loader: ModLoader,
         disabled: bool,
     ) -> Result<()> {
-        let identifier = NoriskModIdentifier {
+        let identifier = OpferModIdentifier {
             pack_id,
             mod_id,
             game_version,
             loader,
         };
-        self.set_norisk_mod_statuses(profile_id, &[(identifier, !disabled)])
+        self.set_opfer_mod_statuses(profile_id, &[(identifier, !disabled)])
             .await?;
         Ok(())
     }
@@ -2051,8 +2051,8 @@ impl ProfileManager {
                     settings: p.settings.clone(),
                     state: p.state.clone(),
                     mods: Vec::new(),
-                    selected_norisk_pack_id: p.selected_norisk_pack_id.clone(),
-                    disabled_norisk_mods_detailed: p.disabled_norisk_mods_detailed.clone(),
+                    selected_opfer_pack_id: p.selected_opfer_pack_id.clone(),
+                    disabled_opfer_mods_detailed: p.disabled_opfer_mods_detailed.clone(),
                     source_standard_profile_id: p.source_standard_profile_id,
                     group: p.group.clone(),
                     use_shared_minecraft_folder: p.use_shared_minecraft_folder,
@@ -2060,7 +2060,7 @@ impl ProfileManager {
                     description: p.description.clone(),
                     banner: p.banner.clone(),
                     background: p.background.clone(),
-                    norisk_information: p.norisk_information.clone(),
+                    opfer_information: p.opfer_information.clone(),
                     modpack_info: p.modpack_info.clone(),
                     preferred_account_id: p.preferred_account_id,
                     playtime_seconds: p.playtime_seconds,
@@ -2407,12 +2407,12 @@ impl ProfileManager {
             }
             None => {
                 //log::info!("Profile {} not found, checking standard versions",profile_id);
-                // Get state to access norisk_version_manager
+                // Get state to access opfer_version_manager
                 let state = crate::state::state_manager::State::get().await?;
 
                 // Check if it's a standard version ID
                 if let Some(standard_profile) = state
-                    .norisk_version_manager
+                    .opfer_version_manager
                     .get_profile_by_id(profile_id)
                     .await
                 {
@@ -2427,10 +2427,10 @@ impl ProfileManager {
         }
     }
 
-    /// Helper function to check if a group belongs to NoRisk Client
-    fn is_norisk_client_group(group_name: &str) -> bool {
+    /// Helper function to check if a group belongs to Opfer Client
+    fn is_opfer_client_group(group_name: &str) -> bool {
         let normalized = group_name.to_lowercase();
-        normalized == "nrc" || normalized == "noriskclient" || normalized == "norisk client"
+        normalized == "opc" || normalized == "opferclient" || normalized == "opfer client"
     }
 
     /// Helper function to check if a group should NOT use shared Minecraft folder
@@ -2461,12 +2461,12 @@ impl ProfileManager {
     /// Returns the directory path based on the profile's group and Minecraft version.
     pub fn calculate_group_directory(&self, profile: &Profile) -> Result<PathBuf> {
         if let Some(group) = &profile.group {
-            if Self::is_norisk_client_group(group) {
-                // NoRisk Client groups go to "noriskclient/legacy" for MC < 1.13, "noriskclient/new" otherwise
+            if Self::is_opfer_client_group(group) {
+                // Opfer Client groups go to "opferclient/legacy" for MC < 1.13, "opferclient/new" otherwise
                 if mc_utils::is_legacy_minecraft_version(&profile.game_version) {
-                    Ok(default_profile_path().join("noriskclient").join("legacy"))
+                    Ok(default_profile_path().join("opferclient").join("legacy"))
                 } else {
-                    Ok(default_profile_path().join("noriskclient").join("new"))
+                    Ok(default_profile_path().join("opferclient").join("new"))
                 }
             } else {
                 // Other custom groups go to "groups/{sanitized_group_name}"
@@ -2516,13 +2516,13 @@ impl ProfileManager {
         let mods_path = match profile.loader {
             ModLoader::Fabric => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-fabric", profile.game_version)),
+                .join(format!("opc-{}-fabric", profile.game_version)),
             ModLoader::Forge => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-forge", profile.game_version)),
+                .join(format!("opc-{}-forge", profile.game_version)),
             ModLoader::NeoForge => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-neoforge", profile.game_version)),
+                .join(format!("opc-{}-neoforge", profile.game_version)),
             _ => instance_path.join("mods"),
         };
         log::debug!(
@@ -2549,13 +2549,13 @@ impl ProfileManager {
         let mods_path = match profile.loader {
             ModLoader::Fabric => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-fabric-{}", profile.game_version, uuid_short)),
+                .join(format!("opc-{}-fabric-{}", profile.game_version, uuid_short)),
             ModLoader::Forge => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-forge-{}", profile.game_version, uuid_short)),
+                .join(format!("opc-{}-forge-{}", profile.game_version, uuid_short)),
             ModLoader::NeoForge => instance_path
                 .join("mods")
-                .join(format!("nrc-{}-neoforge-{}", profile.game_version, uuid_short)),
+                .join(format!("opc-{}-neoforge-{}", profile.game_version, uuid_short)),
             _ => instance_path.join("mods"),
         };
         log::debug!(
@@ -3173,7 +3173,7 @@ impl ProfileManager {
         // Ensure profiles are loaded before syncing to avoid race conditions
         self.ensure_profiles_loaded().await?;
 
-        // Get standard profiles from norisk version manager
+        // Get standard profiles from opfer version manager
         let state = match crate::state::state_manager::State::get().await {
             Ok(state) => state,
             Err(e) => {
@@ -3182,7 +3182,7 @@ impl ProfileManager {
             }
         };
 
-        let standard_profiles = state.norisk_version_manager.get_config().await.profiles;
+        let standard_profiles = state.opfer_version_manager.get_config().await.profiles;
         info!("ProfileManager: Found {} standard profiles to sync", standard_profiles.len());
 
         if standard_profiles.is_empty() {
@@ -3387,10 +3387,10 @@ impl ProfileManager {
                 changed = true;
             }
             
-            // Force update NoRisk pack selection if different
-            if copy.selected_norisk_pack_id != standard_profile.selected_norisk_pack_id {
-                info!("Updating NoRisk pack for copy {}: {:?} -> {:?}", copy_id, copy.selected_norisk_pack_id, standard_profile.selected_norisk_pack_id);
-                copy.selected_norisk_pack_id = standard_profile.selected_norisk_pack_id.clone();
+            // Force update Opfer pack selection if different
+            if copy.selected_opfer_pack_id != standard_profile.selected_opfer_pack_id {
+                info!("Updating Opfer pack for copy {}: {:?} -> {:?}", copy_id, copy.selected_opfer_pack_id, standard_profile.selected_opfer_pack_id);
+                copy.selected_opfer_pack_id = standard_profile.selected_opfer_pack_id.clone();
                 changed = true;
             }
             
@@ -3802,7 +3802,7 @@ impl PostInitializationHandler for ProfileManager {
             profiles, mods
         );
 
-        // Sync standard profiles - create editable copies for each norisk_version
+        // Sync standard profiles - create editable copies for each opfer_version
         if let Err(e) = self.sync_standard_profiles().await {
             warn!("ProfileManager: Failed to sync standard profiles: {}", e);
         }
@@ -3864,7 +3864,7 @@ pub fn standard_profile_sync_action(
 }
 
 pub fn should_persist(profile: &Profile, transient: &HashSet<Uuid>) -> bool {
-    if transient.contains(&profile.id) || profile.path.starts_with("noriskclient/temp/") {
+    if transient.contains(&profile.id) || profile.path.starts_with("opferclient/temp/") {
         return false;
     }
     !(profile.is_standard_version && profile.source_standard_profile_id.is_none())

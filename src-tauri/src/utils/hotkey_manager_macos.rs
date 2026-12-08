@@ -1,6 +1,6 @@
 use crate::error::{AppError, Result};
 use crate::state::config_state::ClipConfig;
-use norisk_capture::macos::HotkeyError;
+use opfer_capture::macos::HotkeyError;
 use std::sync::Mutex;
 
 static CURRENT: Mutex<Option<Vec<String>>> = Mutex::new(None);
@@ -13,7 +13,7 @@ pub fn apply(_app: &tauri::AppHandle, config: &ClipConfig) -> Result<Vec<String>
     };
     let mut current = CURRENT.lock().unwrap_or_else(|e| e.into_inner());
     if current.as_ref() != Some(&wanted) {
-        norisk_capture::macos::hotkeys(&serde_json::to_string(&wanted)?, pressed).map_err(|error| {
+        opfer_capture::macos::hotkeys(&serde_json::to_string(&wanted)?, pressed).map_err(|error| {
             AppError::Other(match error {
                 HotkeyError::InvalidShortcut => "A clip shortcut is invalid. Choose a supported key or mouse button and apply the settings again.",
                 HotkeyError::PermissionDenied => "Allow the launcher in System Settings > Privacy & Security > Input Monitoring, then apply the settings again.",
@@ -26,7 +26,7 @@ pub fn apply(_app: &tauri::AppHandle, config: &ClipConfig) -> Result<Vec<String>
 }
 
 pub fn clear() {
-    let _ = norisk_capture::macos::hotkeys("[]", pressed);
+    let _ = opfer_capture::macos::hotkeys("[]", pressed);
     *CURRENT.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
@@ -41,17 +41,17 @@ extern "C" fn pressed(tag: u8) {
         }
         let (request, what) = match tag {
             0 => (
-                norisk_ipc::LauncherToCapture::SaveClip(norisk_ipc::SaveClipRequest {
+                opfer_ipc::LauncherToCapture::SaveClip(opfer_ipc::SaveClipRequest {
                     pre_roll_seconds: clips.pre_roll_seconds,
                     post_roll_seconds: clips.post_roll_seconds,
-                    reason: norisk_ipc::ClipReason::Manual,
+                    reason: opfer_ipc::ClipReason::Manual,
                 }),
                 "Clip requested by hotkey",
             ),
             1 => {
                 let resume = !state.capture_supervisor.buffering_wanted();
                 (
-                    norisk_ipc::LauncherToCapture::SetBufferEnabled { enabled: resume },
+                    opfer_ipc::LauncherToCapture::SetBufferEnabled { enabled: resume },
                     if resume {
                         "Buffering resumed by hotkey"
                     } else {

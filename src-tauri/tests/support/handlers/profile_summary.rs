@@ -1,4 +1,4 @@
-use noriskclient_launcher_v3_lib::support::handlers::profile_summary::java_from_text;
+use opferclient_launcher_v3_lib::support::handlers::profile_summary::java_from_text;
 
 #[test]
 fn detects_java_from_loader_logs() {

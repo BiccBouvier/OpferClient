@@ -1,5 +1,5 @@
-use noriskclient_launcher_v3_lib::error::AppError;
-use noriskclient_launcher_v3_lib::utils::world_utils::{
+use opferclient_launcher_v3_lib::error::AppError;
+use opferclient_launcher_v3_lib::utils::world_utils::{
     check_world_session_lock, session_lock_is_held,
 };
 use std::io::{BufRead, BufReader, Read, Write};
@@ -7,7 +7,7 @@ use std::path::Path;
 use std::process::{Child, ChildStdout, Command, Stdio};
 use tempfile::TempDir;
 
-const HOLDER_PATH_ENV: &str = "NRC_TEST_SESSION_LOCK_PATH";
+const HOLDER_PATH_ENV: &str = "OPC_TEST_SESSION_LOCK_PATH";
 const HOLDER_READY: &str = "session-lock-held";
 
 fn world_with_lock_file() -> TempDir {

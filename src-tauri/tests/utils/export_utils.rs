@@ -1,7 +1,7 @@
 use async_zip::tokio::read::seek::ZipFileReader;
 use async_zip::tokio::write::ZipFileWriter;
 use async_zip::{Compression, ZipEntryBuilder};
-use noriskclient_launcher_v3_lib::utils::export_utils::*;
+use opferclient_launcher_v3_lib::utils::export_utils::*;
 use std::path::Path;
 use tokio::fs;
 use tokio::io::BufReader;
@@ -9,7 +9,7 @@ use tokio::io::BufReader;
 #[tokio::test]
 async fn trailing_manifest_is_found_by_name() {
     let dir = tempfile::tempdir().unwrap();
-    let archive_path = dir.path().join("pack.noriskpack");
+    let archive_path = dir.path().join("pack.opferpack");
 
     let mut file = fs::File::create(&archive_path).await.unwrap();
     let mut writer = ZipFileWriter::with_tokio(&mut file);
@@ -210,11 +210,11 @@ fn relative_zip_path_normalises_separators_and_rejects_outsiders() {
 #[test]
 fn flattens_managed_mod_dirs_into_overrides_mods() {
     assert_eq!(
-        override_zip_path("mods/nrc-1.21.1-fabric/sodium-0.6.jar").as_deref(),
+        override_zip_path("mods/opc-1.21.1-fabric/sodium-0.6.jar").as_deref(),
         Some("overrides/mods/sodium-0.6.jar")
     );
     assert_eq!(
-        override_zip_path("mods/nrc-1.21.1-neoforge-ab12/jei.jar").as_deref(),
+        override_zip_path("mods/opc-1.21.1-neoforge-ab12/jei.jar").as_deref(),
         Some("overrides/mods/jei.jar")
     );
     assert_eq!(

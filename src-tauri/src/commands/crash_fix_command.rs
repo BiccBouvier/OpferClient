@@ -1,7 +1,7 @@
 use crate::error::{AppError, CommandError};
 use crate::integrations::modrinth::{self, ModrinthVersion};
 use crate::integrations::unified_mod::{self, ModPlatform, UnifiedModVersionsParams, UnifiedVersion};
-use crate::state::profile_state::{mod_platform_ids, Mod, ModLoader, ModSource, NoriskModIdentifier, Profile};
+use crate::state::profile_state::{mod_platform_ids, Mod, ModLoader, ModSource, OpferModIdentifier, Profile};
 use crate::state::state_manager::State;
 use crate::sync::model::VersionOverride;
 use crate::sync::profile_mods::{self, ProfileSyncModStatus, ProfileSyncPackMod};
@@ -55,7 +55,7 @@ impl SyncPinRevert {
 pub enum AppliedFix {
     Disable { profile_id: Uuid, mod_id: Uuid },
     Enable { profile_id: Uuid, mod_id: Uuid },
-    NoriskMod {
+    OpferMod {
         profile_id: Uuid,
         pack_id: String,
         mod_id: String,
@@ -438,39 +438,39 @@ pub async fn apply_crash_fix(profile_id: Uuid, action: CrashActionDto) -> Result
             Ok(ApplyOutcome::Applied { fix: AppliedFix::Conflict { profile_id, mods: reverts, sync_pins } })
         }
 
-        "enable_norisk_mod" | "disable_norisk_mod" => {
-            let disabled = action.action_type == "disable_norisk_mod";
-            let pack_id = match &profile.selected_norisk_pack_id {
+        "enable_opfer_mod" | "disable_opfer_mod" => {
+            let disabled = action.action_type == "disable_opfer_mod";
+            let pack_id = match &profile.selected_opfer_pack_id {
                 Some(p) => p.clone(),
-                None => return Ok(skip(&action.target)), // no NoRisk pack selected
+                None => return Ok(skip(&action.target)), // no Opfer pack selected
             };
             let mod_id = action.target.clone();
             let gv = profile.game_version.clone();
             let loader = profile.loader.clone();
-            let ident = NoriskModIdentifier {
+            let ident = OpferModIdentifier {
                 pack_id: pack_id.clone(),
                 mod_id: mod_id.clone(),
                 game_version: gv.clone(),
                 loader: loader.clone(),
             };
-            let prev_disabled = profile.disabled_norisk_mods_detailed.contains(&ident);
-            pm.set_norisk_mod_status(profile_id, pack_id.clone(), mod_id.clone(), gv.clone(), loader.clone(), disabled).await?;
-            let _ = state.event_state.trigger_profile_update(profile_id).await; // refresh NoRiskModsTab
+            let prev_disabled = profile.disabled_opfer_mods_detailed.contains(&ident);
+            pm.set_opfer_mod_status(profile_id, pack_id.clone(), mod_id.clone(), gv.clone(), loader.clone(), disabled).await?;
+            let _ = state.event_state.trigger_profile_update(profile_id).await; // refresh OpferModsTab
             Ok(ApplyOutcome::Applied {
-                fix: AppliedFix::NoriskMod { profile_id, pack_id, mod_id, game_version: gv, loader, prev_disabled },
+                fix: AppliedFix::OpferMod { profile_id, pack_id, mod_id, game_version: gv, loader, prev_disabled },
             })
         }
 
         "switch_pack" => {
             let target = action.target.clone();
-            let prev_pack_id = profile.selected_norisk_pack_id.clone();
+            let prev_pack_id = profile.selected_opfer_pack_id.clone();
             if prev_pack_id.as_deref() == Some(target.as_str())
-                || !state.norisk_pack_manager.get_config().await.packs.contains_key(&target)
+                || !state.opfer_pack_manager.get_config().await.packs.contains_key(&target)
             {
                 return Ok(skip(&target));
             }
             let mut p = profile.clone();
-            p.selected_norisk_pack_id = Some(target);
+            p.selected_opfer_pack_id = Some(target);
             pm.update_profile(profile_id, p).await?;
             let _ = state.event_state.trigger_profile_update(profile_id).await;
             Ok(ApplyOutcome::Applied { fix: AppliedFix::Pack { profile_id, prev_pack_id } })
@@ -497,9 +497,9 @@ pub async fn revert_crash_fix(applied: AppliedFix) -> Result<(), CommandError> {
         AppliedFix::Enable { profile_id, mod_id } => {
             pm.set_mod_enabled(profile_id, mod_id, false).await?;
         }
-        AppliedFix::NoriskMod { profile_id, pack_id, mod_id, game_version, loader, prev_disabled } => {
-            pm.set_norisk_mod_status(profile_id, pack_id, mod_id, game_version, loader, prev_disabled).await?;
-            let _ = state.event_state.trigger_profile_update(profile_id).await; // refresh NoRiskModsTab
+        AppliedFix::OpferMod { profile_id, pack_id, mod_id, game_version, loader, prev_disabled } => {
+            pm.set_opfer_mod_status(profile_id, pack_id, mod_id, game_version, loader, prev_disabled).await?;
+            let _ = state.event_state.trigger_profile_update(profile_id).await; // refresh OpferModsTab
         }
         AppliedFix::Install { profile_id, new_mod_id } => {
             pm.delete_mod(profile_id, new_mod_id).await?;
@@ -530,7 +530,7 @@ pub async fn revert_crash_fix(applied: AppliedFix) -> Result<(), CommandError> {
         }
         AppliedFix::Pack { profile_id, prev_pack_id } => {
             let mut p = pm.get_profile(profile_id).await?;
-            p.selected_norisk_pack_id = prev_pack_id;
+            p.selected_opfer_pack_id = prev_pack_id;
             pm.update_profile(profile_id, p).await?;
             let _ = state.event_state.trigger_profile_update(profile_id).await;
         }

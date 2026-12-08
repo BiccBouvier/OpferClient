@@ -51,10 +51,10 @@ export interface DiscountReward extends RewardBase {
 }
 
 /**
- * NoRisk Plus reward.
+ * Opfer Plus reward.
  */
-export interface NrcPlusReward extends RewardBase {
-  type: "NrcPlus";
+export interface OpcPlusReward extends RewardBase {
+  type: "OpcPlus";
   duration: number; // Duration in milliseconds
 }
 
@@ -74,7 +74,7 @@ export type Reward =
   | ShopItemReward
   | RandomShopItemReward
   | DiscountReward
-  | NrcPlusReward
+  | OpcPlusReward
   | ThemeReward;
 
 /**

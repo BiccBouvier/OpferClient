@@ -1,6 +1,6 @@
-use noriskclient_launcher_v3_lib::integrations::curseforge;
-use noriskclient_launcher_v3_lib::integrations::curseforge_export::*;
-use noriskclient_launcher_v3_lib::state::profile_state::ModLoader;
+use opferclient_launcher_v3_lib::integrations::curseforge;
+use opferclient_launcher_v3_lib::integrations::curseforge_export::*;
+use opferclient_launcher_v3_lib::state::profile_state::ModLoader;
 
 fn entry(project_id: u32, file_name: &str, display_name: Option<&str>) -> IndexEntry {
     IndexEntry {

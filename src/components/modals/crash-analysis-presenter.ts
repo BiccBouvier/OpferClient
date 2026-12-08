@@ -15,7 +15,7 @@ export function look(r: CrashCheckResult): Look {
   if (r.status === "investigating")
     return { color: "#f59e0b", icon: "solar:sledgehammer-bold", headlineKey: "crash_analysis.headline.investigating", btn: "warning" };
   // our bug, not yet in the wiki -> a genuinely new find. Celebrate + thank the reporter.
-  if (r.classification === "nrc-own" && !r.known)
+  if (r.classification === "opc-own" && !r.known)
     return { color: "#fbbf24", icon: "solar:cup-star-bold", headlineKey: "crash_analysis.headline.new_bug", btn: "warning" };
   if (r.source === "wiki")
     return { color: "#10b981", icon: "solar:check-circle-bold", headlineKey: "crash_analysis.headline.known", btn: "success" };
@@ -29,10 +29,10 @@ export const actionVariant = (_a: CrashAction): "success" => "success";
 
 const ACTION_ICONS: Record<string, string> = {
   resolve_conflict: "solar:link-broken-minimalistic-bold",
-  enable_norisk_mod: "solar:bolt-circle-bold",
+  enable_opfer_mod: "solar:bolt-circle-bold",
   enable_mod: "solar:bolt-circle-bold",
   disable_mod: "solar:power-bold",
-  disable_norisk_mod: "solar:power-bold",
+  disable_opfer_mod: "solar:power-bold",
   install_mod: "solar:download-minimalistic-bold",
   switch_pack: "solar:box-bold",
   repair_profile: "solar:sledgehammer-bold",
@@ -50,8 +50,8 @@ export const actionColor = (a: CrashAction, accent: string): string =>
 export function actionLabel(a: CrashAction, t: TFunction): string {
   if (a.source === "wiki" && a.label) return a.label;
   if (a.type === "resolve_conflict") return t("crash_analysis.action.resolve_conflict", { mods: conflictMods(a) });
-  if (a.type === "enable_norisk_mod") return t("crash_analysis.action.enable_norisk_mod", { mod: a.target });
-  if (a.type === "disable_norisk_mod") return t("crash_analysis.action.disable_norisk_mod", { mod: a.target });
+  if (a.type === "enable_opfer_mod") return t("crash_analysis.action.enable_opfer_mod", { mod: a.target });
+  if (a.type === "disable_opfer_mod") return t("crash_analysis.action.disable_opfer_mod", { mod: a.target });
   if (a.type === "enable_mod") return t("crash_analysis.action.enable_mod", { mod: a.target });
   const version = a.targetVersion ?? "latest";
   if (a.type === "update_loader" || a.type === "update_mod")
@@ -68,8 +68,8 @@ export function statusMessageText(r: CrashCheckResult, t: TFunction): string | n
   if (r.actions.length > 0) return null;
   if (r.customMessage) return r.customMessage;
   if (r.status === "investigating") return t("crash_analysis.status.investigating");
-  if (r.classification === "nrc-own" && !r.known) return t("crash_analysis.status.new_nrc_bug");
-  if (r.classification === "nrc-own") return t("crash_analysis.status.nrc_own");
+  if (r.classification === "opc-own" && !r.known) return t("crash_analysis.status.new_opc_bug");
+  if (r.classification === "opc-own") return t("crash_analysis.status.opc_own");
   return t("crash_analysis.status.logged");
 }
 
@@ -88,7 +88,7 @@ export function summaryText(r: CrashCheckResult, t: TFunction): string | null {
   if (primary?.type === "install_mod")
     return t("crash_analysis.summary.install", { mod: primary.target, target: primary.targetVersion ?? "latest" });
   if (primary?.type === "disable_mod") return t("crash_analysis.summary.disable_mod", { mod: primary.target });
-  if (primary?.type === "enable_norisk_mod") return t("crash_analysis.summary.enable_norisk_mod", { mod: primary.target });
+  if (primary?.type === "enable_opfer_mod") return t("crash_analysis.summary.enable_opfer_mod", { mod: primary.target });
   if (primary?.type === "enable_mod") return t("crash_analysis.summary.enable_mod", { mod: primary.target });
   if (primary?.type === "switch_pack") return t("crash_analysis.summary.switch_pack", { pack: primary.target });
   if (primary?.type === "repair_profile")

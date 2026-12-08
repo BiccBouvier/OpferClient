@@ -1,7 +1,7 @@
 use crate::error::Result;
-use crate::integrations::norisk_packs::{self, NoriskModSourceDefinition, NoriskModpacksConfig};
+use crate::integrations::opfer_packs::{self, OpferModSourceDefinition, OpferModpacksConfig};
 use crate::state::profile_state::{
-    self, CustomModInfo, Mod, ModLoader, ModSource, NoriskModIdentifier, Profile,
+    self, CustomModInfo, Mod, ModLoader, ModSource, OpferModIdentifier, Profile,
 };
 use async_zip::tokio::read::seek::ZipFileReader;
 use log::{debug, info, trace, warn};
@@ -168,7 +168,7 @@ impl ModResolutionReport {
 // --- Helper function to check if a filename is blocked by Flagsmith config ---
 async fn is_filename_blocked_by_config(filename: &str, enable_flagsmith_blocking: bool) -> bool {
     if !enable_flagsmith_blocking {
-        return false; // Skip blocking if no NoRisk pack is selected
+        return false; // Skip blocking if no Opfer pack is selected
     }
     
     match crate::commands::flagsmith_commands::is_filename_blocked(filename.to_string()).await {
@@ -188,7 +188,7 @@ async fn is_filename_blocked_by_config(filename: &str, enable_flagsmith_blocking
 // --- Helper function to check if a Modrinth project ID is blocked by Flagsmith config ---
 async fn is_modrinth_project_id_blocked_by_config(project_id: &str, enable_flagsmith_blocking: bool) -> bool {
     if !enable_flagsmith_blocking {
-        return false; // Skip blocking if no NoRisk pack is selected
+        return false; // Skip blocking if no Opfer pack is selected
     }
     
     match crate::commands::flagsmith_commands::is_modrinth_project_id_blocked(project_id.to_string()).await {
@@ -206,13 +206,13 @@ async fn is_modrinth_project_id_blocked_by_config(project_id: &str, enable_flags
 }
 
 // --- Helper: Get Canonical Key ---
-fn get_canonical_key(source: &NoriskModSourceDefinition, mod_id: &str) -> Option<String> {
+fn get_canonical_key(source: &OpferModSourceDefinition, mod_id: &str) -> Option<String> {
     match source {
-        NoriskModSourceDefinition::Modrinth { project_id, .. } => {
+        OpferModSourceDefinition::Modrinth { project_id, .. } => {
             Some(format!("modrinth:{}", project_id))
         }
-        NoriskModSourceDefinition::Url { .. } => Some(format!("url:{}", mod_id)),
-        NoriskModSourceDefinition::Maven {
+        OpferModSourceDefinition::Url { .. } => Some(format!("url:{}", mod_id)),
+        OpferModSourceDefinition::Maven {
             group_id,
             artifact_id,
             ..
@@ -308,7 +308,7 @@ async fn try_add_mod_to_final_list(
 }
 
 async fn resolve_pack_entry(
-    mod_entry: &norisk_packs::NoriskModEntryDefinition,
+    mod_entry: &opfer_packs::OpferModEntryDefinition,
     pack_id: &str,
     profile: &Profile,
     minecraft_version: &str,
@@ -321,14 +321,14 @@ async fn resolve_pack_entry(
 
     match ModLoader::from_str(loader_str) {
         Ok(loader_enum) => {
-            let identifier = NoriskModIdentifier {
+            let identifier = OpferModIdentifier {
                 pack_id: pack_id.to_string(),
                 mod_id: mod_entry.id.clone(),
                 game_version: minecraft_version.to_string(),
                 loader: loader_enum,
             };
 
-            if profile.disabled_norisk_mods_detailed.contains(&identifier) {
+            if profile.disabled_opfer_mods_detailed.contains(&identifier) {
                 info!(
                     "Skipping pack mod '{}' (ID: {}) because it is disabled for profile '{}' context (MC: {}, Loader: {:?})",
                     mod_name, mod_entry.id, profile.name, minecraft_version, loader_enum
@@ -357,13 +357,13 @@ async fn resolve_pack_entry(
     };
 
     let (mod_type_str, project_id, effective_source) = match &mod_entry.source {
-        NoriskModSourceDefinition::Modrinth { project_id, .. } => (
+        OpferModSourceDefinition::Modrinth { project_id, .. } => (
             "pack Modrinth",
             Some(project_id.as_str()),
             target.source.as_ref().unwrap_or(&mod_entry.source),
         ),
-        NoriskModSourceDefinition::Url { .. } => ("pack URL", None, &mod_entry.source),
-        NoriskModSourceDefinition::Maven { .. } => (
+        OpferModSourceDefinition::Url { .. } => ("pack URL", None, &mod_entry.source),
+        OpferModSourceDefinition::Maven { .. } => (
             "pack Maven",
             None,
             target.source.as_ref().unwrap_or(&mod_entry.source),
@@ -372,7 +372,7 @@ async fn resolve_pack_entry(
 
     let mut outcome = ModOutcome {
         version: match effective_source {
-            NoriskModSourceDefinition::Maven { .. } => Some(target.identifier.clone()),
+            OpferModSourceDefinition::Maven { .. } => Some(target.identifier.clone()),
             _ => None,
         },
         ..Default::default()
@@ -392,7 +392,7 @@ async fn resolve_pack_entry(
     outcome.canonical_key = Some(canonical_key.clone());
 
     let filename =
-        match norisk_packs::get_norisk_pack_mod_filename(effective_source, target, &mod_entry.id) {
+        match opfer_packs::get_opfer_pack_mod_filename(effective_source, target, &mod_entry.id) {
             Ok(filename) => filename,
             Err(e) => {
                 warn!(
@@ -562,7 +562,7 @@ pub async fn jar_loaders(jar: &Path) -> Vec<ModLoader> {
 // Renamed loader parameter to loader_str for clarity
 pub async fn resolve_target_mods(
     profile: &Profile,
-    norisk_config: Option<&NoriskModpacksConfig>,
+    opfer_config: Option<&OpferModpacksConfig>,
     custom_mod_infos: Option<&[CustomModInfo]>,
     extra_mods: &[Mod],
     minecraft_version: &str,
@@ -572,18 +572,18 @@ pub async fn resolve_target_mods(
     let mut final_mods: HashMap<String, TargetMod> = HashMap::new(); // Key: Canonical Mod Identifier
     let mut report = ModResolutionReport::new(minecraft_version, loader_str);
 
-    // Enable Flagsmith blocking only if a NoRisk pack is selected
-    let enable_flagsmith_blocking = profile.selected_norisk_pack_id.is_some();
+    // Enable Flagsmith blocking only if a Opfer pack is selected
+    let enable_flagsmith_blocking = profile.selected_opfer_pack_id.is_some();
 
     if enable_flagsmith_blocking {
-        debug!("Flagsmith mod blocking is enabled (NoRisk pack selected)");
+        debug!("Flagsmith mod blocking is enabled (Opfer pack selected)");
     } else {
-        debug!("Flagsmith mod blocking is disabled (no NoRisk pack selected)");
+        debug!("Flagsmith mod blocking is disabled (no Opfer pack selected)");
     }
 
     // 1. Process Pack Mods (Only Modrinth)
-    let effective_pack_id = profile.effective_norisk_pack_id().await;
-    if let (Some(pack_id), Some(config)) = (effective_pack_id.as_ref(), norisk_config) {
+    let effective_pack_id = profile.effective_opfer_pack_id().await;
+    if let (Some(pack_id), Some(config)) = (effective_pack_id.as_ref(), opfer_config) {
         info!("Resolving mods from selected Opferclient-Pack: '{}'", pack_id);
         match config.get_resolved_pack_definition(pack_id) {
             Ok(pack_definition) => {
@@ -705,10 +705,10 @@ pub async fn resolve_target_mods(
 ///
 /// So anything dropped into `mods/` — a jar the user dragged in, or the `overrides/mods`
 /// of an installed .mrpack — silently never loads. Forge/NeoForge do not have that problem:
-/// FML scans `<instance>/mods` itself, and our own loader merges `nrc.modsFolder` with
-/// `nrc.addMods`. Feeding these jars through addMods gives Fabric the same behaviour.
+/// FML scans `<instance>/mods` itself, and our own loader merges `opc.modsFolder` with
+/// `opc.addMods`. Feeding these jars through addMods gives Fabric the same behaviour.
 ///
-/// Only the top level is scanned, so the managed `nrc-<mc>-<loader>[-<uuid>]` subdirectory
+/// Only the top level is scanned, so the managed `opc-<mc>-<loader>[-<uuid>]` subdirectory
 /// (and any other subfolder) is left alone.
 pub async fn collect_instance_root_mods(instance_path: &std::path::Path) -> Vec<PathBuf> {
     let mods_dir = instance_path.join("mods");
@@ -751,7 +751,7 @@ pub async fn create_fabric_add_mods_meta(
     fs::create_dir_all(&runtime_dir).await?;
 
     let meta_file_path = runtime_dir.join(format!(
-        "nrc_fabric_mods_{}_{}.txt",
+        "opc_fabric_mods_{}_{}.txt",
         profile_id, minecraft_version
     ));
 
@@ -793,7 +793,7 @@ pub async fn build_fabric_add_mods_arg(
 }
 
 /// Creates a Forge addMods meta file listing ALL mod JARs (absolute paths, one per line).
-/// ForgeModLoader reads this via `-Dnrc.addMods=@<meta>` and registers each JAR with ModListHelper.
+/// ForgeModLoader reads this via `-Dopc.addMods=@<meta>` and registers each JAR with ModListHelper.
 pub async fn build_forge_add_mods_meta(
     profile_id: Uuid,
     minecraft_version: &str,
@@ -803,7 +803,7 @@ pub async fn build_forge_add_mods_meta(
     fs::create_dir_all(&runtime_dir).await?;
 
     let meta_file_path = runtime_dir.join(format!(
-        "nrc_forge_mods_{}_{}.txt",
+        "opc_forge_mods_{}_{}.txt",
         profile_id, minecraft_version
     ));
 

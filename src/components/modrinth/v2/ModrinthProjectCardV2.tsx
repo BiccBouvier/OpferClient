@@ -103,8 +103,8 @@ export interface ModrinthProjectCardV2Props
   onToggleVersionsClick: (projectId: string) => void;
   isExpanded: boolean;
   isLoadingVersions: boolean;
-  isBlocked?: boolean; // Deprecated, use projectNoRiskStatus instead
-  projectNoRiskStatus?: 'blocked' | 'warning' | null;
+  isBlocked?: boolean; // Deprecated, use projectOpferStatus instead
+  projectOpferStatus?: 'blocked' | 'warning' | null;
   projectVersions: UnifiedVersion[] | null | "loading";
   displayedCount: number;
   versionDropdownUIState: {
@@ -207,7 +207,7 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
     onToggleEnableClick,
     itemIndex,
     isBlocked = false, // Deprecated
-    projectNoRiskStatus = null,
+    projectOpferStatus = null,
     onProjectClick,
   }) => {
     const { t } = useTranslation();
@@ -243,18 +243,18 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
           className={cn(
             "relative flex items-center gap-4 p-3 rounded-lg bg-black/20 border border-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer",
           installStatus?.is_installed &&
-            !installStatus?.is_included_in_norisk_pack &&
+            !installStatus?.is_included_in_opfer_pack &&
             "border-l-green-500",
           !installStatus?.is_installed &&
-            installStatus?.is_included_in_norisk_pack &&
+            installStatus?.is_included_in_opfer_pack &&
             "border-l-blue-500",
           installStatus?.is_installed &&
-            installStatus?.is_included_in_norisk_pack &&
+            installStatus?.is_included_in_opfer_pack &&
             "border-l-blue-500",
         )}
       >
         {/* Blocked Mod Warning Icon - Top Left */}
-        {projectNoRiskStatus === 'blocked' && (
+        {projectOpferStatus === 'blocked' && (
           <div className="absolute top-2 left-2 z-10 pointer-events-auto">
             <Tooltip content="This mod is blocked by Opferclient as it is known to cause crashes or severe compatibility issues. Installation is not recommended.">
               <div>
@@ -266,7 +266,7 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
             </Tooltip>
           </div>
         )}
-        {projectNoRiskStatus === 'warning' && (
+        {projectOpferStatus === 'warning' && (
           <div className="absolute top-2 left-2 z-10 pointer-events-auto">
             <Tooltip content="This version is known to cause crashes or compatibility issues with Opferclient. Installation is possible but not recommended.">
               <div>
@@ -279,7 +279,7 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
           </div>
         )}
         {/* Fallback for deprecated isBlocked prop */}
-        {!projectNoRiskStatus && isBlocked && (
+        {!projectOpferStatus && isBlocked && (
           <div className="absolute top-2 left-2 z-10 pointer-events-auto">
             <Tooltip content="This mod is blocked by Opferclient as it is known to cause crashes or severe compatibility issues. Installation is not recommended.">
               <div>
@@ -382,16 +382,16 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
                     Installed
                   </TagBadge>
                 )}
-                {installStatus.is_included_in_norisk_pack && (
+                {installStatus.is_included_in_opfer_pack && (
                   <TagBadge
                     variant={
-                      installStatus.norisk_pack_item_details?.is_enabled === false
+                      installStatus.opfer_pack_item_details?.is_enabled === false
                         ? "inactive"
                         : "info"
                     }
                     size="sm"
                   >
-                    NoRisk Pack
+                    Opfer Pack
                   </TagBadge>
                 )}
               </>
@@ -440,7 +440,7 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
               icon={
                 isQuickInstalling 
                   ? "solar:refresh-bold" 
-                  : (projectNoRiskStatus === 'blocked' || projectNoRiskStatus === 'warning')
+                  : (projectOpferStatus === 'blocked' || projectOpferStatus === 'warning')
                     ? "solar:danger-triangle-bold"
                     : "solar:download-minimalistic-bold"
               }
@@ -512,7 +512,7 @@ export const ModrinthProjectCardV2 = React.memo<ModrinthProjectCardV2Props>(
               onDeleteClick={onDeleteVersionClick}
                 onToggleEnableClick={onToggleEnableClick}
                 isProjectBlocked={isBlocked}
-                projectNoRiskStatus={projectNoRiskStatus || (isBlocked ? 'blocked' : null)}
+                projectOpferStatus={projectOpferStatus || (isBlocked ? 'blocked' : null)}
               />
             </div>
           )}

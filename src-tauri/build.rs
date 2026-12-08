@@ -1,6 +1,6 @@
 fn main() {
-    println!("cargo:rerun-if-env-changed=NRC_CAPTURE_RUNTIME_SHA256");
-    println!("cargo:rerun-if-env-changed=NRC_CAPTURE_RUNTIME_URL");
+    println!("cargo:rerun-if-env-changed=OPC_CAPTURE_RUNTIME_SHA256");
+    println!("cargo:rerun-if-env-changed=OPC_CAPTURE_RUNTIME_URL");
     embed_test_manifest();
     tauri_build::build()
 }

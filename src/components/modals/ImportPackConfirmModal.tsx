@@ -27,7 +27,7 @@ export function ImportPackConfirmModal() {
   const [isImporting, setIsImporting] = useState(false);
   const [name, setName] = useState("");
   const [group, setGroup] = useState("");
-  const [useNoriskPack, setUseNoriskPack] = useState(false);
+  const [useOpferPack, setUseOpferPack] = useState(false);
 
   useEffect(() => {
     if (!isOpen) {
@@ -38,7 +38,7 @@ export function ImportPackConfirmModal() {
     if (preview) {
       setName(preview.profileName ?? "");
       setGroup(preview.group ?? "");
-      setUseNoriskPack(preview.noriskPack.preselected);
+      setUseOpferPack(preview.opferPack.preselected);
     }
   }, [isOpen, preview]);
 
@@ -57,8 +57,8 @@ export function ImportPackConfirmModal() {
     const newProfileId = await runPackImport(target, {
       name: trimmedName,
       group: group.trim(),
-      noriskPackId: useNoriskPack ? preview?.noriskPack.packId : undefined,
-      clearNoriskPack: !useNoriskPack,
+      opferPackId: useOpferPack ? preview?.opferPack.packId : undefined,
+      clearOpferPack: !useOpferPack,
     });
     setIsImporting(false);
     if (newProfileId) {
@@ -131,9 +131,9 @@ export function ImportPackConfirmModal() {
             </div>
 
             <Checkbox
-              label={t("profiles.import.norisk_toggle_title")}
-              checked={useNoriskPack}
-              onChange={(event) => setUseNoriskPack(event.target.checked)}
+              label={t("profiles.import.opfer_toggle_title")}
+              checked={useOpferPack}
+              onChange={(event) => setUseOpferPack(event.target.checked)}
               size="lg"
             />
 

@@ -5,7 +5,7 @@ use serde::Deserialize;
 use crate::error::AppError;
 use crate::utils::security_utils::mask_sensitive_data;
 
-/// Structured error body returned by the NoRisk backend:
+/// Structured error body returned by the Opfer backend:
 /// `{"translatableKey": "...", "args": [...]}`.
 #[derive(Deserialize)]
 struct BackendApiError {

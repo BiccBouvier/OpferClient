@@ -31,7 +31,7 @@ export function GlobalCrashReportModal() {
   const [profileName, setProfileName] = useState<string>('');
   const [mclogsUrl, setMclogsUrl] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [analyzeWithNoRisk, setAnalyzeWithNoRisk] = useState(true);
+  const [analyzeWithOpfer, setAnalyzeWithOpfer] = useState(true);
   const [statusText, setStatusText] = useState<string | null>(null); // inline progress while analyzing
   const [displayedCrashReportContent, setDisplayedCrashReportContent] = useState<string | undefined>(undefined);
   const [isListeningForCrashContent, setIsListeningForCrashContent] = useState(false);
@@ -55,7 +55,7 @@ export function GlobalCrashReportModal() {
       }
       setMclogsUrl(null);
       setIsProcessing(false);
-      setAnalyzeWithNoRisk(true);
+      setAnalyzeWithOpfer(true);
       setDisplayedCrashReportContent(crashData.crash_report_content);
       setIsListeningForCrashContent(false);
       hasFetchedCrashReportRef.current = false; // Reset fetch flag for new crash
@@ -273,7 +273,7 @@ ${gameLog}`
     setStatusText(t('crash_modal.toast.processing'));
     try {
       const url = await ensureUploaded(profileId, metadata);
-      if (analyzeWithNoRisk) {
+      if (analyzeWithOpfer) {
         await analyze(url, profileId, metadata);
       } else {
         toast.success(t('crash_modal.toast.url_copied'));
@@ -299,7 +299,7 @@ ${gameLog}`
     }
   };
 
-  const primaryButtonText = analyzeWithNoRisk ? t('crash_modal.button.analyze') : t('crash_modal.button.upload_only');
+  const primaryButtonText = analyzeWithOpfer ? t('crash_modal.button.analyze') : t('crash_modal.button.upload_only');
 
   const modalFooter = (
     <div className="flex gap-3 w-full">
@@ -307,14 +307,14 @@ ${gameLog}`
         <Button
           onClick={handlePrimaryAction}
           variant="secondary"
-          icon={<Icon icon={analyzeWithNoRisk ? "solar:shield-check-bold" : "solar:cloud-upload-bold"} className="w-5 h-5" />}
+          icon={<Icon icon={analyzeWithOpfer ? "solar:shield-check-bold" : "solar:cloud-upload-bold"} className="w-5 h-5" />}
           disabled={isProcessing || !crashData?.process_metadata}
           className="w-full justify-center whitespace-nowrap"
         >
           {primaryButtonText}
         </Button>
         {/* BETA badge — corner overlay like the rollout blitz in MainLaunchButton; tooltip on hover */}
-        {analyzeWithNoRisk && (
+        {analyzeWithOpfer && (
         <div className="absolute -top-2 -left-2 z-10 pointer-events-auto">
           <StaticTooltip content={t('crash_modal.tooltip.beta')} delay={0}>
             <span className="rounded border border-amber-400/50 bg-amber-400/30 px-1.5 py-0.5 text-[10px] font-minecraft uppercase leading-none text-amber-200 cursor-help shadow-md">
@@ -374,8 +374,8 @@ ${gameLog}`
                 {t('crash_modal.upload_notice')}
               </p>
               <Checkbox
-                checked={analyzeWithNoRisk}
-                onChange={(e) => setAnalyzeWithNoRisk(e.target.checked)}
+                checked={analyzeWithOpfer}
+                onChange={(e) => setAnalyzeWithOpfer(e.target.checked)}
                 label={t('crash_modal.report_checkbox')}
                 size="sm"
               />

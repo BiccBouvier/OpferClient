@@ -91,7 +91,7 @@ export function ProfileSummaryPreview(props: SupportPreviewProps) {
         ["solar:user-id-bold", label("name"), str(d.profileName)],
         ["solar:gamepad-bold", label("minecraft"), str(d.minecraftVersion)],
         ["solar:layers-bold", label("loader"), loaderText(d)],
-        ["solar:widget-4-bold", label("pack"), str(d.noriskPack)],
+        ["solar:widget-4-bold", label("pack"), str(d.opferPack)],
         ["solar:box-bold", label("mods"), num(d.modCount)?.toString() ?? null],
         ["solar:server-square-bold", label("memory"), formatMb(num(d.memoryMaxMb))],
         ["solar:code-bold", label("java"), javaText(d)],

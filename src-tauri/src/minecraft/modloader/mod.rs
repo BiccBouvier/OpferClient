@@ -9,7 +9,7 @@ use crate::minecraft::api::forge_api::ForgeApi;
 use crate::minecraft::api::neo_forge_api::NeoForgeApi;
 use crate::minecraft::api::quilt_api::QuiltApi;
 use crate::state::profile_state::{ModLoader, Profile};
-use crate::integrations::norisk_packs::NoriskModpacksConfig;
+use crate::integrations::opfer_packs::OpferModpacksConfig;
 use async_trait::async_trait;
 use fabric_installer::FabricInstaller;
 use forge_installer::ForgeInstaller;
@@ -29,7 +29,7 @@ pub struct ResolvedLoaderVersion {
 #[serde(rename_all = "snake_case")]
 pub enum LoaderVersionReason {
     ProfileDefault,
-    NoriskPack,
+    OpferPack,
     UserOverwrite,
     NotResolved,
 }
@@ -37,11 +37,11 @@ pub enum LoaderVersionReason {
 pub struct ModloaderFactory;
 
 impl ModloaderFactory {
-    /// Resolves the loader version to use for a profile, considering Norisk pack policies and user overrides
+    /// Resolves the loader version to use for a profile, considering Opfer pack policies and user overrides
     pub async fn resolve_loader_version(
         profile: &Profile,
         minecraft_version: &str,
-        norisk_pack_config: Option<&NoriskModpacksConfig>,
+        opfer_pack_config: Option<&OpferModpacksConfig>,
     ) -> ResolvedLoaderVersion {
         if profile.loader == ModLoader::Vanilla {
             return ResolvedLoaderVersion {
@@ -79,16 +79,16 @@ impl ModloaderFactory {
             }
         }
 
-        // 2. Check for Norisk pack policy (honors rollout alias)
-        if let Some(selected_pack_id) = profile.effective_norisk_pack_id().await {
-            if let Some(config) = norisk_pack_config {
+        // 2. Check for Opfer pack policy (honors rollout alias)
+        if let Some(selected_pack_id) = profile.effective_opfer_pack_id().await {
+            if let Some(config) = opfer_pack_config {
                 if let Ok(resolved_pack) = config.get_resolved_pack_definition(&selected_pack_id) {
                     if let Some(policy) = &resolved_pack.loader_policy {
                         let loader_key = profile.loader.as_str();
                         let mut resolved_version: Option<String> = None;
                         
                         // Helper to read version from a loader map
-                        let get_ver = |m: &std::collections::HashMap<String, crate::integrations::norisk_packs::LoaderSpec>| {
+                        let get_ver = |m: &std::collections::HashMap<String, crate::integrations::opfer_packs::LoaderSpec>| {
                             m.get(loader_key).and_then(|s| s.version.clone())
                         };
                         
@@ -131,7 +131,7 @@ impl ModloaderFactory {
                         if let Some(version) = resolved_version {
                             return ResolvedLoaderVersion {
                                 version: Some(version),
-                                reason: LoaderVersionReason::NoriskPack,
+                                reason: LoaderVersionReason::OpferPack,
                             };
                         }
                     }

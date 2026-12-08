@@ -32,7 +32,7 @@ export interface NotificationShopItem {
  * Simple text notification.
  */
 export interface SimpleTextNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.SimpleTextNotification";
+  type: "gg.opfer.networking.model.notifications.notification.SimpleTextNotification";
   message: string;
 }
 
@@ -52,7 +52,7 @@ export interface StringNotification extends NotificationBase {
  * Friend request received notification.
  */
 export interface FriendRequestReceivedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.FriendRequestReceivedNotifications";
+  type: "gg.opfer.networking.model.notifications.notification.FriendRequestReceivedNotifications";
   friend: NotificationUser;
 }
 
@@ -60,7 +60,7 @@ export interface FriendRequestReceivedNotification extends NotificationBase {
  * Friend request accepted notification.
  */
 export interface FriendRequestAcceptedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.FriendRequestAcceptedNotifications";
+  type: "gg.opfer.networking.model.notifications.notification.FriendRequestAcceptedNotifications";
   friend: NotificationUser;
 }
 
@@ -70,7 +70,7 @@ export interface FriendRequestAcceptedNotification extends NotificationBase {
  * Shop gift received notification.
  */
 export interface ShopGiftReceivedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.ShopGiftReceivedNotification";
+  type: "gg.opfer.networking.model.notifications.notification.ShopGiftReceivedNotification";
   shopItem: NotificationShopItem;
   grantor: NotificationUser;
   expirationDate: string | null;
@@ -82,7 +82,7 @@ export interface ShopGiftReceivedNotification extends NotificationBase {
  * Shop item bought notification.
  */
 export interface ShopItemBoughtNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.ShopItemBoughtNotification";
+  type: "gg.opfer.networking.model.notifications.notification.ShopItemBoughtNotification";
   shopItem: NotificationShopItem;
   expirationDate: string | null;
 }
@@ -91,7 +91,7 @@ export interface ShopItemBoughtNotification extends NotificationBase {
  * Shop item expiring soon notification.
  */
 export interface ShopItemExpiringSoonNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.ShopItemExpiringSoonNotification";
+  type: "gg.opfer.networking.model.notifications.notification.ShopItemExpiringSoonNotification";
   shopItem: NotificationShopItem;
   expirationDate: string;
 }
@@ -100,7 +100,7 @@ export interface ShopItemExpiringSoonNotification extends NotificationBase {
  * Shop item expired notification.
  */
 export interface ShopItemExpiredNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.ShopItemExpiredNotification";
+  type: "gg.opfer.networking.model.notifications.notification.ShopItemExpiredNotification";
   shopItem: NotificationShopItem;
 }
 
@@ -110,7 +110,7 @@ export interface ShopItemExpiredNotification extends NotificationBase {
  * McReal punishment notification.
  */
 export interface McRealPunishmentNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealPunishmentNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealPunishmentNotification";
   duration: string;
   reason: string;
   expirationDate: string | null;
@@ -120,14 +120,14 @@ export interface McRealPunishmentNotification extends NotificationBase {
  * McReal punishment revoked notification.
  */
 export interface McRealPunishmentRevokedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealPunishmentRevokedNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealPunishmentRevokedNotification";
 }
 
 /**
  * McReal post commented notification.
  */
 export interface McRealPostCommentedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealPostCommentedNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealPostCommentedNotification";
   postId: string;
   commentId: string;
   commenter: string;
@@ -139,7 +139,7 @@ export interface McRealPostCommentedNotification extends NotificationBase {
  * McReal comment commented notification.
  */
 export interface McRealCommentCommentedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealCommentCommentedNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealCommentCommentedNotification";
   parentCommentId: string;
   commentId: string;
   commenter: string;
@@ -151,7 +151,7 @@ export interface McRealCommentCommentedNotification extends NotificationBase {
  * McReal posted notification (friend posted).
  */
 export interface McRealPostedNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealPostedNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealPostedNotification";
   postId: string;
   author: string;
   authorInfo?: NotificationUser;
@@ -161,7 +161,7 @@ export interface McRealPostedNotification extends NotificationBase {
  * McReal mentioned in post notification.
  */
 export interface McRealMentionedInPostNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealMentionedInPostNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealMentionedInPostNotification";
   postId: string;
   author: string;
   authorInfo?: NotificationUser;
@@ -171,7 +171,7 @@ export interface McRealMentionedInPostNotification extends NotificationBase {
  * McReal mentioned in comment notification.
  */
 export interface McRealMentionedInCommentNotification extends NotificationBase {
-  type: "gg.norisk.networking.model.notifications.notification.McRealMentionedInCommentNotification";
+  type: "gg.opfer.networking.model.notifications.notification.McRealMentionedInCommentNotification";
   commentId: string;
   author: string;
   authorInfo?: NotificationUser;
@@ -227,21 +227,21 @@ export interface UserNotification {
 
 // Notification type constants for easier matching
 const TYPES = {
-  SIMPLE_TEXT: "gg.norisk.networking.model.notifications.notification.SimpleTextNotification",
+  SIMPLE_TEXT: "gg.opfer.networking.model.notifications.notification.SimpleTextNotification",
   STRING: "string",
-  FRIEND_REQUEST_RECEIVED: "gg.norisk.networking.model.notifications.notification.FriendRequestReceivedNotifications",
-  FRIEND_REQUEST_ACCEPTED: "gg.norisk.networking.model.notifications.notification.FriendRequestAcceptedNotifications",
-  SHOP_GIFT_RECEIVED: "gg.norisk.networking.model.notifications.notification.ShopGiftReceivedNotification",
-  SHOP_ITEM_BOUGHT: "gg.norisk.networking.model.notifications.notification.ShopItemBoughtNotification",
-  SHOP_ITEM_EXPIRING_SOON: "gg.norisk.networking.model.notifications.notification.ShopItemExpiringSoonNotification",
-  SHOP_ITEM_EXPIRED: "gg.norisk.networking.model.notifications.notification.ShopItemExpiredNotification",
-  MCREAL_PUNISHMENT: "gg.norisk.networking.model.notifications.notification.McRealPunishmentNotification",
-  MCREAL_PUNISHMENT_REVOKED: "gg.norisk.networking.model.notifications.notification.McRealPunishmentRevokedNotification",
-  MCREAL_POST_COMMENTED: "gg.norisk.networking.model.notifications.notification.McRealPostCommentedNotification",
-  MCREAL_COMMENT_COMMENTED: "gg.norisk.networking.model.notifications.notification.McRealCommentCommentedNotification",
-  MCREAL_POSTED: "gg.norisk.networking.model.notifications.notification.McRealPostedNotification",
-  MCREAL_MENTIONED_IN_POST: "gg.norisk.networking.model.notifications.notification.McRealMentionedInPostNotification",
-  MCREAL_MENTIONED_IN_COMMENT: "gg.norisk.networking.model.notifications.notification.McRealMentionedInCommentNotification",
+  FRIEND_REQUEST_RECEIVED: "gg.opfer.networking.model.notifications.notification.FriendRequestReceivedNotifications",
+  FRIEND_REQUEST_ACCEPTED: "gg.opfer.networking.model.notifications.notification.FriendRequestAcceptedNotifications",
+  SHOP_GIFT_RECEIVED: "gg.opfer.networking.model.notifications.notification.ShopGiftReceivedNotification",
+  SHOP_ITEM_BOUGHT: "gg.opfer.networking.model.notifications.notification.ShopItemBoughtNotification",
+  SHOP_ITEM_EXPIRING_SOON: "gg.opfer.networking.model.notifications.notification.ShopItemExpiringSoonNotification",
+  SHOP_ITEM_EXPIRED: "gg.opfer.networking.model.notifications.notification.ShopItemExpiredNotification",
+  MCREAL_PUNISHMENT: "gg.opfer.networking.model.notifications.notification.McRealPunishmentNotification",
+  MCREAL_PUNISHMENT_REVOKED: "gg.opfer.networking.model.notifications.notification.McRealPunishmentRevokedNotification",
+  MCREAL_POST_COMMENTED: "gg.opfer.networking.model.notifications.notification.McRealPostCommentedNotification",
+  MCREAL_COMMENT_COMMENTED: "gg.opfer.networking.model.notifications.notification.McRealCommentCommentedNotification",
+  MCREAL_POSTED: "gg.opfer.networking.model.notifications.notification.McRealPostedNotification",
+  MCREAL_MENTIONED_IN_POST: "gg.opfer.networking.model.notifications.notification.McRealMentionedInPostNotification",
+  MCREAL_MENTIONED_IN_COMMENT: "gg.opfer.networking.model.notifications.notification.McRealMentionedInCommentNotification",
 } as const;
 
 /**

@@ -9,7 +9,7 @@ use uuid::Uuid;
 
 const MAX_SESSIONS: usize = 10;
 const STARTUP_PURGE_THRESHOLD: u64 = 500 * 1024 * 1024;
-pub const SESSION_LOG_FILE: &str = "nrc-process.log";
+pub const SESSION_LOG_FILE: &str = "opc-process.log";
 
 pub struct SessionInfo<'a> {
     pub process_id: Uuid,
@@ -18,7 +18,7 @@ pub struct SessionInfo<'a> {
     pub minecraft_version: Option<&'a str>,
     pub modloader: Option<&'a str>,
     pub modloader_version: Option<&'a str>,
-    pub norisk_pack: Option<&'a str>,
+    pub opfer_pack: Option<&'a str>,
     pub account_name: Option<&'a str>,
     pub start_time: DateTime<Utc>,
     pub mods: &'a [CrashModInfo],
@@ -33,7 +33,7 @@ struct SessionRecord {
     minecraft_version: Option<String>,
     modloader: Option<String>,
     modloader_version: Option<String>,
-    norisk_pack: Option<String>,
+    opfer_pack: Option<String>,
     account_name: Option<String>,
     start_time: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -80,7 +80,7 @@ pub fn create_session(info: &SessionInfo) -> std::io::Result<(String, PathBuf)> 
         minecraft_version: info.minecraft_version.map(str::to_string),
         modloader: info.modloader.map(str::to_string),
         modloader_version: info.modloader_version.map(str::to_string),
-        norisk_pack: info.norisk_pack.map(str::to_string),
+        opfer_pack: info.opfer_pack.map(str::to_string),
         account_name: info.account_name.map(str::to_string),
         start_time: info.start_time.to_rfc3339(),
         mods: info.mods.to_vec(),
@@ -184,7 +184,7 @@ pub async fn cleanup_oversized_logs() {
                 size_mb
             );
             let marker = format!(
-                "[NRC] log was {} MB on launcher start -- contents purged to recover disk space.\n\
+                "[OPC] log was {} MB on launcher start -- contents purged to recover disk space.\n\
                  A mod spammed stdout/stderr during a previous session. Check installed mods for log spam.\n",
                 size_mb
             );

@@ -1,13 +1,13 @@
 use crate::temp_dir;
 use crate::test_ctx;
 use async_trait::async_trait;
-use noriskclient_launcher_v3_lib::support::error::SupportErrorKind;
-use noriskclient_launcher_v3_lib::support::handler::{
+use opferclient_launcher_v3_lib::support::error::SupportErrorKind;
+use opferclient_launcher_v3_lib::support::handler::{
     ActionOutcome, PreparedItem, SupportContext, SupportItemHandler,
 };
-use noriskclient_launcher_v3_lib::support::registry::REGISTRY;
-use noriskclient_launcher_v3_lib::support::service::*;
-use noriskclient_launcher_v3_lib::support::types::{
+use opferclient_launcher_v3_lib::support::registry::REGISTRY;
+use opferclient_launcher_v3_lib::support::service::*;
+use opferclient_launcher_v3_lib::support::types::{
     ActionPlanView, ItemCategory, ItemParams, ItemStatus, RemoteSupportRequest,
 };
 use serde_json::json;
@@ -132,7 +132,7 @@ fn compresses_and_shrinks_largest_file_to_fit_upload_limit() {
     flate2::read::GzDecoder::new(&parts[0].gzip_bytes[..])
         .read_to_string(&mut decoded)
         .unwrap();
-    assert!(decoded.len() < big.len() && decoded.contains("NoRisk Launcher:"));
+    assert!(decoded.len() < big.len() && decoded.contains("Opfer Launcher:"));
 
     let mut small_decoded = String::new();
     flate2::read::GzDecoder::new(&parts[1].gzip_bytes[..])

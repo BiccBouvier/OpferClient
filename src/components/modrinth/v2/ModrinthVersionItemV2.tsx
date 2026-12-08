@@ -47,8 +47,8 @@ interface ModrinthVersionItemV2Props {
     version: UnifiedVersion,
   ) => void;
   selectedProfileId?: string | null;
-  isBlocked?: boolean; // Deprecated, use noRiskStatus instead
-  noRiskStatus?: 'blocked' | 'warning' | null;
+  isBlocked?: boolean; // Deprecated, use opferStatus instead
+  opferStatus?: 'blocked' | 'warning' | null;
 }
 
 export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
@@ -68,7 +68,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
     onInstallModpackVersionAsProfileClick,
     selectedProfileId,
     isBlocked = false, // Deprecated
-    noRiskStatus = null,
+    opferStatus = null,
   }) => {
     const { t } = useTranslation();
     const isModpack = project.project_type === "modpack";
@@ -185,7 +185,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
     };
 
     const handleToggleEnableButtonClick = () => {
-      if (versionStatus?.norisk_pack_item_details?.norisk_mod_identifier) {
+      if (versionStatus?.opfer_pack_item_details?.opfer_mod_identifier) {
         if (onToggleEnableClick && !isModpack && selectedProfileId) {
           onToggleEnableClick(
             selectedProfileId,
@@ -243,7 +243,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
       buttonVariant = "secondary";
       buttonDisabled = true;
     } else if (versionStatus && versionStatus.is_installed) {
-      if (versionStatus?.is_included_in_norisk_pack && !isModpack) {
+      if (versionStatus?.is_included_in_opfer_pack && !isModpack) {
         buttonText = t('modrinth.in_pack');
         buttonVariant = "secondary";
         buttonDisabled = true;
@@ -259,7 +259,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
     const showInstallBorder =
       selectedProfileId &&
       (versionStatus?.is_installed ||
-        versionStatus?.is_included_in_norisk_pack);
+        versionStatus?.is_included_in_opfer_pack);
 
     return (
       <div
@@ -275,7 +275,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
             "border-l-green-500 border-l-4",
           showInstallBorder &&
             !versionStatus?.is_installed &&
-            versionStatus?.is_included_in_norisk_pack &&
+            versionStatus?.is_included_in_opfer_pack &&
             "border-l-blue-500 border-l-4",
         )}
         style={{
@@ -287,7 +287,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
           <div className="flex flex-col space-y-2">
             <div className="flex justify-between items-baseline gap-2">
               <div className="flex-shrink min-w-0 flex items-center gap-2">
-                {noRiskStatus === 'blocked' && (
+                {opferStatus === 'blocked' && (
                   <Tooltip content={t('modrinth.blocked_mod_tooltip')}>
                     <Icon
                       icon="solar:danger-triangle-bold"
@@ -295,7 +295,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                     />
                   </Tooltip>
                 )}
-                {noRiskStatus === 'warning' && (
+                {opferStatus === 'warning' && (
                   <Tooltip content={t('modrinth.warning_mod_tooltip')}>
                     <Icon
                       icon="solar:danger-triangle-bold"
@@ -304,7 +304,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                   </Tooltip>
                 )}
                 {/* Fallback for deprecated isBlocked prop */}
-                {!noRiskStatus && isBlocked && (
+                {!opferStatus && isBlocked && (
                   <Tooltip content={t('modrinth.blocked_mod_tooltip')}>
                     <Icon
                       icon="solar:danger-triangle-bold"
@@ -365,7 +365,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                     </TagBadge>
                   )}
                 {selectedProfileId &&
-                  versionStatus?.is_included_in_norisk_pack && (
+                  versionStatus?.is_included_in_opfer_pack && (
                     <TagBadge
                       variant={versionStatus?.is_enabled ? "info" : "inactive"}
                       className="flex-shrink-0"
@@ -374,7 +374,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                         icon="solar:bolt-circle-bold"
                         className="w-3 h-3 mr-0.5"
                       />
-                      {t('modrinth.in_norisk_pack')}
+                      {t('modrinth.in_opfer_pack')}
                     </TagBadge>
                   )}
                 <TagBadge className="flex-shrink-0">
@@ -406,8 +406,8 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                     !isModpack &&
                     typeof versionStatus.is_enabled === "boolean" &&
                     onToggleEnableClick) ||
-                    (versionStatus?.is_included_in_norisk_pack &&
-                      versionStatus?.norisk_pack_item_details &&
+                    (versionStatus?.is_included_in_opfer_pack &&
+                      versionStatus?.opfer_pack_item_details &&
                       onToggleEnableClick)) && (
                     <ActionButton
                       onClick={handleToggleEnableButtonClick}
@@ -443,7 +443,7 @@ export const ModrinthVersionItemV2 = React.memo<ModrinthVersionItemV2Props>(
                     icon={
                       isInstalling || isInstallingModpackVersion 
                         ? "solar:refresh-bold" 
-                        : (noRiskStatus === 'blocked' || noRiskStatus === 'warning')
+                        : (opferStatus === 'blocked' || opferStatus === 'warning')
                           ? "solar:danger-triangle-bold"
                           : "solar:download-minimalistic-bold"
                     }

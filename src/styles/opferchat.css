@@ -92,7 +92,7 @@ p {
     letter-spacing: normal !important;
 }
 
-/* NoRisk schreibt vieles klein, OpferChat nicht */
+/* Opfer schreibt vieles klein, OpferChat nicht */
 .lowercase {
     text-transform: none !important;
 }
@@ -530,7 +530,7 @@ p {
     border-radius: 10px !important;
 }
 
-/* Alte NoRisk-Linien und dunkle Flächen auf die OpferChat-Farben ziehen */
+/* Alte Opfer-Linien und dunkle Flächen auf die OpferChat-Farben ziehen */
 .border-white\/5,
 .border-white\/10,
 .border-white\/\[0\.08\] {

@@ -1,6 +1,6 @@
 use super::prepare_item;
 use crate::temp_dir;
-use noriskclient_launcher_v3_lib::support::handlers::logs::{summarize_crash_report, summarize_hs_err};
+use opferclient_launcher_v3_lib::support::handlers::logs::{summarize_crash_report, summarize_hs_err};
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 

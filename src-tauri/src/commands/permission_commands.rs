@@ -1,5 +1,5 @@
 use crate::error::{AppError, CommandError};
-use crate::minecraft::api::norisk_api::NoRiskApi;
+use crate::minecraft::api::opfer_api::OpferApi;
 use crate::state::state_manager::State;
 use chrono::{DateTime, Utc};
 use log::{debug, info, warn};
@@ -69,18 +69,18 @@ pub async fn refresh_permissions(app: AppHandle) -> Result<(), CommandError> {
     };
 
     let account_id_str = active.id.to_string();
-    let token = match active.norisk_credentials.get_token_for_mode(is_experimental) {
+    let token = match active.opfer_credentials.get_token_for_mode(is_experimental) {
         Ok(t) => t,
         Err(e) => {
             warn!(
-                "[Permissions] No NoRisk token for account {} (experimental={}): {}",
+                "[Permissions] No Opfer token for account {} (experimental={}): {}",
                 account_id_str, is_experimental, e
             );
             return Err(AppError::from(e).into());
         }
     };
 
-    match NoRiskApi::get_user_permissions(&token, &account_id_str, is_experimental).await {
+    match OpferApi::get_user_permissions(&token, &account_id_str, is_experimental).await {
         Ok(nodes) => {
             let mut sorted = nodes;
             sorted.sort();

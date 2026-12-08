@@ -1,4 +1,4 @@
-import type { CosmeticCape } from "../../types/noriskCapes";
+import type { CosmeticCape } from "../../types/opferCapes";
 
 export const NO_CAPE_ID = "no-cape";
 

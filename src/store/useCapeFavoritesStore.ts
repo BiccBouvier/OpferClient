@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { setCapeFavorite } from "../services/cape-service";
 import { toast } from "react-hot-toast";
-import { translateApiError } from "../utils/nrc-error-translations";
+import { translateApiError } from "../utils/opc-error-translations";
 
 interface CapeFavoritesState {
   favoriteCapeIds: string[];
@@ -11,11 +11,11 @@ interface CapeFavoritesState {
   removeFavorite: (capeId: string) => void;
   toggleFavorite: (capeId: string) => void;
   clearFavorites: () => void;
-  setFavoriteOptimistic: (capeId: string, favorite: boolean, noriskToken?: string) => Promise<void>;
-  toggleFavoriteOptimistic: (capeId: string, noriskToken?: string) => Promise<void>;
+  setFavoriteOptimistic: (capeId: string, favorite: boolean, opferToken?: string) => Promise<void>;
+  toggleFavoriteOptimistic: (capeId: string, opferToken?: string) => Promise<void>;
 }
 
-const STORAGE_KEY = "norisk-cape-favorites";
+const STORAGE_KEY = "opfer-cape-favorites";
 
 export const useCapeFavoritesStore = create<CapeFavoritesState>()(
   persist(
@@ -50,7 +50,7 @@ export const useCapeFavoritesStore = create<CapeFavoritesState>()(
 
       clearFavorites: () => set({ favoriteCapeIds: [] }),
 
-      setFavoriteOptimistic: async (capeId: string, favorite: boolean, noriskToken?: string) => {
+      setFavoriteOptimistic: async (capeId: string, favorite: boolean, opferToken?: string) => {
         // Apply local change first and keep it regardless of server outcome
         const prev = get().favoriteCapeIds;
         const alreadyFavorite = prev.includes(capeId);
@@ -66,16 +66,16 @@ export const useCapeFavoritesStore = create<CapeFavoritesState>()(
 
         try {
           // Fire-and-forget server sync; do not overwrite local state with response
-          await setCapeFavorite(capeId, favorite, noriskToken);
+          await setCapeFavorite(capeId, favorite, opferToken);
         } catch (err) {
           toast.error(translateApiError(err, "Failed to sync favorite"));
           // Intentionally do not revert local state
         }
       },
 
-      toggleFavoriteOptimistic: async (capeId: string, noriskToken?: string) => {
+      toggleFavoriteOptimistic: async (capeId: string, opferToken?: string) => {
         const nextFavorite = !get().isFavorite(capeId);
-        await get().setFavoriteOptimistic(capeId, nextFavorite, noriskToken);
+        await get().setFavoriteOptimistic(capeId, nextFavorite, opferToken);
       },
     }),
     {

@@ -1,5 +1,5 @@
 use crate::temp_dir;
-use noriskclient_launcher_v3_lib::support::files::*;
+use opferclient_launcher_v3_lib::support::files::*;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -56,7 +56,7 @@ fn truncates_large_files_to_head_and_tail_with_marker() {
     assert!(out.len() <= 16 * 1024, "len {}", out.len());
     assert!(out.starts_with("line 00000"));
     assert!(out.trim_end().ends_with("line 19999 some log text"));
-    assert!(out.contains("NoRisk Launcher:"));
+    assert!(out.contains("Opfer Launcher:"));
 
     let (small, truncated) = read_redacted(&path, 10 * 1024 * 1024, identity).unwrap();
     assert!(!truncated);

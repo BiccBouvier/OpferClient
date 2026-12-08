@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { UserNotification } from "../types/notification";
-import { getNotifications, markAllNotificationsRead, markNotificationRead } from "../services/nrc-service";
+import { getNotifications, markAllNotificationsRead, markNotificationRead } from "../services/opc-service";
 
 interface NotificationStoreState {
   notifications: UserNotification[];

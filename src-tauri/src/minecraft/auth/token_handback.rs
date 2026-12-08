@@ -1,6 +1,6 @@
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use crate::minecraft::auth::minecraft_auth::{
-    mc_token_expiry, AuthFlow, Credentials, MinecraftAuthStore, NoRiskCredentials,
+    mc_token_expiry, AuthFlow, Credentials, MinecraftAuthStore, OpferCredentials,
 };
 use crate::minecraft::auth::twitch_auth::TwitchToken;
 use log::{info, warn};
@@ -92,7 +92,7 @@ pub async fn consume_pending(store: &MinecraftAuthStore) {
                 (u, false, username)
             }
             None => {
-                // New account added in-game — norisk token, child-protection and referral all
+                // New account added in-game — opfer token, child-protection and referral all
                 // self-heal on first launch, so we seed only the Microsoft/Minecraft side here.
                 let expires = match handback.expires.parse() {
                     Ok(e) => e,
@@ -108,7 +108,7 @@ pub async fn consume_pending(store: &MinecraftAuthStore) {
                     access_token: handback.access_token,
                     refresh_token: handback.refresh_token,
                     expires,
-                    norisk_credentials: NoRiskCredentials {
+                    opfer_credentials: OpferCredentials {
                         production: None,
                         experimental: None,
                     },

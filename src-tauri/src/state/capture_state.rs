@@ -2,9 +2,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use norisk_ipc::{CaptureState, CaptureToLauncher, LauncherToCapture, ReadyInfo};
+use opfer_ipc::{CaptureState, CaptureToLauncher, LauncherToCapture, ReadyInfo};
 #[cfg(any(windows, target_os = "macos"))]
-use norisk_ipc::{decode_line, encode_line};
+use opfer_ipc::{decode_line, encode_line};
 #[cfg(any(windows, target_os = "macos"))]
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 #[cfg(windows)]
@@ -37,7 +37,7 @@ const BACKOFF: &[Duration] = &[
 
 #[derive(Clone, Default)]
 struct Session {
-    config: Option<norisk_ipc::CaptureConfig>,
+    config: Option<opfer_ipc::CaptureConfig>,
     attached_pid: Option<u32>,
     attached_screen: Option<String>,
     attached_game: Option<String>,
@@ -46,8 +46,8 @@ struct Session {
     buffering_since: Option<std::time::Instant>,
 }
 
-fn attaching_failed(code: norisk_ipc::ErrorCode) -> bool {
-    use norisk_ipc::ErrorCode::{
+fn attaching_failed(code: opfer_ipc::ErrorCode) -> bool {
+    use opfer_ipc::ErrorCode::{
         EncoderUnavailable, GraphicsDevice, Internal, NotRecording, WindowNotFound,
     };
 
@@ -78,7 +78,7 @@ fn game_kind(game: Option<&str>) -> &'static str {
     }
 }
 
-fn settings_props(config: Option<&norisk_ipc::CaptureConfig>) -> serde_json::Value {
+fn settings_props(config: Option<&opfer_ipc::CaptureConfig>) -> serde_json::Value {
     match config {
         Some(c) => json!({
             "codec": c.codec,
@@ -110,9 +110,9 @@ pub struct CaptureSupervisor {
     session: std::sync::Mutex<Session>,
     state: Arc<RwLock<CaptureState>>,
     ready: Arc<RwLock<Option<ReadyInfo>>>,
-    active: Arc<RwLock<Option<(norisk_ipc::ClipCodec, norisk_ipc::EncoderPreference)>>>,
-    last_status: Arc<RwLock<Option<norisk_ipc::StatusReport>>>,
-    last_error: Arc<RwLock<Option<norisk_ipc::CaptureError>>>,
+    active: Arc<RwLock<Option<(opfer_ipc::ClipCodec, opfer_ipc::EncoderPreference)>>>,
+    last_status: Arc<RwLock<Option<opfer_ipc::StatusReport>>>,
+    last_error: Arc<RwLock<Option<opfer_ipc::CaptureError>>>,
     app: Arc<RwLock<Option<tauri::AppHandle>>>,
     running: Arc<RwLock<bool>>,
     incompatible: std::sync::atomic::AtomicBool,
@@ -151,15 +151,15 @@ impl CaptureSupervisor {
 
     pub async fn active_encoder(
         &self,
-    ) -> Option<(norisk_ipc::ClipCodec, norisk_ipc::EncoderPreference)> {
+    ) -> Option<(opfer_ipc::ClipCodec, opfer_ipc::EncoderPreference)> {
         *self.active.read().await
     }
 
-    pub async fn last_status(&self) -> Option<norisk_ipc::StatusReport> {
+    pub async fn last_status(&self) -> Option<opfer_ipc::StatusReport> {
         self.last_status.read().await.clone()
     }
 
-    pub async fn last_error(&self) -> Option<norisk_ipc::CaptureError> {
+    pub async fn last_error(&self) -> Option<opfer_ipc::CaptureError> {
         self.last_error.read().await.clone()
     }
 
@@ -274,7 +274,7 @@ impl CaptureSupervisor {
         &self,
         from: CaptureState,
         to: CaptureState,
-        status: &norisk_ipc::StatusReport,
+        status: &opfer_ipc::StatusReport,
     ) {
         use CaptureState::{Attaching, BlockedFullscreenExclusive, Buffering, Failed, Idle, Paused};
 
@@ -336,7 +336,7 @@ impl CaptureSupervisor {
     #[cfg(any(windows, target_os = "macos"))]
     pub async fn start(self: &Arc<Self>, exe: PathBuf) -> Result<()> {
         #[cfg(target_os = "macos")]
-        if !norisk_capture::macos::capture_supported() {
+        if !opfer_capture::macos::capture_supported() {
             return Err(AppError::Other("Clips require macOS 15 or newer.".into()));
         }
         if *self.running.read().await {
@@ -473,7 +473,7 @@ impl CaptureSupervisor {
         #[cfg(windows)]
         const CREATE_NO_WINDOW: u32 = 0x08000000;
 
-        let pipe_name = norisk_ipc::pipe_name(&self.session_id);
+        let pipe_name = opfer_ipc::pipe_name(&self.session_id);
         let log_dir = crate::config::LAUNCHER_DIRECTORY
             .root_dir()
             .join("logs");
@@ -644,20 +644,20 @@ impl CaptureSupervisor {
     async fn absorb(&self, event: CaptureToLauncher) {
         match event {
             CaptureToLauncher::Ready(info) => {
-                if ENGINE_REPORTS_PROTOCOL && info.protocol_version != norisk_ipc::PROTOCOL_VERSION {
+                if ENGINE_REPORTS_PROTOCOL && info.protocol_version != opfer_ipc::PROTOCOL_VERSION {
                     self.incompatible.store(true, std::sync::atomic::Ordering::Release);
                     log::error!(
                         "Capture engine speaks protocol {} but this launcher speaks {}",
                         info.protocol_version,
-                        norisk_ipc::PROTOCOL_VERSION
+                        opfer_ipc::PROTOCOL_VERSION
                     );
-                    Box::pin(self.absorb(CaptureToLauncher::Error(norisk_ipc::CaptureError {
-                        code: norisk_ipc::ErrorCode::Protocol,
+                    Box::pin(self.absorb(CaptureToLauncher::Error(opfer_ipc::CaptureError {
+                        code: opfer_ipc::ErrorCode::Protocol,
                         message: format!(
                             "The capture engine speaks protocol {} but the launcher speaks {}. \
                              Update or reinstall the launcher so both halves are the same version.",
                             info.protocol_version,
-                            norisk_ipc::PROTOCOL_VERSION
+                            opfer_ipc::PROTOCOL_VERSION
                         ),
                         recoverable: false,
                         source: None,
@@ -668,7 +668,7 @@ impl CaptureSupervisor {
                 }
                 {
                     let mut last_error = self.last_error.write().await;
-                    if last_error.as_ref().is_some_and(|e| e.code == norisk_ipc::ErrorCode::Protocol) {
+                    if last_error.as_ref().is_some_and(|e| e.code == opfer_ipc::ErrorCode::Protocol) {
                         *last_error = None;
                     }
                 }
@@ -704,7 +704,7 @@ impl CaptureSupervisor {
             CaptureToLauncher::Status(status) => {
                 if status.state == CaptureState::Buffering {
                     let mut last_error = self.last_error.write().await;
-                    if last_error.as_ref().is_some_and(|e| e.code != norisk_ipc::ErrorCode::Protocol) {
+                    if last_error.as_ref().is_some_and(|e| e.code != opfer_ipc::ErrorCode::Protocol) {
                         *last_error = None;
                     }
                 }
@@ -923,7 +923,7 @@ impl CaptureSupervisor {
                 }
             }
             CaptureToLauncher::Error(error) => {
-                if error.code != norisk_ipc::ErrorCode::AudioDevice {
+                if error.code != opfer_ipc::ErrorCode::AudioDevice {
                     *self.last_error.write().await = Some(error.clone());
                 }
                 log::error!(

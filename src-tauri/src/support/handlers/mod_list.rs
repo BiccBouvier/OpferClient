@@ -38,7 +38,7 @@ fn to_entry(item: &LocalContentItem, from_pack: bool) -> ModEntry {
     let modrinth = item.modrinth_info.as_ref();
     let curseforge = item.curseforge_info.as_ref();
     let id = if from_pack {
-        item.norisk_info.as_ref().and_then(|n| non_empty(&n.mod_id))
+        item.opfer_info.as_ref().and_then(|n| non_empty(&n.mod_id))
     } else {
         modrinth
             .and_then(|m| non_empty(&m.project_id))
@@ -84,7 +84,7 @@ async fn load(
 
 pub async fn collect_mods(ctx: &SupportContext) -> crate::error::Result<Vec<ModEntry>> {
     let user_mods = load(ctx.profile.id, ContentType::Mod).await?;
-    let pack_mods = load(ctx.profile.id, ContentType::NoRiskMod)
+    let pack_mods = load(ctx.profile.id, ContentType::OpferMod)
         .await
         .unwrap_or_default();
     let mut mods: Vec<ModEntry> = pack_mods.iter().map(|m| to_entry(m, true)).collect();

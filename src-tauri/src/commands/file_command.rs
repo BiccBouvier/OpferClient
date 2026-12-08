@@ -1,5 +1,5 @@
 use crate::error::{AppError, CommandError};
-use crate::integrations::norisk_packs::NoriskModEntryDefinition;
+use crate::integrations::opfer_packs::OpferModEntryDefinition;
 use crate::utils::file_utils;
 use crate::utils::path_utils;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
@@ -322,11 +322,11 @@ pub async fn get_icons_for_archives(
     Ok(results_map)
 }
 
-/// Fetches the first PNG icon found within Norisk Pack mods as Base64 strings.
+/// Fetches the first PNG icon found within Opfer Pack mods as Base64 strings.
 ///
 /// # Arguments
 ///
-/// * `mods` - A vector of NoriskModEntryDefinition structs
+/// * `mods` - A vector of OpferModEntryDefinition structs
 /// * `minecraft_version` - The Minecraft version to use for compatibility check
 /// * `loader` - The mod loader (fabric/forge) to use for compatibility check
 ///
@@ -336,19 +336,19 @@ pub async fn get_icons_for_archives(
 /// and values are `Option<String>`. The value is `Some(base64_string)` if a PNG
 /// was found, and `None` otherwise (or if an error occurred for that specific mod).
 #[tauri::command]
-pub async fn get_icons_for_norisk_mods(
-    mods: Vec<NoriskModEntryDefinition>,
+pub async fn get_icons_for_opfer_mods(
+    mods: Vec<OpferModEntryDefinition>,
     minecraft_version: String,
     loader: String,
 ) -> Result<HashMap<String, Option<String>>, CommandError> {
-    info!("Fetching icons for {} Norisk Pack mods...", mods.len());
+    info!("Fetching icons for {} Opfer Pack mods...", mods.len());
     let mut results_map: HashMap<String, Option<String>> = HashMap::new();
 
     // Sammle alle Mod-Cache-Pfade
     let mut mod_paths: Vec<(String, String)> = Vec::new(); // (mod_id, file_path)
 
     for mod_entry in &mods {
-        match path_utils::get_norisk_mod_cache_path(mod_entry, &minecraft_version, &loader) {
+        match path_utils::get_opfer_mod_cache_path(mod_entry, &minecraft_version, &loader) {
             Ok(path) => {
                 mod_paths.push((mod_entry.id.clone(), path.to_string_lossy().to_string()));
             }
@@ -385,7 +385,7 @@ pub async fn get_icons_for_norisk_mods(
     }
 
     info!(
-        "Finished fetching Norisk mod icons. Returning {} results.",
+        "Finished fetching Opfer mod icons. Returning {} results.",
         results_map.len()
     );
     Ok(results_map)
@@ -937,7 +937,7 @@ pub async fn list_process_logs() -> Result<Vec<FileInfo>, CommandError> {
             continue;
         }
         let session_name = session.file_name().to_string_lossy().to_string();
-        let process_log = session_path.join("nrc-process.log");
+        let process_log = session_path.join("opc-process.log");
         if !process_log.is_file() {
             continue;
         }

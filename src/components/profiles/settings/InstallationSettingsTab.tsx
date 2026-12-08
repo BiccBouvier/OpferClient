@@ -335,8 +335,8 @@ export function InstallationSettingsTab({
 
   const getReasonText = (reason: string): string => {
     switch (reason) {
-      case "norisk_pack":
-        return t('profiles.settings.reasonNoriskPack');
+      case "opfer_pack":
+        return t('profiles.settings.reasonOpferPack');
       case "user_overwrite":
         return t('profiles.settings.reasonUserOverwrite');
       case "profile_default":

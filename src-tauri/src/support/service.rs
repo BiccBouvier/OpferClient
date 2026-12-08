@@ -196,7 +196,7 @@ async fn cached_token(
         .map_err(SupportError::from)?
         .ok_or_else(|| SupportError::new(SupportErrorKind::NotLoggedIn))?;
     let token = creds
-        .norisk_credentials
+        .opfer_credentials
         .get_token_for_mode(experimental)
         .ok();
     Ok((token, creds.username))
@@ -209,7 +209,7 @@ async fn refreshed_token(account_id: Uuid, experimental: bool) -> SupportResult<
         .get_account_by_id_with_refresh(account_id, experimental)
         .await?
         .ok_or_else(|| SupportError::new(SupportErrorKind::NotLoggedIn))?
-        .norisk_credentials
+        .opfer_credentials
         .get_token_for_mode(experimental)
         .map_err(|_| SupportError::new(SupportErrorKind::NotLoggedIn))
 }
@@ -302,7 +302,7 @@ pub async fn fetch(raw_code: &str, try_other_accounts: bool) -> SupportResult<Su
             }
             Err(e) if e.kind == SupportErrorKind::NotLoggedIn => {
                 warn!(
-                    "[Support] Account {} has no valid NoRisk session",
+                    "[Support] Account {} has no valid Opfer session",
                     account_id
                 );
             }

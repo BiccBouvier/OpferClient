@@ -1,7 +1,7 @@
-use noriskclient_launcher_v3_lib::state::db;
-use noriskclient_launcher_v3_lib::state::profile_state::{Mod, ModSource};
-use noriskclient_launcher_v3_lib::state::sync_pack_state::SyncPackManager;
-use noriskclient_launcher_v3_lib::sync::model::{
+use opferclient_launcher_v3_lib::state::db;
+use opferclient_launcher_v3_lib::state::profile_state::{Mod, ModSource};
+use opferclient_launcher_v3_lib::state::sync_pack_state::SyncPackManager;
+use opferclient_launcher_v3_lib::sync::model::{
     AdoptStrategy, SyncTarget, SyncTargetKind, SyncTargetState, VersionOverride,
 };
 use std::path::PathBuf;

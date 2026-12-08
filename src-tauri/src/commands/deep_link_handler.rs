@@ -1,5 +1,5 @@
 use crate::error::AppError;
-use crate::minecraft::api::norisk_api::NoRiskApi;
+use crate::minecraft::api::opfer_api::OpferApi;
 use crate::state::state_manager::State;
 use crate::utils::deep_link_utils::{
     is_main_window, AuthBridgeResult, PendingDeepLinkEvent, PendingDeepLinks,
@@ -26,10 +26,10 @@ pub async fn confirm_auth_bridge(session_id: String) -> Result<AuthBridgeResult,
         ))?;
 
     let token = account
-        .norisk_credentials
+        .opfer_credentials
         .get_token_for_mode(is_experimental)?;
 
-    NoRiskApi::confirm_auth_bridge(&token, &session_id, is_experimental).await?;
+    OpferApi::confirm_auth_bridge(&token, &session_id, is_experimental).await?;
 
     Ok(AuthBridgeResult {
         success: true,

@@ -7,11 +7,11 @@ pub mod mod_lookup;
 pub mod modrinth;
 pub mod mrpack;
 pub mod mrpack_export;
-pub mod norisk_packs;
-pub mod norisk_versions;
+pub mod opfer_packs;
+pub mod opfer_versions;
 pub mod pack_preview;
 pub mod provenance;
 pub mod unified_mod;
 
-pub use norisk_packs::*;
-pub use norisk_versions::*;
+pub use opfer_packs::*;
+pub use opfer_versions::*;

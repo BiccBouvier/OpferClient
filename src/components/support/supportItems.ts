@@ -14,7 +14,7 @@ const SUPPORT_ITEMS: Readonly<Record<string, SupportItemDefinition>> = {
   PROFILE_SUMMARY: { icon: "solar:user-id-bold", group: "data" },
   SYSTEM_INFO: { icon: "solar:monitor-bold", group: "data" },
   MC_SETTINGS: { icon: "solar:settings-bold", group: "data" },
-  NRC_PROFILE: { icon: "solar:widget-4-bold", group: "data" },
+  OPC_PROFILE: { icon: "solar:widget-4-bold", group: "data" },
   UPDATE_LOADER: { icon: "solar:refresh-circle-bold", group: "action" },
   SWITCH_PACK: { icon: "solar:widget-4-bold", group: "action" },
 };

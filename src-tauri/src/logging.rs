@@ -1,8 +1,8 @@
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use log::LevelFilter;
-use norisk_logging::LogSetup;
+use opfer_logging::LogSetup;
 
-pub use norisk_logging::{RedactingEncoder, FILE_PATTERN as LOG_PATTERN};
+pub use opfer_logging::{RedactingEncoder, FILE_PATTERN as LOG_PATTERN};
 
 const LOG_DIR_NAME: &str = "logs";
 const LOG_FILE_NAME: &str = "launcher.log";
@@ -10,13 +10,13 @@ const LOG_FILE_NAME: &str = "launcher.log";
 pub const DEFAULT_LOG_LEVEL: LevelFilter = LevelFilter::Debug;
 
 pub fn env_log_level() -> Option<LevelFilter> {
-    std::env::var("NRC_LOG_LEVEL")
+    std::env::var("OPC_LOG_LEVEL")
         .ok()
         .and_then(|value| value.trim().parse::<LevelFilter>().ok())
 }
 
 pub fn current_log_level() -> LevelFilter {
-    norisk_logging::current_level()
+    opfer_logging::current_level()
 }
 
 pub async fn setup_logging() -> Result<(), Box<dyn std::error::Error>> {
@@ -31,13 +31,13 @@ pub async fn setup_logging() -> Result<(), Box<dyn std::error::Error>> {
         .quiet("hyper_util", LevelFilter::Info)
         .quiet("reqwest", LevelFilter::Info);
 
-    let log_path = norisk_logging::init(setup)?;
+    let log_path = opfer_logging::init(setup)?;
 
     log::info!(
         "Logging initialized (level: {}{}). Log directory: {}",
         root_level,
         if from_env.is_some() {
-            ", from NRC_LOG_LEVEL"
+            ", from OPC_LOG_LEVEL"
         } else {
             ""
         },
@@ -49,7 +49,7 @@ pub async fn setup_logging() -> Result<(), Box<dyn std::error::Error>> {
 
 pub fn set_log_level(level: LevelFilter) {
     let was = current_log_level();
-    match norisk_logging::set_level(level) {
+    match opfer_logging::set_level(level) {
         Ok(()) if was != level => log::info!("Log level changed: {} -> {}", was, level),
         Ok(()) => {}
         Err(e) => log::error!("Failed to rebuild logging config for level {}: {}", level, e),

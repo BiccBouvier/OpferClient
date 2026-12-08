@@ -27,9 +27,9 @@ use crate::utils::mc_utils::{atomic_write, extract_skin_info_from_profile, fetch
 use chrono::Utc;
 // --- End New Imports ---
 
-fn announce_skin_to_norisk(skin_url: Option<String>, skin_variant: &str) {
+fn announce_skin_to_opfer(skin_url: Option<String>, skin_variant: &str) {
     let Some(skin_url) = skin_url else {
-        debug!("No skin url returned by Mojang, skipping NoRisk announce");
+        debug!("No skin url returned by Mojang, skipping Opfer announce");
         return;
     };
     let skin_variant = skin_variant.to_string();
@@ -45,7 +45,7 @@ fn announce_skin_to_norisk(skin_url: Option<String>, skin_variant: &str) {
         .await;
 
         if let Err(e) = announced {
-            debug!("Failed to announce skin to NoRisk: {:?}", e);
+            debug!("Failed to announce skin to Opfer: {:?}", e);
         }
     });
 }
@@ -336,7 +336,7 @@ pub async fn upload_skin<R: tauri::Runtime>(
     {
         Ok(skin_url) => {
             debug!("Successfully uploaded skin to Minecraft API");
-            announce_skin_to_norisk(skin_url, &skin_variant);
+            announce_skin_to_opfer(skin_url, &skin_variant);
         }
         Err(e) => {
             debug!("Failed to upload skin to Minecraft API: {:?}", e);
@@ -600,7 +600,7 @@ pub async fn apply_skin_from_base64(
     {
         Ok(skin_url) => {
             debug!("Successfully applied skin from base64 data");
-            announce_skin_to_norisk(skin_url, &skin_variant);
+            announce_skin_to_opfer(skin_url, &skin_variant);
 
             let mut props = std::collections::HashMap::new();
             props.insert("skin_name".to_string(), serde_json::Value::String(skin_name));

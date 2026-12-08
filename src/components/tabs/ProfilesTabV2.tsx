@@ -97,11 +97,11 @@ export function ProfilesTabV2() {
     return Array.from(uniqueGroups).sort();
   };
 
-  // Helper function to check if a group belongs to NRC
-  const isNrcGroup = (groupName: string | null): boolean => {
+  // Helper function to check if a group belongs to OPC
+  const isOpcGroup = (groupName: string | null): boolean => {
     if (!groupName) return false;
     const normalized = groupName.toLowerCase();
-    return normalized === "nrc" || normalized === "noriskclient" || normalized === "norisk client";
+    return normalized === "opc" || normalized === "opferclient" || normalized === "opfer client";
   };
 
   // Reduce a full game version to its major bucket, e.g. "1.21.10" -> "1.21", "26.1.2" -> "26.1"
@@ -114,7 +114,7 @@ export function ProfilesTabV2() {
   // Whether a profile belongs to the currently active group tab.
   const profileMatchesActiveGroup = (profile: Profile): boolean =>
     activeGroup === "all" ||
-    (activeGroup === "nrc" && isNrcGroup(profile.group)) ||
+    (activeGroup === "opc" && isOpcGroup(profile.group)) ||
     (activeGroup === "server" && profile.group === "SERVER") ||
     (activeGroup === "modpacks" && profile.group === "MODPACKS") ||
     (!!profile.group && profile.group.toLowerCase() === activeGroup);
@@ -136,7 +136,7 @@ export function ProfilesTabV2() {
     if (groupId === "all") return profiles.length;
     
     // Handle default groups
-    if (groupId === "nrc") return profiles.filter(p => isNrcGroup(p.group)).length;
+    if (groupId === "opc") return profiles.filter(p => isOpcGroup(p.group)).length;
     if (groupId === "server") return profiles.filter(p => p.group === "SERVER").length;
     if (groupId === "modpacks") return profiles.filter(p => p.group === "MODPACKS").length;
     
@@ -148,7 +148,7 @@ export function ProfilesTabV2() {
   const createGroups = (): GroupTab[] => {
     const defaultGroups: GroupTab[] = [
       { id: "all", name: "All", count: getFilteredCountForGroup("all") },
-      { id: "nrc", name: "NRC", count: getFilteredCountForGroup("nrc") },
+      { id: "opc", name: "OPC", count: getFilteredCountForGroup("opc") },
       { id: "server", name: "SERVER", count: getFilteredCountForGroup("server") },
       { id: "modpacks", name: "MODPACKS", count: getFilteredCountForGroup("modpacks") },
     ];
@@ -158,7 +158,7 @@ export function ProfilesTabV2() {
     const dynamicGroups: GroupTab[] = uniqueGroups
       .filter(group => 
         !["server", "modpacks"].includes(group) && // Exclude SERVER and MODPACKS (already normalized)
-        !isNrcGroup(group) // Exclude all NRC variations
+        !isOpcGroup(group) // Exclude all OPC variations
       )
       .map(group => ({
         id: group, // group is already lowercase from getUniqueProfileGroups

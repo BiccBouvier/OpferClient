@@ -1,6 +1,6 @@
 use crate::config::{ProjectDirsExt, LAUNCHER_DIRECTORY};
 use crate::error::AppError;
-use crate::integrations::norisk_packs;
+use crate::integrations::opfer_packs;
 use crate::state::state_manager::State;
 use crate::utils::trash_utils;
 use serde::Serialize;
@@ -16,7 +16,7 @@ pub async fn expected_cache_filenames(state: &State) -> HashSet<String> {
     let mut set = HashSet::new();
 
     // 1. All packs (resolved) × all mods × all mc/loader targets
-    let config = state.norisk_pack_manager.get_config().await;
+    let config = state.opfer_pack_manager.get_config().await;
     for pack_id in config.packs.keys() {
         let resolved = match config.get_resolved_pack_definition(pack_id) {
             Ok(p) => p,
@@ -27,7 +27,7 @@ pub async fn expected_cache_filenames(state: &State) -> HashSet<String> {
                 for target in loader_map.values() {
                     let source = target.source.as_ref().unwrap_or(&entry.source);
                     if let Ok(f) =
-                        norisk_packs::get_norisk_pack_mod_filename(source, target, &entry.id)
+                        opfer_packs::get_opfer_pack_mod_filename(source, target, &entry.id)
                     {
                         set.insert(f);
                     }

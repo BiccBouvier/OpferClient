@@ -6,7 +6,7 @@ import { Tooltip } from "../ui/Tooltip";
 import {
   getUniquePlayers24h,
   type UniquePlayersResponse,
-} from "../../services/nrc-service";
+} from "../../services/opc-service";
 import { parseErrorMessage } from "../../utils/error-utils";
 
 interface HeaderInfoCarouselProps {

@@ -1,6 +1,6 @@
 use super::{prepare_item, sent_file as sent};
 use crate::temp_dir;
-use noriskclient_launcher_v3_lib::support::handler::PreparedItem;
+use opferclient_launcher_v3_lib::support::handler::PreparedItem;
 use std::path::Path;
 
 fn prepare_options(instance: &Path) -> PreparedItem {

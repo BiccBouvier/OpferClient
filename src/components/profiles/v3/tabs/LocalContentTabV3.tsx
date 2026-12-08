@@ -33,7 +33,7 @@ import { SearchWithFilters } from "../../../ui/SearchWithFilters";
 import { ContentActionButtons, type ContentActionButton } from "../../../ui/ContentActionButtons";
 import type { DropdownOption } from "../../../ui/CustomDropdown";
 import { ContentTile } from "./local-content/ContentTile";
-import { NoriskPackSelector } from "./local-content/NoriskPackSelector";
+import { OpferPackSelector } from "./local-content/OpferPackSelector";
 import { SyncModTile } from "./local-content/SyncModTile";
 import { useProfileSyncMods } from "./local-content/useProfileSyncMods";
 import { ContentGroupDivider } from "./local-content/ContentGroupDivider";
@@ -65,7 +65,7 @@ preloadIcons([
 type SortKey = "name" | "size" | "type" | "updates";
 type FilterKey =
   | "all" | "enabled" | "disabled"
-  | "hasUpdate" | "fromModpack" | "manuallyAdded" | "fromSyncPack" | "updatesPaused" | "noriskIssues";
+  | "hasUpdate" | "fromModpack" | "manuallyAdded" | "fromSyncPack" | "updatesPaused" | "opferIssues";
 
 interface LocalContentTabV3Props<T extends LocalContentItem> {
   profile: Profile;
@@ -90,7 +90,7 @@ interface FilterOption {
   labelKey: string;
   icon: string;
   separator?: boolean;
-  nrcOnly?: boolean;
+  opcOnly?: boolean;
   syncOnly?: boolean;
 }
 
@@ -103,7 +103,7 @@ const FILTER_OPTIONS: FilterOption[] = [
   { value: "fromModpack",   labelKey: "profiles.v3.filter.fromModpack",    icon: "solar:box-bold",             separator: true },
   { value: "manuallyAdded", labelKey: "profiles.v3.filter.manuallyAdded",  icon: "solar:hand-stars-bold" },
   { value: "fromSyncPack",  labelKey: "profiles.v3.filter.fromSyncPack",   icon: "solar:link-round-bold",      syncOnly: true },
-  { value: "noriskIssues",  labelKey: "profiles.v3.filter.noriskIssues",   icon: "solar:danger-triangle-bold", separator: true, nrcOnly: true },
+  { value: "opferIssues",  labelKey: "profiles.v3.filter.opferIssues",   icon: "solar:danger-triangle-bold", separator: true, opcOnly: true },
 ];
 
 export function LocalContentTabV3<T extends LocalContentItem>({
@@ -258,22 +258,22 @@ export function LocalContentTabV3<T extends LocalContentItem>({
     manager.handleSelectAllToggle(false);
   }, [manager, batchUpdateChecksConfig]);
 
-  const isNrc = contentType === "NoRiskMod";
-  const selectedPackId = profile?.selected_norisk_pack_id ?? null;
+  const isOpc = contentType === "OpferMod";
+  const selectedPackId = profile?.selected_opfer_pack_id ?? null;
 
   const [isBlockedConfigLoaded, setIsBlockedConfigLoaded] = useState(false);
   useEffect(() => {
-    if (profile?.selected_norisk_pack_id) {
+    if (profile?.selected_opfer_pack_id) {
       FlagsmithService.getBlockedModsConfig()
         .then(() => setIsBlockedConfigLoaded(true))
         .catch((err) => {
-          console.error("[V3] Failed to load NoRisk blocked mods config:", err);
+          console.error("[V3] Failed to load Opfer blocked mods config:", err);
           setIsBlockedConfigLoaded(false);
         });
     } else {
       setIsBlockedConfigLoaded(false);
     }
-  }, [profile?.selected_norisk_pack_id]);
+  }, [profile?.selected_opfer_pack_id]);
 
   const hasUpdate = useCallback((item: LocalContentItem) => {
     const key = getUpdateIdentifier(item);
@@ -288,12 +288,12 @@ export function LocalContentTabV3<T extends LocalContentItem>({
       case "disabled":      list = list.filter(i =>  i.is_disabled); break;
       case "hasUpdate":     list = list.filter(hasUpdate); break;
       case "fromModpack":   list = list.filter(i => !!i.modpack_origin); break;
-      case "manuallyAdded": list = list.filter(i => !i.modpack_origin && !i.norisk_info); break;
+      case "manuallyAdded": list = list.filter(i => !i.modpack_origin && !i.opfer_info); break;
       case "fromSyncPack":  list = []; break;
       case "updatesPaused": list = list.filter(i => i.updates_enabled === false); break;
-      case "noriskIssues":  list = list.filter(i => {
+      case "opferIssues":  list = list.filter(i => {
         if (!isBlockedConfigLoaded) return false;
-        const status = FlagsmithService.getModNoRiskStatus(
+        const status = FlagsmithService.getModOpferStatus(
           i.filename,
           i.modrinth_info?.project_id || i.curseforge_info?.project_id,
           i.modrinth_info?.version_id || (i.curseforge_info as any)?.file_id,
@@ -325,7 +325,7 @@ export function LocalContentTabV3<T extends LocalContentItem>({
     return sorted;
   }, [manager.filteredItems, manager.getItemPlatformDisplayName, filter, sortBy, getDisplayFileName, hasUpdate, isBlockedConfigLoaded]);
 
-  const canBrowse = contentType !== "NoRiskMod";
+  const canBrowse = contentType !== "OpferMod";
   const [isBrowseSheetOpen, setBrowseSheetOpen] = useState(false);
   const handleAddClick = useCallback(() => {
     setBrowseSheetOpen(true);
@@ -385,7 +385,7 @@ export function LocalContentTabV3<T extends LocalContentItem>({
   );
   const filterDropdownOptions: DropdownOption[] = useMemo(
     () => FILTER_OPTIONS
-      .filter(opt => !opt.nrcOnly || isBlockedConfigLoaded)
+      .filter(opt => !opt.opcOnly || isBlockedConfigLoaded)
       .filter(opt => !opt.syncOnly || sync.mods.length > 0)
       .map(o => ({ value: o.value, label: t(o.labelKey), icon: o.icon, separator: o.separator })),
     [t, isBlockedConfigLoaded, sync.mods.length],
@@ -437,7 +437,7 @@ export function LocalContentTabV3<T extends LocalContentItem>({
       label: t(batchUpdateChecksConfig.shouldEnable ? "profiles.v3.fab.resumeChecks" : "profiles.v3.fab.muteChecks"),
       onClick: handleBatchToggleUpdateChecks,
     } as FABActionConfig] : []),
-    ...(contentType !== "NoRiskMod" ? [{
+    ...(contentType !== "OpferMod" ? [{
       icon: "solar:copy-bold",
       label: t("profiles.v3.fab.copy"),
       onClick: () => setIsCopyDialogOpen(true),
@@ -508,8 +508,8 @@ export function LocalContentTabV3<T extends LocalContentItem>({
     const key = localItemKey(item);
     const updateKey = getUpdateIdentifier(item);
     const updateAvailable = updateKey ? manager.contentUpdates[updateKey] ?? null : null;
-    const noRiskStatus = isBlockedConfigLoaded
-      ? FlagsmithService.getModNoRiskStatus(
+    const opferStatus = isBlockedConfigLoaded
+      ? FlagsmithService.getModOpferStatus(
           item.filename,
           item.modrinth_info?.project_id || item.curseforge_info?.project_id,
           item.modrinth_info?.version_id || (item.curseforge_info as any)?.file_id,
@@ -556,7 +556,7 @@ export function LocalContentTabV3<T extends LocalContentItem>({
           )
           : undefined}
         isQuickUpdating={manager.itemsBeingUpdated.has(item.filename)}
-        noRiskStatus={noRiskStatus}
+        opferStatus={opferStatus}
         overridesPack={(() => {
           const projectId = item.modrinth_info?.project_id || item.curseforge_info?.project_id;
           return projectId && !item.is_disabled ? sync.overriddenPackByProject.get(projectId) : undefined;
@@ -590,8 +590,8 @@ export function LocalContentTabV3<T extends LocalContentItem>({
           className="flex-1"
         />
 
-        {isNrc && (
-          <NoriskPackSelector profile={profile} onChanged={onRefreshRequired} />
+        {isOpc && (
+          <OpferPackSelector profile={profile} onChanged={onRefreshRequired} />
         )}
 
         {manager.contentUpdateError && (
@@ -625,7 +625,7 @@ export function LocalContentTabV3<T extends LocalContentItem>({
             </button>
           </div>
         )}
-        {isNrc && !selectedPackId ? (
+        {isOpc && !selectedPackId ? (
           <EmptyStateV3
             icon="solar:shield-check-bold-duotone"
             title={t("profiles.v3.content.noPackTitle")}
