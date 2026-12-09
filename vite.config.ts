@@ -6,7 +6,7 @@ import { readFileSync } from 'fs';
 const pkg = JSON.parse(
   readFileSync(resolve(__dirname, 'package.json'), 'utf-8'),
 ) as { dependencies: Record<string, string> };
-const skinRendererVersion = pkg.dependencies['@noriskclient/nrc-skin-renderer'];
+const skinRendererVersion = pkg.dependencies['skinview3d'] ?? 'opferskin';
 
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
@@ -56,9 +56,7 @@ export default defineConfig(async () => ({
         main: resolve(__dirname, 'index.html'),
         updater: resolve(__dirname, 'updater.html'),
         minecraftLogWindow: resolve(__dirname, 'minecraft-log-window.html'),
-        singleLogWindow: resolve(__dirname, 'single-log-window.html'),
-        applixirWindow: resolve(__dirname, 'applixir-window.html'),
-        clipEditorWindow: resolve(__dirname, 'clip-editor-window.html')
+        singleLogWindow: resolve(__dirname, 'single-log-window.html')
       }
     }
   }

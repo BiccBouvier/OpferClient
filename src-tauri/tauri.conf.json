@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "identifier": "com.opferchat.opferclient",
   "build": {
-    "beforeDevCommand": "yarn native-deps && yarn stage-native --debug && yarn dev",
+    "beforeDevCommand": "yarn dev",
     "devUrl": "http://localhost:1430",
-    "beforeBuildCommand": "yarn native-deps && yarn build && yarn stage-native",
+    "beforeBuildCommand": "yarn build",
     "frontendDist": "../dist"
   },
   "plugins": {
@@ -342,7 +342,7 @@
     "createUpdaterArtifacts": false,
     "publisher": "Opferchat",
     "shortDescription": "Opferclient – Minecraft-Launcher im OpferChat-Look",
-    "copyright": "GPL-3.0 – basiert auf dem Opfer Client Launcher"
+    "copyright": "GPL-3.0 – basiert auf dem NoRisk Client Launcher"
   },
   "mainBinaryName": "Opferclient"
 }

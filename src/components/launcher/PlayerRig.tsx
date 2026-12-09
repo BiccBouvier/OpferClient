@@ -2,13 +2,13 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SkinRenderer } from '@noriskclient/nrc-skin-renderer/react';
-import type { PromoOutlineConfig } from '@noriskclient/nrc-skin-renderer/postfx';
-import type { SnapshotCosmetic } from '@noriskclient/nrc-skin-renderer/snapshot';
+import { SkinRenderer } from '../../lib/opferskin/react';
+import type { PromoOutlineConfig } from '../../lib/opferskin';
+import type { SnapshotCosmetic } from '../../lib/opferskin';
 
 import { SkinViewer } from './SkinViewer';
 import { WebGLBoundary } from '../WebGLBoundary';
-import { isWebGLAvailable } from '@noriskclient/nrc-skin-renderer';
+import { isWebGLAvailable } from '../../lib/opferskin';
 import { useActiveSkinTexture } from '../../hooks/useActiveSkinTexture';
 import { useEquippedCosmetics } from '../../hooks/useEquippedCosmetics';
 import { useIdleEmote } from '../../hooks/useIdleEmote';
@@ -26,8 +26,9 @@ const NO_COSMETICS: SnapshotCosmetic[] = [];
 export const PLAYER_RIG_WIDTH = 225;
 export const PLAYER_RIG_HEIGHT = 450;
 
-const CANVAS_WIDTH = 1040;
-const CANVAS_HEIGHT = 860;
+// Opferclient: eigener Renderer, Figur füllt den Bereich direkt aus
+const CANVAS_WIDTH = 360;
+const CANVAS_HEIGHT = 480;
 
 const canvasStyle: React.CSSProperties = {
   position: "absolute",
@@ -37,7 +38,6 @@ const canvasStyle: React.CSSProperties = {
   width: `${CANVAS_WIDTH}px`,
   height: `${CANVAS_HEIGHT}px`,
   maxWidth: "none",
-  pointerEvents: "none",
   filter: RIG_SHADOW,
 };
 

@@ -32,4 +32,9 @@ Geändert ab 6. Dezember 2026 (Opferchat):
   lassen sich weiter importieren. Gespeicherte Profile und Konten aus älteren Versionen werden weiter gelesen (serde-Alias).
   Absichtlich unverändert: NoRisk-Server-Adressen (werden blockiert), das Skin-Renderer-Paket @noriskclient/… samt
   Paketquelle in .npmrc, Lizenz- und Herkunftsangaben. NoRisk-Changelogs, Flatpak-Packaging, Testdaten und Editor-Regeln gelöscht.
+- Eigener Skin-Renderer statt des NoRisk-Pakets @noriskclient/nrc-skin-renderer: 3D mit skinview3d (MIT), 2D-Vorschau
+  selbst gezeichnet (src/lib/opferskin). Keine Paketquelle von NoRisk mehr (.npmrc leer). Keine Kosmetik/Emotes mehr.
+- Clip-Aufnahme wird nicht mehr gebaut oder mitgeliefert (kein FFmpeg-/OBS-Download beim Bauen), Werbe-Fenster (Applixir)
+  und Clip-Editor-Fenster entfernt. 106 nicht mehr benutzte Oberflächen-Dateien gelöscht (Capes, Freunde, Chat, Clips,
+  Shop, News, Werbung, Schnee, Referral). Credits nennen NoRisk als Original-Launcher.
 - Einstellungen ohne Clips, Discord-Status, Auto-/Beta-Updates, Experimentell-Modus und Analysen. Weniger Akzentfarben.

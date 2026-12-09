@@ -7,7 +7,7 @@ import { SettingRow } from "../../ui/settings/SettingRow";
 import { FontSelector } from "../../FontSelector";
 import { useBackgroundEffectStore } from "../../../store/background-effect-store";
 import { useQualitySettingsStore } from "../../../store/quality-settings-store";
-import { isWebGLAvailable } from "@noriskclient/nrc-skin-renderer";
+import { isWebGLAvailable } from "../../../lib/opferskin";
 import { useSettingsConfig, useSettingsKeywords } from "./settings-context";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Button } from "../../ui/buttons/Button";
