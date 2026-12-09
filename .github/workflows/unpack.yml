@@ -60,7 +60,7 @@ jobs:
           workspaces: './src-tauri -> target'
 
       - name: Pakete installieren
-        run: yarn install --frozen-lockfile
+        run: yarn install --non-interactive --network-timeout 600000
 
       - name: Launcher bauen
         run: yarn tauri build --bundles nsis
