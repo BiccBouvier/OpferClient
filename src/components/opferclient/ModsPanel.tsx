@@ -9,11 +9,9 @@ interface Props {
   onToggle: (modId: string, enabled: boolean) => void;
 }
 
-const GROUPS: { id: OpferMod["group"]; title: string }[] = [
-  { id: "cheats", title: "Opfercheats" },
-  { id: "leistung", title: "Leistung" },
-  { id: "extras", title: "Extras" },
-];
+// Opferclient: auf der Startseite nur noch die eigenen Mods. Leistungs-Mods, Iris usw. laufen im Hintergrund mit
+// und lassen sich beim Profil unter "Inhalte" ein- und ausschalten.
+const GROUPS: { id: OpferMod["group"]; title: string }[] = [{ id: "cheats", title: "Opfercheats" }];
 
 /** Mod-Schalter für das gewählte Profil, aufgebaut wie die Einstellungs-Listen in OpferChat. */
 export function ModsPanel({ profile, onToggle }: Props) {
@@ -38,7 +36,7 @@ export function ModsPanel({ profile, onToggle }: Props) {
         </div>
         <p className="text-[12.5px] mt-1" style={{ color: "var(--oc-ink2)" }}>
           {withMods
-            ? `Gilt nur für dieses Profil. Was es für Minecraft ${version} nicht gibt, ist ausgegraut.`
+            ? "Gilt nur für dieses Profil. FPS-Mods, Shader und Co. laufen automatisch mit."
             : "Dieses Profil ist Vanilla, also ganz ohne Mods."}
         </p>
       </div>
@@ -104,6 +102,31 @@ export function ModsPanel({ profile, onToggle }: Props) {
               </div>
             </div>
           ))
+        )}
+        {withMods && (
+          <div className="mt-4">
+            <div className="oc-label mb-1">OpferChat</div>
+            <div
+              className="oc-row"
+              style={{ border: "1.5px dashed var(--oc-line)", borderRadius: 14, padding: "10px 12px", marginTop: 4, opacity: 0.75 }}
+            >
+              <span
+                className="flex items-center justify-center flex-shrink-0"
+                style={{ width: 36, height: 36, borderRadius: 11, background: "var(--oc-paper)", color: "var(--oc-ink)" }}
+              >
+                <OcIcon name="bubble" size={19} />
+              </span>
+              <div className="flex-1 min-w-0">
+                <div className="text-[14.5px] truncate" style={{ fontWeight: 650 }}>
+                  OpferChat im Spiel
+                </div>
+                <div className="text-[12.5px] truncate" style={{ color: "var(--oc-ink2)" }}>
+                  Kommt bald: deine Chats direkt in Minecraft
+                </div>
+              </div>
+              <ToggleSwitch checked={false} disabled onChange={() => undefined} size="md" />
+            </div>
+          </div>
         )}
       </div>
     </div>

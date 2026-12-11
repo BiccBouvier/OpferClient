@@ -24,10 +24,6 @@ use crate::commands::process_command::{
 use commands::minecraft_auth_command::{
     begin_login, cancel_login, get_accounts, get_active_account, is_flatpak, remove_account, set_active_account
 };
-use commands::twitch_command::{
-    twitch_available_scopes, twitch_begin_device_login, twitch_cancel_login, twitch_is_linked,
-    twitch_unlink,
-};
 use commands::minecraft_command::{
     add_skin,
     apply_skin_from_base64,
@@ -91,7 +87,6 @@ use commands::file_command::{
 
 // Import config commands
 use commands::config_commands::{get_app_version, get_launcher_config, set_launcher_config};
-use commands::legal_commands::{acknowledge_legal_documents, acknowledge_legal_notice, get_legal_status};
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
@@ -101,18 +96,7 @@ use tauri::{
 use commands::path_commands::{get_launcher_directory, resolve_image_path};
 
 // Import cape commands
-use commands::cape_command::{
-    browse_capes, check_is_moderator, delete_cape, download_template_and_open_explorer, equip_cape,
-    get_player_capes, unequip_cape, upload_cape, add_favorite_cape, remove_favorite_cape,
-    get_capes_by_hashes, get_owned_capes_list,
-};
 
-use commands::cosmetic_command::{
-    get_equipped_cosmetics, get_equipped_cosmetics_cached, get_random_local_emote,
-};
-use commands::icon_command::{
-    get_active_creator_code, get_selected_player_icon, get_selected_player_icon_cached,
-};
 
 // Import vanilla cape commands
 use commands::vanilla_cape_command::{
@@ -124,7 +108,6 @@ use commands::vanilla_cape_command::{
 use commands::assets_command::get_or_download_asset_model;
 
 // Import OPC commands
-use commands::opc_commands::{check_update_available_command, download_and_install_update_command, get_news_and_changelogs_command};
 
 // Import Content commands
 use commands::content_command::{
@@ -142,15 +125,6 @@ use commands::java_command::{
     invalidate_java_cache_command, validate_java_path_command,
 };
 
-use commands::friends_command::{
-    get_friends, get_pending_requests, get_friends_user, send_friend_request,
-    accept_friend_request, deny_friend_request, remove_friend, set_online_status,
-    toggle_friend_ping, update_privacy_setting, connect_friends_websocket,
-    disconnect_friends_websocket, is_friends_websocket_connected, get_or_create_chat,
-    get_private_chats, get_chat_messages, send_chat_message, edit_chat_message,
-    delete_chat_message, send_typing_indicator, add_message_reaction,
-    remove_message_reaction,
-};
 
 #[tokio::main]
 async fn main() {
@@ -545,11 +519,6 @@ async fn main() {
             get_active_account,
             set_active_account,
             get_accounts,
-            twitch_available_scopes,
-            twitch_begin_device_login,
-            twitch_cancel_login,
-            twitch_unlink,
-            twitch_is_linked,
             search_modrinth_mods,
             search_modrinth_projects,
             search_mods_unified_command,
@@ -603,9 +572,6 @@ async fn main() {
             copy_profile,
             export_profile,
             get_launcher_config,
-            get_legal_status,
-            acknowledge_legal_documents,
-            acknowledge_legal_notice,
             set_launcher_config,
             get_launcher_directory,
             resolve_image_path,
@@ -624,22 +590,6 @@ async fn main() {
             remove_skin,
             update_skin_properties,
             set_discord_state,
-            browse_capes,
-            get_player_capes,
-            get_active_creator_code,
-            get_selected_player_icon,
-            get_selected_player_icon_cached,
-            get_equipped_cosmetics,
-            get_equipped_cosmetics_cached,
-            get_random_local_emote,
-            get_owned_capes_list,
-            equip_cape,
-            delete_cape,
-            check_is_moderator,
-            upload_cape,
-            unequip_cape,
-            add_favorite_cape,
-            remove_favorite_cape,
             refresh_opfer_packs,
             refresh_standard_versions,
             is_content_installed,
@@ -668,9 +618,6 @@ async fn main() {
             open_file,
             read_file_bytes,
             get_app_version,
-            get_news_and_changelogs_command,
-            check_update_available_command,
-            download_and_install_update_command,
             get_modrinth_tags_command,
             clear_content_cache_command,
             get_modrinth_versions_by_hashes,
@@ -687,7 +634,6 @@ async fn main() {
             commands::minecraft_command::add_skin_locally,
             commands::minecraft_command::get_base64_from_skin_source_command,
             commands::file_command::get_image_preview,
-            download_template_and_open_explorer,
             get_all_profiles_and_last_played,
             get_local_content,
             install_local_content_to_profile,
@@ -696,23 +642,8 @@ async fn main() {
             commands::minecraft_command::get_face_avatar,
             commands::skin_render_command::get_cached_skin_render,
             commands::skin_render_command::store_skin_render,
-            commands::applixir_command::applixir_show_ad,
-            commands::applixir_command::applixir_mint_session,
-            commands::applixir_command::get_afkpoints_balance,
-            commands::applixir_command::afk_shop_catalog,
-            commands::applixir_command::afk_shop_purchase,
-            commands::applixir_command::afk_daily_state,
-            commands::applixir_command::afk_daily_claim,
-            commands::opc_commands::discord_auth_link,
-            commands::opc_commands::discord_auth_status,
-            commands::opc_commands::discord_auth_unlink,
-            commands::opc_commands::github_auth_link,
-            commands::opc_commands::github_auth_status,
-            commands::opc_commands::github_auth_unlink,
-            commands::opc_commands::check_crash_log_command,
             commands::crash_fix_command::apply_crash_fix,
             commands::crash_fix_command::revert_crash_fix,
-            commands::opc_commands::log_message_command,
             commands::flagsmith_commands::set_blocked_mods_config,
             commands::flagsmith_commands::get_blocked_mods_config,
             commands::flagsmith_commands::is_filename_blocked,
@@ -731,16 +662,6 @@ async fn main() {
             commands::permission_commands::get_cached_permissions,
             commands::permission_commands::has_permission,
             commands::permission_commands::get_granted_permissions,
-            commands::opc_commands::get_mobile_app_token,
-            commands::opc_commands::reset_mobile_app_token,
-            commands::opc_commands::get_advent_calendar_command,
-            commands::opc_commands::claim_advent_calendar_day_command,
-            commands::opc_commands::get_unique_players_24h_command,
-            commands::opc_commands::get_referral_info,
-            commands::opc_commands::get_notifications,
-            commands::opc_commands::mark_all_notifications_read,
-            commands::opc_commands::mark_notification_read,
-            get_capes_by_hashes,
             get_owned_vanilla_capes,
             get_currently_equipped_vanilla_cape,
             equip_vanilla_cape,
@@ -795,28 +716,6 @@ async fn main() {
             commands::profile_command::get_default_profile_path,
             commands::profile_command::get_profile_disk_size,
             get_or_download_asset_model,
-            get_friends,
-            get_pending_requests,
-            get_friends_user,
-            send_friend_request,
-            accept_friend_request,
-            deny_friend_request,
-            remove_friend,
-            set_online_status,
-            toggle_friend_ping,
-            update_privacy_setting,
-            connect_friends_websocket,
-            disconnect_friends_websocket,
-            is_friends_websocket_connected,
-            get_or_create_chat,
-            get_private_chats,
-            get_chat_messages,
-            send_chat_message,
-            edit_chat_message,
-            delete_chat_message,
-            send_typing_indicator,
-            add_message_reaction,
-            remove_message_reaction,
             commands::deep_link_handler::confirm_auth_bridge,
             commands::deep_link_handler::take_pending_deep_links,
             commands::support_command::support_request_fetch,

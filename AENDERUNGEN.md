@@ -37,4 +37,11 @@ Geändert ab 6. Dezember 2026 (Opferchat):
 - Clip-Aufnahme wird nicht mehr gebaut oder mitgeliefert (kein FFmpeg-/OBS-Download beim Bauen), Werbe-Fenster (Applixir)
   und Clip-Editor-Fenster entfernt. 106 nicht mehr benutzte Oberflächen-Dateien gelöscht (Capes, Freunde, Chat, Clips,
   Shop, News, Werbung, Schnee, Referral). Credits nennen NoRisk als Original-Launcher.
+- Rust-Hintergrund aufgeräumt: Befehle und Module für Werbung (Applixir), Capes-Shop, NoRisk-Kosmetik, Freunde und Chat,
+  Rechtstexte, NoRisk-News/Updates, Twitch-Verknüpfung und Nametag-Symbole gelöscht. Oberfläche ohne Benachrichtigungen,
+  Rechtstext-Abfrage, Werbe-Einstellung und Adventskalender; Figur ohne Kosmetik/Emotes. Weitere 32 Dateien gelöscht.
+- Einstellungen wie in OpferChat: Suchfeld, Überkacheln (Allgemein, Aussehen, Erweitert, Fehlersuche) mit Unterkacheln
+  zum Aufklappen. Log-Fenster im OpferChat-Stil (kariertes Papier, Karten, eigene Titelleiste).
+- Startseite zeigt rechts nur noch Opfercheats und (bald) OpferChat; die übrigen Mods laufen automatisch mit.
+- Importierte Fabric-Profile (z. B. aus NoRisk) bekommen einmal automatisch die Opferclient-Mods (Opfercheats aus).
 - Einstellungen ohne Clips, Discord-Status, Auto-/Beta-Updates, Experimentell-Modus und Analysen. Weniger Akzentfarben.

@@ -29,6 +29,8 @@ const useActiveStore = create<{ activeId: string | null; setActiveId: (id: strin
   ),
 );
 
+const ADOPTED_KEY = "opferclient-adopted-profiles";
+
 // Nur einmal gleichzeitig das Standard-Profil prüfen/anlegen
 let ensuring: Promise<void> | null = null;
 let initialFetch: Promise<void> | null = null;
@@ -126,6 +128,44 @@ export function useOpferProfiles() {
       } finally {
         ensuring = null;
       }
+    })();
+  }, [profiles, loading, fetchProfiles]);
+
+  // Importierte Fabric-Profile (z. B. von NoRisk) bekommen einmal unsere Mod-Liste, damit Opfercheats & Co. auch dort gehen
+  useEffect(() => {
+    if (loading || ensuring) return;
+    let adopted: string[] = [];
+    try {
+      adopted = JSON.parse(localStorage.getItem(ADOPTED_KEY) || "[]");
+    } catch {
+      adopted = [];
+    }
+    const todo = profiles.filter(
+      (p) =>
+        !p.is_standard_version &&
+        p.loader === "fabric" &&
+        p.selected_opfer_pack_id !== OPFER_PACK_ID &&
+        !adopted.includes(p.id),
+    );
+    if (todo.length === 0) return;
+    (async () => {
+      for (const p of todo) {
+        try {
+          await ProfileService.updateProfile(p.id, { selected_opfer_pack_id: OPFER_PACK_ID } as any);
+          const updated = await ProfileService.getProfile(p.id);
+          await applyModStates(updated, defaultStates());
+          adopted.push(p.id);
+        } catch (e) {
+          console.warn("[Opferclient] Profil konnte nicht angepasst werden:", p.name, e);
+          adopted.push(p.id); // nicht endlos wiederholen
+        }
+      }
+      try {
+        localStorage.setItem(ADOPTED_KEY, JSON.stringify(adopted));
+      } catch {
+        /* egal */
+      }
+      await fetchProfiles();
     })();
   }, [profiles, loading, fetchProfiles]);
 

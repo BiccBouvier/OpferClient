@@ -17,7 +17,6 @@ import { MinecraftSkinService } from "../../services/minecraft-skin-service";
 import { SkinRenderer } from "../../lib/opferskin/react";
 import { WebGLBoundary } from "../WebGLBoundary";
 import { FlatSkin } from "../../lib/opferskin/react";
-import { useIdleEmote } from "../../hooks/useIdleEmote";
 import { SearchStyleInput } from "../ui/Input";
 import { parseErrorMessage } from "../../utils/error-utils";
 
@@ -54,7 +53,6 @@ export const AddSkinModal = memo(
     const variant: SkinVariant = isSlimVariant ? "slim" : "classic";
     const accentColor = useThemeStore((state) => state.accentColor);
     const { hideModal } = useGlobalModal();
-    const idleEmote = useIdleEmote();
 
     const handleClose = () => {
       hideModal('add-skin-modal');
@@ -420,8 +418,6 @@ export const AddSkinModal = memo(
                   <SkinRenderer
                   textureUrl={previewBase64Url}
                   variant={variant}
-                  emote={idleEmote.urls}
-                  emoteLoop={idleEmote.loop}
                   zoom={1.75}
                   draggable
                   dragAxis="yaw"
@@ -467,8 +463,6 @@ export const AddSkinModal = memo(
                       <SkinRenderer
                       textureUrl={previewBase64Url}
                       variant={variant}
-                      emote={idleEmote.urls}
-                      emoteLoop={idleEmote.loop}
                       zoom={1.75}
                       draggable
                       dragAxis="yaw"

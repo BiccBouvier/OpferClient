@@ -114,17 +114,15 @@ export function MinecraftLogWindow({ crashedProcess }: MinecraftLogWindowProps) 
 
   return (
     <div
-      className="h-screen flex flex-col"
-      style={{
-        background: `linear-gradient(135deg, color-mix(in srgb, var(--oc-ink) 8%, transparent) 0%, color-mix(in srgb, var(--oc-ink) 4%, transparent) 50%, color-mix(in srgb, var(--oc-ink) 6%, transparent) 100%)`,
-      }}
+      className="h-screen flex flex-col oc-grid"
+      style={{ color: "var(--oc-ink)" }}
     >
       <LogWindowTitlebar />
 
       <div className="flex-1 flex min-h-0 p-3 gap-3">
         <div className="flex-[7] flex flex-col min-w-0">
           {!selectedInstanceId ? (
-            <div className="flex-1 flex items-center justify-center rounded-lg bg-black/60 backdrop-blur-sm text-white/30">
+            <div className="flex-1 flex items-center justify-center bg-[var(--oc-sheet)] border border-[var(--oc-line)] !rounded-[18px] text-white/30">
               <div className="text-center">
                 <Icon icon="solar:monitor-smartphone-bold" className="w-12 h-12 mx-auto mb-2 opacity-50" />
                 <p className="font-minecraft">{t('logs.select_instance')}</p>
@@ -142,7 +140,7 @@ export function MinecraftLogWindow({ crashedProcess }: MinecraftLogWindowProps) 
           )}
         </div>
 
-        <div className="flex-[3] min-w-[280px] max-w-[350px]">
+        <div className="flex-[3] min-w-[280px] max-w-[350px] bg-[var(--oc-sheet)] border border-[var(--oc-line)] !rounded-[18px] overflow-hidden">
           <InstanceSidebar
             selectedInstanceId={selectedInstanceId || undefined}
             onSelectInstance={handleSelectInstance}

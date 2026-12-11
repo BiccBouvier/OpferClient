@@ -62,6 +62,7 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
     : null;
 
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [openGroups, setOpenGroups] = useState<string[]>(() => (requested ? [requested] : ["general"]));
   const [sidebarSearch, setSidebarSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   useEffect(() => {
@@ -115,11 +116,11 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
     icon: string;
     children?: { id: string; label: string }[];
   }[] = [
-    { id: "general", label: t("settings.tabs.general"), icon: "solar:settings-bold", children: sectionDefs.general },
-    { id: "appearance", label: t("settings.tabs.appearance"), icon: "solar:palette-bold", children: sectionDefs.appearance },
+    { id: "general", label: "Allgemein", icon: "solar:settings-linear", children: sectionDefs.general },
+    { id: "appearance", label: "Aussehen", icon: "solar:palette-linear", children: sectionDefs.appearance },
     // Opferclient: Clips (Aufnahme-Funktion von Opfer) sind entfernt
-    { id: "advanced", label: t("settings.tabs.advanced"), icon: "solar:tuning-bold", children: sectionDefs.advanced },
-    { id: "debug", label: t("settings.tabs.debug"), icon: "solar:bug-bold", children: sectionDefs.debug },
+    { id: "advanced", label: "Erweitert", icon: "solar:tuning-linear", children: sectionDefs.advanced },
+    { id: "debug", label: "Fehlersuche", icon: "solar:bug-linear", children: sectionDefs.debug },
   ];
 
   const tabConfig = onlyTab ? allTabs.filter((tab) => tab.id === onlyTab) : allTabs;
@@ -254,13 +255,8 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
       return (
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
-            <Icon
-              icon="svg-spinners:ring-resize"
-              className="w-10 h-10 text-white/70 mx-auto mb-4"
-            />
-            <p className="text-base text-white/70 font-smallcaps">
-              {t("settings.loading")}
-            </p>
+            <Icon icon="svg-spinners:ring-resize" className="w-10 h-10 mx-auto mb-4" style={{ color: "var(--oc-ink2)" }} />
+            <p className="text-[14px]" style={{ color: "var(--oc-ink2)" }}>{t("settings.loading")}</p>
           </div>
         </div>
       );
@@ -268,86 +264,75 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
 
     if (error) {
       return (
-        <div className="bg-red-900/30 border-2 border-red-700/50 rounded-lg p-6 my-4">
-          <div className="flex items-start gap-3">
-            <Icon
-              icon="solar:danger-triangle-bold"
-              className="w-8 h-8 text-red-400 flex-shrink-0 mt-1"
-            />
-            <div>
-              <h3 className="text-base text-red-300 font-smallcaps mb-2">
-                {t("settings.error.title")}
-              </h3>
-              <p className="text-sm text-red-200/80 font-smallcaps mb-4">
-                {error}
-              </p>
-              <Button
-                onClick={loadConfig}
-                variant="secondary"
-                size="sm"
-                icon={<Icon icon="solar:refresh-bold" className="w-5 h-5" />}
-              >
-                {t("common.try_again")}
-              </Button>
-            </div>
-          </div>
+        <div className="oc-card p-5 my-4" style={{ borderColor: "color-mix(in srgb, var(--oc-red) 45%, transparent)" }}>
+          <h3 className="text-[15px] mb-1" style={{ color: "var(--oc-red)" }}>{t("settings.error.title")}</h3>
+          <p className="text-[13.5px] mb-4" style={{ color: "var(--oc-ink2)" }}>{error}</p>
+          <Button onClick={loadConfig} variant="secondary" size="sm">{t("common.try_again")}</Button>
         </div>
       );
     }
 
     if (!config || !tempConfig) {
-      return (
-        <div className="text-center p-8">
-          <p className="text-base text-white/70 font-smallcaps">
-            {t("settings.error.no_config")}
-          </p>
-        </div>
-      );
+      return <p className="text-center p-8 text-[14px]" style={{ color: "var(--oc-ink2)" }}>{t("settings.error.no_config")}</p>;
     }
 
     const bodyOf: Partial<Record<SettingsTabId, ReactNode>> = {
       general: <GeneralTab />,
       appearance: <AppearanceTab />,
-      clips: <ClipsTab />,
       advanced: <AdvancedTab />,
+      debug: <DebugSection />,
     };
 
-    if (sidebarQuery && !onlyTab) {
-      const order: SettingsTabId[] = ["general", "appearance", "advanced"];
-      const ordered = [activeTab, ...order.filter((id) => id !== activeTab)].filter(
-        (id) => bodyOf[id],
-      ) as SettingsTabId[];
-      return (
-        <div className="space-y-6">
-          {ordered.map((id) => (
-            <Fragment key={id}>{bodyOf[id]}</Fragment>
-          ))}
-        </div>
-      );
-    }
-
-    if (activeTab === "debug") return <DebugSection />;
-    return bodyOf[activeTab] ?? null;
+    // Opferclient: wie die Einstellungen in OpferChat – Überkacheln zum Aufklappen, darin die einzelnen Bereiche
+    return (
+      <div className="flex flex-col gap-3">
+        {tabConfig.map((tab) => {
+          const body = bodyOf[tab.id];
+          if (!body) return null;
+          const sub = (tab.children ?? []).map((c) => c.label).join(" · ");
+          return (
+            <details
+              key={tab.id}
+              className="oc-tile oc-tgrp"
+              open={sidebarQuery || onlyTab || openGroups.includes(tab.id) ? true : undefined}
+              onToggle={(e) => {
+                const isOpen = (e.currentTarget as HTMLDetailsElement).open;
+                if (sidebarQuery) return;
+                setOpenGroups((prev) => (isOpen ? Array.from(new Set([...prev, tab.id])) : prev.filter((x) => x !== tab.id)));
+              }}
+            >
+              <summary>
+                <span className="oc-tile-ic">
+                  <Icon icon={tab.icon} className="w-[19px] h-[19px]" />
+                </span>
+                <span className="oc-tile-t">
+                  <span className="block">{tab.label}</span>
+                  {sub && <small className="oc-tile-s">{sub}</small>}
+                </span>
+                <span className="oc-tile-chev">
+                  <Icon icon="solar:alt-arrow-right-linear" className="w-5 h-5" />
+                </span>
+              </summary>
+              <div className="oc-tile-in">{body}</div>
+            </details>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
     <Modal
-      title={onlyTab ? tabConfig[0]?.label ?? t("nav.settings") : t("nav.settings")}
-      titleIcon={
-        <Icon
-          icon={onlyTab ? tabConfig[0]?.icon ?? "solar:settings-bold" : "solar:settings-bold"}
-          className="w-8 h-8"
-        />
-      }
+      title={onlyTab ? tabConfig[0]?.label ?? "Einstellungen" : "Einstellungen"}
       onClose={onClose}
       width="xl"
-      className="!max-w-6xl h-[85vh] min-h-[600px] flex flex-col"
+      className="!max-w-[880px] h-[85vh] min-h-[560px] flex flex-col"
       headerActions={
         <ActionButton
           id="open-directory"
-          label={t("settings.open_directory")}
-          icon="solar:folder-bold"
-          variant="highlight"
+          label="Ordner öffnen"
+          icon="solar:folder-linear"
+          variant="secondary"
           tooltip={t("settings.open_directory.tooltip")}
           size="sm"
           onClick={async () => {
@@ -361,91 +346,31 @@ export function SettingsTab({ onClose }: SettingsTabProps) {
         />
       }
     >
-      <div className="flex h-full p-4 gap-2">
-        <div className="w-64 flex flex-col flex-shrink-0">
-          <div className="px-1 pb-3">
-            <SearchWithFilters
-              placeholder={t("common.search")}
-              searchValue={sidebarSearch}
-              onSearchChange={setSidebarSearch}
-              showSort={false}
-              showFilter={false}
-              compact
-              className="w-full"
+      <div className="flex flex-col h-full min-h-0">
+        <div className="px-6 pt-4 pb-3 flex-shrink-0">
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--oc-ink2)" }}>
+              <Icon icon="solar:magnifer-linear" className="w-[18px] h-[18px]" />
+            </span>
+            <input
+              className="oc-fld"
+              style={{ paddingLeft: 38 }}
+              placeholder="Einstellungen durchsuchen"
+              value={sidebarSearch}
+              onChange={(e) => setSidebarSearch(e.target.value)}
             />
           </div>
-          <div ref={sidebarListRef} className="space-y-0 flex-1 overflow-y-auto custom-scrollbar">
-            {tabConfig.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <div key={tab.id}>
-                  <button
-                    className={cn(
-                      "w-full text-left px-3 py-2.5 rounded-lg transition-colors border-0 outline-none flex items-center gap-3",
-                      isActive
-                        ? "text-white"
-                        : "bg-transparent text-white/60 hover:bg-white/5 hover:text-white/90",
-                    )}
-                    style={isActive ? { backgroundColor: "var(--oc-sel)" } : undefined}
-                    onClick={() => selectTab(tab.id)}
-                  >
-                    <Icon
-                      icon={tab.icon}
-                      className="w-5 h-5 transition-colors duration-200"
-                      style={{ color: isActive ? "var(--oc-ink)" : undefined }}
-                    />
-                    <span
-                      className={cn(
-                        "font-smallcaps text-[14.5px] font-semibold transition-colors duration-200",
-                      )}
-                    >
-                      {tab.label}
-                    </span>
-                  </button>
-
-                  {isActive && !sidebarQuery && tab.children && (
-                    <div className="flex flex-col mt-1 ml-5 border-l border-[var(--oc-line)]">
-                      {tab.children.map((child) => {
-                        const childActive = activeSection === child.id;
-                        return (
-                          <button
-                            key={child.id}
-                            data-section-id={child.id}
-                            className={cn(
-                              "w-full text-left pl-4 pr-2 py-1.5 -ml-px border-l-2 outline-none font-smallcaps text-[13.5px] transition-[color,border-color] duration-150",
-                              childActive
-                                ? "text-white"
-                                : "border-transparent text-white/40 hover:text-white/75",
-                            )}
-                            style={childActive ? { borderColor: "var(--oc-hl)", borderRadius: 0 } : { borderRadius: 0 }}
-                            onClick={() => scrollToSection(child.id)}
-                          >
-                            {child.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
         </div>
-
-        <div className="flex items-center">
-          <div className="border-l border-[var(--oc-line)] mx-4 my-3 h-[85%]"></div>
-        </div>
-
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-          <div
-            ref={contentRef}
-            className="flex-1 py-2 px-5 overflow-y-auto overflow-x-hidden custom-scrollbar min-w-0"
-          >
+        <div ref={contentRef} className="flex-1 min-h-0 px-6 pb-6 overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div className="max-w-[760px] mx-auto">
             <SettingsConfigProvider value={{ config, tempConfig, setTempConfig, saving }}>
               <SettingsSearchContext.Provider value={sidebarQuery}>
                 {renderTabContent()}
               </SettingsSearchContext.Provider>
             </SettingsConfigProvider>
+            <p className="text-center text-[12px] mt-6" style={{ color: "var(--oc-ink2)" }}>
+              Änderungen werden automatisch gespeichert.
+            </p>
           </div>
         </div>
       </div>

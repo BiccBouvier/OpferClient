@@ -8,6 +8,7 @@ import { GlobalModalPortal } from "./components/ui/GlobalModalPortal";
 import i18n from "./i18n/i18n";
 import { revealAfterFirstPaint } from "./utils/reveal-window";
 import "./styles/globals.css";
+import "./styles/opferchat.css";
 import type { ProcessMetadata } from "./types/processState";
 
 // Parse URL params for crashed process info

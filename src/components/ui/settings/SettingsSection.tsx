@@ -54,32 +54,34 @@ export function SettingsSection({
     }
   }
 
+  // Opferclient: Unterkachel wie in den OpferChat-Einstellungen (zum Aufklappen)
+  void accentColor;
   return (
-    <section id={id} className={cn("scroll-mt-4", className)}>
-      <div className="flex items-center justify-between gap-3 pb-2">
-        <div className="flex items-center gap-2 min-w-0">
-          {icon && (
-            <Icon
-              icon={icon}
-              className="w-5 h-5 flex-shrink-0"
-              style={{ color: "var(--oc-ink2)" }}
-            />
-          )}
-          <h3
-            className="font-smallcaps text-[12px] uppercase leading-none"
-            style={{ color: "var(--oc-ink2)", letterSpacing: "0.06em", fontWeight: 700 }}
-          >
-            {title}
-          </h3>
-        </div>
-        {headerActions && <div className="flex-shrink-0">{headerActions}</div>}
+    <details id={id} className={cn("oc-tile oc-sub scroll-mt-4", className)} open={query ? true : undefined}>
+      <summary>
+        {icon && (
+          <span className="oc-sub-ic">
+            <Icon icon={icon} className="w-[18px] h-[18px]" />
+          </span>
+        )}
+        <span className="oc-tile-t">
+          <span className="block">{title}</span>
+        </span>
+        {headerActions && (
+          <span className="flex-shrink-0" onClick={(e) => e.preventDefault()}>
+            {headerActions}
+          </span>
+        )}
+        <span className="oc-tile-chev">
+          <Icon icon="solar:alt-arrow-right-linear" className="w-[18px] h-[18px]" />
+        </span>
+      </summary>
+      <div className={cn("oc-sub-in", bodyClassName)}>
+        {description && (
+          <p className="text-[12.5px] mb-2" style={{ color: "var(--oc-ink2)" }}>{description}</p>
+        )}
+        <div className="px-4 py-1" style={{ background: "var(--oc-paper)", border: "1px solid var(--oc-line)", borderRadius: 14 }}>{body}</div>
       </div>
-
-      {description && (
-        <p className="font-minecraft text-[12.5px] mt-1" style={{ color: "var(--oc-ink2)" }}>{description}</p>
-      )}
-
-      <div className={cn("mt-2 px-4 py-1", bodyClassName)} style={{ background: "var(--oc-sheet)", border: "1px solid var(--oc-line)", borderRadius: 18 }}>{body}</div>
-    </section>
+    </details>
   );
 }

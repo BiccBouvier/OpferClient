@@ -10,9 +10,6 @@ import { SkinViewer } from './SkinViewer';
 import { WebGLBoundary } from '../WebGLBoundary';
 import { isWebGLAvailable } from '../../lib/opferskin';
 import { useActiveSkinTexture } from '../../hooks/useActiveSkinTexture';
-import { useEquippedCosmetics } from '../../hooks/useEquippedCosmetics';
-import { useIdleEmote } from '../../hooks/useIdleEmote';
-import { useSelectedIcon } from '../../hooks/useSelectedIcon';
 import { useSkinPreview } from '../../hooks/useSkinPreview';
 import { useWindowFocus } from '../../hooks/useWindowFocus';
 import { useMinecraftAuthStore } from '../../store/minecraft-auth-store';
@@ -77,10 +74,8 @@ export function PlayerRig({ playerName, outline }: PlayerRigProps) {
   const accentColor = useThemeStore((state) => state.accentColor);
   const activeAccount = useMinecraftAuthStore((state) => state.activeAccount);
   const { textureUrl, variant, loading: skinLoading } = useActiveSkinTexture();
-  const { cosmetics: equippedCosmetics, loading: cosmeticsLoading } =
-    useEquippedCosmetics(activeAccount?.id);
-  const selectedIcon = useSelectedIcon(activeAccount?.id);
-  const idleEmote = useIdleEmote();
+  // Opferclient: keine NoRisk-Kosmetik, keine Nametag-Symbole, keine Emotes
+  const cosmeticsLoading = false;
   const wants3d = useQualitySettingsStore((s) => s.cosmeticRenderer3d);
   const webglOk = isWebGLAvailable();
   const animated = wants3d && webglOk;
@@ -91,25 +86,10 @@ export function PlayerRig({ playerName, outline }: PlayerRigProps) {
     450,
   );
 
-  const equipped = useMemo(
-    () =>
-      equippedCosmetics.map((c) => ({
-        id: c.cosmeticId,
-        type: c.type,
-        urls: c.urls,
-      })),
-    [equippedCosmetics],
-  );
+  const equipped = NO_COSMETICS;
   const ownNametag = useMemo(
-    () =>
-      playerName
-        ? {
-            text: playerName.toString(),
-            iconUrl: selectedIcon.url,
-            iconPlus: selectedIcon.plus,
-          }
-        : null,
-    [playerName, selectedIcon.url, selectedIcon.plus],
+    () => (playerName ? { text: playerName.toString() } : null),
+    [playerName],
   );
 
   const rigTextureUrl = hasAccount ? textureUrl : NO_ACCOUNT_SKIN_URL;
@@ -157,9 +137,6 @@ export function PlayerRig({ playerName, outline }: PlayerRigProps) {
           textureUrl={rigTextureUrl}
           variant={rigVariant}
           cosmetics={rigCosmetics}
-          emote={idleEmote.urls}
-          emoteLoop={idleEmote.loop}
-          onEmoteEnd={idleEmote.onEnd}
           dragAxis="yaw"
           outline={outline}
           nametag={rigNametag}

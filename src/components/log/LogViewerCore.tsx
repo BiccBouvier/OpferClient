@@ -560,7 +560,7 @@ export function LogViewerCore({
     <div className="flex-1 flex flex-col min-h-0 gap-2">
       {/* Log Header with Search & Filters */}
       <div
-        className="px-4 py-3 flex items-center gap-4 rounded-lg bg-black/60 backdrop-blur-sm"
+        className="px-4 py-3 flex items-center gap-4 bg-[var(--oc-sheet)] border border-[var(--oc-line)] !rounded-[18px]"
         style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         {/* Search Input */}
@@ -657,7 +657,7 @@ export function LogViewerCore({
         onWheel={markUserScroll}
         onTouchMove={markUserScroll}
         onPointerDown={markUserScroll}
-        className="flex-1 min-h-0 flex flex-col p-4 font-mono text-sm rounded-lg bg-black/60 backdrop-blur-sm outline-none focus-visible:ring-1 focus-visible:ring-white/20"
+        className="flex-1 min-h-0 flex flex-col p-4 font-mono text-sm bg-[var(--oc-sheet)] border border-[var(--oc-line)] !rounded-[18px] outline-none focus-visible:ring-1 focus-visible:ring-white/20"
         style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         {filteredLogs.length === 0 ? (
@@ -687,7 +687,7 @@ export function LogViewerCore({
 
       {/* Status Bar */}
       <div
-        className="px-4 py-2 flex items-center justify-between rounded-lg bg-black/60 backdrop-blur-sm"
+        className="px-4 py-2 flex items-center justify-between bg-[var(--oc-sheet)] border border-[var(--oc-line)] !rounded-[18px]"
         style={{ boxShadow: `0 4px 20px color-mix(in srgb, var(--oc-ink) 5%, transparent)` }}
       >
         <div className="flex items-center gap-4 text-white/50 font-minecraft text-xs">

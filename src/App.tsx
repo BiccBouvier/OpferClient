@@ -23,18 +23,13 @@ import { GlobalCrashReportModal } from "./components/modals/GlobalCrashReportMod
 import { ImportPackConfirmModal } from "./components/modals/ImportPackConfirmModal";
 import { DragDropOverlay } from "./components/ui/DragDropOverlay";
 import { AnalyticsConsentBanner } from "./components/modals/AnalyticsConsentBanner";
-import { LegalAcceptanceModal } from "./components/modals/LegalAcceptanceModal";
-import { LegalUpdateBanner } from "./components/modals/LegalUpdateBanner";
-import { legalLocale } from "./config/legal";
 import { MacCapturePermissionMonitor } from "./components/clips/MacCapturePermissionMonitor";
 import { GlobalModalPortal } from "./components/ui/GlobalModalPortal";
 import { useCrashModalStore } from "./store/crash-modal-store";
-import { useLegalStore } from "./store/legal-store";
 import { useThemeStore } from "./store/useThemeStore";
 import { useLaunchStateStore } from "./store/launch-state-store";
 import { useGlobalModal } from "./hooks/useGlobalModal";
 import { Modal } from "./components/ui/Modal";
-import { refreshOpcDataOnMount } from "./services/opc-service";
 import {
   getLauncherConfig,
   setProfileGroupingPreference,
@@ -53,13 +48,9 @@ import { GuardedButton } from "./components/ui/buttons/GuardedButton";
 import { openExternalUrl } from "./services/tauri-service";
 import { ExternalLink } from "lucide-react";
 import { MinecraftAuthService } from "./services/minecraft-auth-service";
-import { LauncherNoticeBanner } from "./components/ui/LauncherNoticeBanner";
 import ChildProtectionModal from "./components/modals/ChildProtectionModal";
-import { NotificationModal } from "./components/modals/NotificationModal";
-import { useNotificationStore } from "./store/notification-store";
 import { useMinecraftAuthStore } from "./store/minecraft-auth-store";
 import { useWelcomeStore } from "./store/welcome-store";
-import { useTwitchDeepLinkRequests } from "./components/account/TwitchLinkCard";
 import { useDeepLinkHandler } from "./hooks/useDeepLinkHandler";
 import { drainPendingDeepLinks } from "./services/deep-link-service";
 import { DEEP_LINK_SUPPORT_REQUEST_EVENT } from "./services/support-request-service";
@@ -89,7 +80,6 @@ export function App() {
   } = useThemeStore();
   const { showModal, hideModal } = useGlobalModal();
   const { activeAccount } = useMinecraftAuthStore();
-  const { fetchNotifications } = useNotificationStore();
 
   const initializeAccounts = useMinecraftAuthStore((s) => s.initializeAccounts);
   const accountsLoaded = useMinecraftAuthStore((s) => s.accountsLoaded);
@@ -98,16 +88,8 @@ export function App() {
   }, [initializeAccounts]);
 
   const welcomeSkipped = useWelcomeStore((s) => s.skipped);
-  const acceptedLegacyTerms = useThemeStore((s) => s.hasAcceptedTermsOfService);
-  const loadLegalStatus = useLegalStore((s) => s.load);
-  const legalChecked = useLegalStore((s) => s.checked);
-  const legalNotice = useLegalStore((s) => s.notice);
-  useEffect(() => {
-    loadLegalStatus(legalLocale(language), acceptedLegacyTerms);
-  }, [loadLegalStatus, language, acceptedLegacyTerms]);
 
   const ready = accountsLoaded; // Opferclient: keine Opfer-Rechtstexte
-  void legalChecked;
   const showWelcome = ready && !activeAccount && !welcomeSkipped;
 
   const activeTab = location.pathname.substring(1) || "play";
@@ -324,14 +306,8 @@ export function App() {
     (payload) => openSupportRequestDialog(payload?.code),
   );
 
-  useTwitchDeepLinkRequests();
-
   useEffect(() => {
     drainPendingDeepLinks();
-  }, []);
-
-  useEffect(() => {
-    refreshOpcDataOnMount();
   }, []);
 
   useEffect(() => {
@@ -360,14 +336,6 @@ export function App() {
     })();
   }, [analyticsConsent.decision, language]);
 
-  // Fetch notifications when user is logged in
-  useEffect(() => {
-    if (activeAccount) {
-      fetchNotifications().catch((error) => {
-        console.error("[App.tsx] Failed to fetch notifications:", error);
-      });
-    }
-  }, [activeAccount, fetchNotifications]);
 
   // Icons beim App-Start vorladen
   useEffect(() => {

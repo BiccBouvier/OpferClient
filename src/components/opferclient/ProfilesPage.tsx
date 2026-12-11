@@ -64,7 +64,11 @@ export function ProfilesPage() {
                   borderTop: i === 0 ? "0" : "1px solid var(--oc-line)",
                   background: isActive ? "var(--oc-sel)" : undefined,
                 }}
-                onClick={() => opfer.setActive(p.id)}
+                onClick={() => {
+                  // Antippen öffnet das Profil (Inhalte, Welten, Einstellungen) und wählt es gleichzeitig aus
+                  opfer.setActive(p.id);
+                  navigate(`/profiles/${p.id}`);
+                }}
               >
                 <ProfileTile profile={p} isStandard={isStandard} />
                 <div className="flex-1 min-w-0">

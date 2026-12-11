@@ -145,10 +145,10 @@ function InstanceItem({
 
   return (
     <div
-      className="relative p-3 rounded-lg bg-black/20 border border-white/10 hover:border-white/20 cursor-pointer transition-all duration-200"
+      className="relative p-3 !rounded-[14px] bg-[var(--oc-paper)] border border-[var(--oc-line)] hover:bg-[var(--oc-hover)] cursor-pointer transition-colors duration-150"
       style={{
-        borderColor: isSelected ? `color-mix(in srgb, var(--oc-hl) 26%, transparent)` : undefined,
-        backgroundColor: isSelected ? `color-mix(in srgb, var(--oc-ink) 4%, transparent)` : undefined,
+        borderColor: isSelected ? `color-mix(in srgb, var(--oc-hl) 45%, transparent)` : undefined,
+        backgroundColor: isSelected ? "var(--oc-sel)" : undefined,
       }}
       onClick={onSelect}
       onMouseEnter={() => onHover(true)}
@@ -196,7 +196,7 @@ function InstanceItem({
           {/* Row 1: Name */}
           <span
             className="block font-minecraft text-white text-sm whitespace-nowrap overflow-hidden text-ellipsis mb-1"
-            style={{ textShadow: "0 2px 4px rgba(0,0,0,0.7)" }}
+            style={{ fontWeight: 650 }}
             title={instance.name}
           >
             {instance.name}
@@ -446,10 +446,10 @@ export function InstanceSidebar({
       {/* Header */}
       <div className="px-4 py-3">
         <span
-          className="font-minecraft text-sm tracking-wider flex items-center gap-2"
-          style={{ color: accentColor.value }}
+          className="text-[15px] flex items-center gap-2"
+          style={{ color: "var(--oc-ink)", fontWeight: 700 }}
         >
-          <Icon icon="solar:monitor-bold" className="w-4 h-4" />
+          <Icon icon="solar:gamepad-linear" className="w-[18px] h-[18px]" />
           {t('instances.title')}
         </span>
       </div>

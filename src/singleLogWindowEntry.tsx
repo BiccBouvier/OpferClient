@@ -7,6 +7,7 @@ import { GlobalToaster } from "./components/ui/GlobalToaster";
 import i18n from "./i18n/i18n";
 import { revealAfterFirstPaint } from "./utils/reveal-window";
 import "./styles/globals.css";
+import "./styles/opferchat.css";
 
 // Get instance info from URL params
 const urlParams = new URLSearchParams(window.location.search);

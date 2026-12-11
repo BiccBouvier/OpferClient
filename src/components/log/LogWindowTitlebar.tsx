@@ -28,20 +28,13 @@ export function LogWindowTitlebar({ title }: LogWindowTitlebarProps) {
 
   return (
     <div
-      className="flex items-center justify-between h-10 px-3 select-none"
+      className="flex items-center justify-between h-12 px-3 select-none"
       data-tauri-drag-region
     >
       {/* Left: Title */}
       <div className="flex items-center gap-2 flex-1 h-full pointer-events-none">
-        <Icon
-          icon="solar:monitor-bold"
-          className="w-5 h-5"
-          style={{ color: accentColor.value }}
-        />
-        <span
-          className="font-minecraft text-sm tracking-wider"
-          style={{ color: accentColor.value }}
-        >
+        <img src="/logo.png" alt="" className="w-6 h-6" style={{ borderRadius: 8 }} />
+        <span className="text-[14px]" style={{ color: "var(--oc-ink)", fontWeight: 700 }}>
           {displayTitle}
         </span>
       </div>
@@ -51,7 +44,7 @@ export function LogWindowTitlebar({ title }: LogWindowTitlebarProps) {
         {/* Minimize */}
         <button
           onClick={handleMinimize}
-          className="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors"
+          className="oc-ib"
           title={t('window.minimize')}
         >
           <Icon icon="mdi:minus" className="w-4 h-4 text-white/70" />
@@ -60,7 +53,7 @@ export function LogWindowTitlebar({ title }: LogWindowTitlebarProps) {
         {/* Maximize */}
         <button
           onClick={handleMaximize}
-          className="w-8 h-8 flex items-center justify-center rounded hover:bg-white/10 transition-colors"
+          className="oc-ib"
           title={t('window.maximize')}
         >
           <Icon icon="mdi:checkbox-blank-outline" className="w-3.5 h-3.5 text-white/70" />
@@ -69,7 +62,7 @@ export function LogWindowTitlebar({ title }: LogWindowTitlebarProps) {
         {/* Close */}
         <button
           onClick={handleClose}
-          className="w-8 h-8 flex items-center justify-center rounded hover:bg-red-500/80 transition-colors"
+          className="oc-ib hover:!bg-[var(--oc-red)]"
           title={t('window.close')}
         >
           <Icon icon="mdi:close" className="w-4 h-4 text-white/70" />

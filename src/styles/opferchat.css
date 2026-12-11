@@ -540,3 +540,99 @@ p {
 .font-smallcaps.uppercase {
     letter-spacing: 0.04em !important;
 }
+
+/* ---------- Einstellungen wie in OpferChat: Überkacheln mit Unterkacheln ---------- */
+.oc-tile > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.oc-tile > summary::-webkit-details-marker {
+    display: none;
+}
+.oc-tile-t {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.oc-tile-s {
+    display: block;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--oc-ink2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+.oc-tile[open] > summary .oc-tile-s {
+    display: none;
+}
+.oc-tile-chev {
+    margin-left: auto;
+    color: var(--oc-ink2);
+    transition: transform 0.2s;
+    flex: none;
+}
+.oc-tile[open] > summary .oc-tile-chev {
+    transform: rotate(90deg);
+}
+/* Überkachel */
+.oc-tgrp {
+    background: var(--oc-sheet);
+    border: 1px solid var(--oc-line);
+    border-radius: 18px !important;
+}
+.oc-tgrp > summary {
+    padding: 14px 16px;
+    font-weight: 650;
+    font-size: 15.5px;
+}
+.oc-tile-ic {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px !important;
+    background: var(--oc-paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+.oc-tgrp[open] > summary .oc-tile-ic {
+    background: var(--oc-hl);
+    color: var(--oc-on-hl);
+}
+.oc-tile-in {
+    padding: 0 16px 10px;
+    display: flex;
+    flex-direction: column;
+}
+/* Unterkachel */
+.oc-sub {
+    margin-left: 14px;
+    border-bottom: 1px solid var(--oc-line);
+}
+.oc-sub:last-child {
+    border-bottom: 0;
+}
+.oc-sub > summary {
+    padding: 12px 2px;
+    font-weight: 550;
+    font-size: 15px;
+}
+.oc-sub-ic {
+    color: var(--oc-ink2);
+    display: flex;
+    flex: none;
+}
+.oc-sub-in {
+    padding: 0 2px 16px;
+}
+.oc-tile-in .space-y-6 > :not([hidden]) ~ :not([hidden]),
+.oc-tile-in .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+}

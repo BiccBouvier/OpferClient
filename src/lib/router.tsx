@@ -8,7 +8,6 @@ import { BrowseTabWrapper } from "../components/profiles/BrowseTabWrapper";
 import { ProfilesPage } from "../components/opferclient/ProfilesPage";
 import { ProfileDetailViewV2Wrapper } from "../components/profiles/ProfileDetailViewV2Wrapper";
 // DISABLED: Advent Calendar (seasonal feature)
-// import { AdventCalendarTab } from "../components/advent-calendar/AdventCalendarTab";
 import { ModDetailPage } from "../components/mods/ModDetailPage";
 import { SyncPacksPage } from "../components/sync-packs/SyncPacksPage";
 
